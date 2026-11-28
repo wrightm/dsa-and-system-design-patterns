@@ -1,6 +1,7 @@
 # DSA and system design patterns, in Java
 
 [![build](https://github.com/wrightm/dsa-and-system-design-patterns/actions/workflows/ci.yml/badge.svg)](https://github.com/wrightm/dsa-and-system-design-patterns/actions/workflows/ci.yml)
+[![site](https://github.com/wrightm/dsa-and-system-design-patterns/actions/workflows/site.yml/badge.svg)](https://github.com/wrightm/dsa-and-system-design-patterns/actions/workflows/site.yml)
 
 Data structures, algorithms, design patterns and distributed system patterns, each one built from scratch in Java, tested, and written up as an article.
 
@@ -75,7 +76,7 @@ Other folders: [`topics/`](topics/README.md) is the catalogue, [`templates/`](te
 scripts/new-topic.sh algorithms binary-search "Binary search"
 ```
 
-That creates the package, the article from the template (as a draft), the question log and a test class. [CONTRIBUTING.md](CONTRIBUTING.md) describes the standard an article has to meet before it is published.
+That creates the package, the article from the template (as a draft), the question log and a test class. [CONTRIBUTING.md](CONTRIBUTING.md) describes the standard an article has to meet before it is published, how pull requests are checked, and how the guides are kept accurate.
 
 ## Licence
 
