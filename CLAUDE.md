@@ -11,6 +11,13 @@ Michael's questions are raw material for the articles. This is the most importan
 - Log follow-ups and wrong turns too. A misunderstanding that took three attempts to clear is worth more to a reader than a clean answer.
 - Never invent a question and present it as his. If you seed an article with questions he did not ask, say so in `NOTES.md`.
 
+## The plan
+
+- `docs/roadmap.md` is the overview and `docs/work-queue.md` is the ordered list of work: `W` items for weekday sittings in this repo, `P` items for the weekend platform work. There are no dates. A sitting takes the first unticked item unless Michael says otherwise.
+- Michael writes the code for topic and problem items; walk him through it and do not hand him a finished implementation unasked.
+- When an item is finished, tick it and add the day, like `- [x] W001 ... (done 2026-11-30)`, in the same turn. Never tick an item that was not done.
+- `python3 scripts/progress.py` prints the pace and the projected finish of each stage. Run it when he asks where things stand and at the end of each stage, and report its numbers, not an estimate of your own.
+
 ## Writing or revising an article
 
 - Read the topic's `NOTES.md` first and build the "Questions that came up" section from it.
