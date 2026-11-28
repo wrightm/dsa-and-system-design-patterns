@@ -70,6 +70,7 @@ Algorithms written from scratch in plain Java. Building applications on top of l
 - [ ] **Automatic differentiation** (a small reverse-mode engine) — needs: backpropagation, topological sort · wild: micrograd, PyTorch autograd
 - [ ] **Weight initialisation** (Xavier, He)
 - [ ] **Vanishing and exploding gradients** — needs: backpropagation
+- [ ] **Gradient clipping** — needs: backpropagation
 - [ ] **Dropout and weight decay**
 - [ ] **Batch normalisation and layer normalisation**
 - [ ] **Convolutions and pooling**
@@ -78,20 +79,37 @@ Algorithms written from scratch in plain Java. Building applications on top of l
 - [ ] **Recurrent networks and backpropagation through time**
 - [ ] **LSTM and GRU** — needs: recurrent networks
 - [ ] **Autoencoders**
+- [ ] **Variational autoencoders** — needs: autoencoders, likelihood
+- [ ] **Generative adversarial networks**
+- [ ] **Diffusion models** (adding noise and learning to remove it)
+- [ ] **Graph neural networks and message passing** — needs: graphs
 
 ## Language models
 
 - [ ] **Bigram and n-gram language models**
 - [ ] **Tokenisation and byte-pair encoding** — needs: trie, priority queue · wild: tiktoken, SentencePiece
 - [ ] **Word embeddings** (word2vec, skip-gram, negative sampling)
+- [ ] **Sequence-to-sequence models with an encoder and a decoder** — needs: recurrent networks
 - [ ] **Attention** — needs: softmax, matrices
 - [ ] **Self-attention and multi-head attention** — needs: attention
 - [ ] **Positional encoding**
+- [ ] **Rotary position embeddings (RoPE)** — needs: positional encoding
+- [ ] **Causal masking: why a decoder cannot look ahead** — needs: self-attention
 - [ ] **The transformer block** — needs: self-attention, layer normalisation, residual connections
+- [ ] **Encoder-only, decoder-only and encoder-decoder transformers** (BERT, GPT, T5) — needs: transformer block
+- [ ] **Masked language modelling** — needs: transformer block · wild: BERT
+- [ ] **Preparing training data: context windows, batches and next-token targets** — needs: tokenisation
+- [ ] **The training loop: next-token cross-entropy and perplexity** — needs: cross-entropy, Adam
 - [ ] **A small GPT, trained on a small text** — needs: transformer block, tokenisation · wild: nanoGPT
+- [ ] **Loading published GPT-2 weights into your own model** — needs: a small GPT
+- [ ] **Fine-tuning for classification** — needs: a small GPT
+- [ ] **Instruction fine-tuning and chat templates** — needs: a small GPT
+- [ ] **Reinforcement learning from human feedback, in outline** — needs: policy gradients
 - [ ] **Sampling** (greedy, temperature, top-k, top-p, beam search)
 - [ ] **The key-value cache in generation** — needs: self-attention
 - [ ] **Quantisation**
+- [ ] **Knowledge distillation**
+- [ ] **Mixture of experts**
 - [ ] **Low-rank adaptation (LoRA)** — needs: matrices
 
 ## Search, recommendation and retrieval
