@@ -155,6 +155,9 @@ jobs:
         run: pnpm exec playwright install --with-deps chromium
       - name: Smoke tests against the live site
         env:
+          # The origin only. playwright.config.ts adds the base path, so the tests open
+          # https://wrightm.github.io/dsa-and-system-design-patterns/ and never the separate
+          # personal site served at the root of the same host.
           SMOKE_ORIGIN: https://wrightm.github.io
         run: pnpm exec playwright test --trace retain-on-failure
       - name: Keep the Playwright traces
