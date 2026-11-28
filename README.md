@@ -56,6 +56,7 @@ data-structures/src/test/java/learn/ds/hashmap/
 |---|---|---|
 | [`data-structures`](data-structures/) | `learn.ds` | Structures built from scratch |
 | [`algorithms`](algorithms/) | `learn.algo` | Algorithms and problem-solving patterns |
+| [`machine-learning`](machine-learning/) | `learn.ml` | Machine learning and AI algorithms built from scratch |
 | [`concurrency`](concurrency/) | `learn.concurrency` | Threads, locks, lock-free code, executors |
 | [`oo-design`](oo-design/) | `learn.ood` | Principles and low-level design case studies |
 | [`design-patterns`](design-patterns/) | `learn.patterns` | GoF, architectural, enterprise and DDD patterns |

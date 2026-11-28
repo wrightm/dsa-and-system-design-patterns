@@ -7,8 +7,8 @@ set -euo pipefail
 
 usage() {
     echo "usage: scripts/new-topic.sh <module> <slug> [\"Title\"]" >&2
-    echo "modules: data-structures algorithms concurrency oo-design design-patterns" >&2
-    echo "         enterprise-integration-patterns distributed-systems microservices-patterns" >&2
+    echo "modules: data-structures algorithms machine-learning concurrency oo-design" >&2
+    echo "         design-patterns enterprise-integration-patterns distributed-systems microservices-patterns" >&2
     echo "         system-design library-studies challenges" >&2
     exit 1
 }
@@ -20,6 +20,7 @@ slug="$2"
 case "$module" in
     data-structures) segment="ds" ;;
     algorithms) segment="algo" ;;
+    machine-learning) segment="ml" ;;
     concurrency) segment="concurrency" ;;
     oo-design) segment="ood" ;;
     design-patterns) segment="patterns" ;;

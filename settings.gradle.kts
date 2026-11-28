@@ -8,6 +8,7 @@ rootProject.name = "dsa-and-system-design-patterns"
 include(
     "data-structures",
     "algorithms",
+    "machine-learning",
     "concurrency",
     "oo-design",
     "design-patterns",
