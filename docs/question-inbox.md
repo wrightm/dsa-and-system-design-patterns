@@ -47,3 +47,15 @@ Three parts. `scripts/check-docs.py` runs in CI and fails when a guide disagrees
 ### 2026-11-28: SMOKE_ORIGIN: https://wrightm.github.io is not the right site, which is not part of this repo and an old site
 
 The value is right, though it reads as wrong. `wrightm.github.io` is the host GitHub Pages gives every repository of the account: the root of it is the old personal site (a separate repository), and this repo is served under `/dsa-and-system-design-patterns/` on the same host. `SMOKE_ORIGIN` holds the origin only, and `playwright.config.ts` appends the base path from `lib/site-path.ts`, so the tests open `https://wrightm.github.io/dsa-and-system-design-patterns/`. Checked: the root's title is "Michael Wright" and the base path's is "DSA and system design patterns in Java", and the 48 tests that passed look for this site's pages, which the old site does not have. A comment beside the variable in `site.yml` now says so.
+
+### 2026-11-28: where does wrightm.github.io live on github and how do I change this site?
+
+In a separate repository, `wrightm/wrightm.github.io`. A repository with that exact name is the account's "user site" and is served at the root of the host. Its source is a create-react-app project on the `dev` branch; Pages serves the `master` branch, which holds only the built output, and `npm run deploy` builds and pushes to it with the `gh-pages` package. Nothing deploys automatically, and the toolchain dates from about 2017.
+
+### 2026-11-28: (screenshot of the old site's "404 - Not Found" at /dsa-and-system-design-patterns/)
+
+Wrong turn worth keeping: the new site was deployed correctly, yet the browser showed the old site's 404. The old site installs a service worker at the root of the host, and that worker answers every page navigation under the host with its own cached `index.html`, so the old React app loaded and did not recognise the path. Only browsers that had visited the old site were affected, which is why `curl` and Playwright (a fresh browser) saw the new site. Unregistering the worker in DevTools fixed it for that browser. The lasting fix is in the other repository: replace `service-worker.js` with one that unregisters itself. Not done yet; Michael plans to rewrite that site.
+
+### 2026-11-28: So how does this work and how did we get a micro frontend
+
+It is not a micro frontend. GitHub Pages gives an account one host; the repository named `<user>.github.io` is served at `/` and every other repository with Pages on is served at `/<repo>/`. GitHub routes by the first path segment, and each repository builds and deploys alone. A micro frontend has a shell composing separately built pieces into one application; here there is no shell, and a link between the two is a full page load. What the two do share is the origin (scheme and host), so service workers, `localStorage`, cookies and caches are common to both. A custom domain for this repository would give it an origin of its own.
