@@ -17,7 +17,7 @@ from pathlib import Path
 
 QUEUE = Path(__file__).resolve().parent.parent / "docs" / "work-queue.md"
 ITEM = re.compile(r"^- \[( |x)\] ([WP])\d{3} .*?(?: \(done (\d{4}-\d{2}-\d{2})\))?$")
-LANES = {"W": ("Weekdays", 5.0), "P": ("Weekends", 2.0)}
+LANES = {"W": ("Weekdays", 10.0), "P": ("Weekends", 2.0)}
 WINDOW = timedelta(weeks=4)
 
 

@@ -13,7 +13,7 @@ Michael's questions are raw material for the articles. This is the most importan
 
 ## The plan
 
-- `docs/roadmap.md` is the overview and `docs/work-queue.md` is the ordered list of work: `W` items for weekday sittings in this repo, `P` items for the weekend platform work. There are no dates. A sitting takes the first unticked item unless Michael says otherwise.
+- `docs/roadmap.md` is the overview and `docs/work-queue.md` is the ordered list of work: `W` items for weekday sittings in this repo, `P` items for the weekend platform work. There are no dates. Weekdays are two hours, one item an hour, with at least one coding problem every day: the first hour takes the first unticked Problem (or Redo) item, the second the first unticked item of any kind, unless Michael says otherwise.
 - Michael writes the code for topic and problem items; walk him through it and do not hand him a finished implementation unasked.
 - When an item is finished, tick it and add the day, like `- [x] W001 ... (done 2026-11-30)`, in the same turn. Never tick an item that was not done.
 - `python3 scripts/progress.py` prints the pace and the projected finish of each stage. Run it when he asks where things stand and at the end of each stage, and report its numbers, not an estimate of your own.

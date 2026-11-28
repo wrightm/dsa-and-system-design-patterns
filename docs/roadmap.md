@@ -6,7 +6,7 @@ Drafted by Claude on 2026-11-28 from Michael's answers. A draft until he confirm
 
 | | This repo | The search platform |
 |---|---|---|
-| When | Monday to Friday, one hour a day | Saturday and Sunday, about five hours |
+| When | Monday to Friday, two hours a day | Saturday and Sunday, about five hours |
 | Aim | Ready for interview loops: coding, object-oriented design, system design | Open-source contributions and a search specialism |
 | What | Course exercises, then the data structure or algorithm behind them built here | The 37-month build, compare and contribute plan |
 | Who codes | Michael, with Claude walking him through it | Michael writes the core; Claude does scaffolding, harnesses, tests and review |
@@ -18,7 +18,9 @@ The platform plan itself lives in the platform repository once that exists. Unti
 
 ## How the plan is kept
 
-There is no calendar. [work-queue.md](work-queue.md) holds two ordered lists, one for weekdays and one for weekends, and each sitting takes the next unticked item. A missed day is a missed day; nothing is moved.
+There is no calendar. [work-queue.md](work-queue.md) holds two ordered lists, one for weekdays and one for weekends, and each hour takes the next unticked item. A missed day is a missed day; nothing is moved.
+
+Every weekday includes at least one coding problem. The first hour takes the next unticked Problem item, stepping over other items if it has to; the second hour takes the next unticked item of any kind.
 
 Each finished item is ticked with its date. `python3 scripts/progress.py` reads those dates and prints how many items are done, the pace over the last four weeks, and the date each stage would finish at that pace. Claude runs it at the start of a sitting when asked, and at the end of every stage.
 
@@ -26,13 +28,13 @@ Each finished item is ticked with its date. `python3 scripts/progress.py` reads 
 
 Three stages, in this order. Each is finished before the next starts.
 
-| Stage | Course | What a sitting is | Items | At five a week |
-|---|---|---|---|---|
-| A | Coding interview patterns, 19 chapters, 101 problems | One problem. After a chapter's problems, one timed review and then the data structure or algorithm the chapter rests on, built here | 180 | 36 weeks |
-| B | Object-oriented design interview, 14 chapters | Each design attempted before its chapter is read, then implemented in `oo-design/`, then compared with the book; then the pattern it leaned on in `design-patterns/` | 57 | 12 weeks |
-| C | System design interview, 28 chapters | Each design worked cold in 45 minutes, then compared with the chapter; then its key component built here | 103 | 21 weeks |
+| Stage | Course | First hour | Second hour | Items | At ten a week |
+|---|---|---|---|---|---|
+| A | Coding interview patterns, 19 chapters, 101 problems | A new problem | The data structure or algorithm the last chapter rests on, built here; another problem when none is waiting | 161 | 16 weeks |
+| B | Object-oriented design interview, 14 chapters | A stage A problem redone cold, timed | Each design attempted before its chapter is read, implemented in `oo-design/`, compared with the book; then the pattern it leaned on in `design-patterns/` | 114 | 12 weeks |
+| C | System design interview, 28 chapters | A problem redone cold, timed | Each design worked cold in 45 minutes, compared with the chapter; then its key component built here | 206 | 21 weeks |
 
-Starting on 30 November 2026 and never missing a day, stage A would end in August 2027, stage B in October 2027 and stage C in March 2028. Those dates are a ceiling on speed, not a forecast; the forecast is whatever `scripts/progress.py` prints.
+Starting on 30 November 2026 and never missing a day, stage A would end in March 2027, stage B in June 2027 and stage C in November 2027. Those dates are a ceiling on speed, not a forecast; the forecast is whatever `scripts/progress.py` prints.
 
 Stage A covers, in course order: dynamic array, open-addressing hash set, linked list, LRU cache, cycle detection, ring buffer and deque, binary search, stacks and queues, binary heap, sweep line, prefix sums and the Fenwick tree, tree traversal, balanced search tree, trie, graph traversal, topological sort, union-find, shortest paths, backtracking, dynamic programming, greedy algorithms, merge sort and quicksort, quickselect, bit set, and exact integer arithmetic.
 
