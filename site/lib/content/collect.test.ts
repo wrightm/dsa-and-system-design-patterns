@@ -181,6 +181,19 @@ describe("collect", () => {
     return { repo, dir: path.join(repo, "data-structures/src/main/java/learn/ds/hashmap") };
   }
 
+  it("copies an article's ordinary images into the site, from articles and the catalogue", () => {
+    const { repo, dir } = tempRepo();
+    fs.appendFileSync(path.join(dir, "README.md"), "\n![A diagram](diagram.svg)\n");
+    fs.copyFileSync(path.join(dir, "diagram.svg"), path.join(repo, "topics/map.svg"));
+    fs.appendFileSync(path.join(repo, "topics/data-structures.md"), "\n![A map](map.svg)\n");
+    collect({ repoRoot: repo, siteDir });
+    const served = "generated/images/data-structures/src/main/java/learn/ds/hashmap/diagram.svg";
+    expect(read("content/docs/data-structures/hashmap.md")).toContain(`![A diagram](/${served})`);
+    expect(read("public", served)).toBe(fs.readFileSync(path.join(dir, "diagram.svg"), "utf8"));
+    expect(read("content/docs/catalogue/data-structures.md")).toContain("![A map](/generated/images/topics/map.svg)");
+    expect(exists("public/generated/images/topics/map.svg")).toBe(true);
+  });
+
   it("fails when an article image has no trace, naming the article", () => {
     const { repo, dir } = tempRepo();
     fs.appendFileSync(path.join(dir, "README.md"), "\n![typo](animations/typo.svg)\n");

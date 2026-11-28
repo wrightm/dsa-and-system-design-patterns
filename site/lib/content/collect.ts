@@ -3,7 +3,7 @@ import path from "node:path";
 import { stringify } from "yaml";
 import { type Article, BRANCH, findArticles, GITHUB, MODULES, pagePath } from "./articles";
 import { catalogueFiles, catalogueProgress, catalogueTitle } from "./catalogue";
-import { animationImages, buildPages, missingAlt, rewriteLinks } from "./links";
+import { animationImages, buildPages, IMAGES_DIR, missingAlt, rewriteLinks } from "./links";
 import { readJson } from "../read-json";
 import { validateTrace } from "../trace/validate";
 
@@ -48,6 +48,12 @@ export function collect({ repoRoot, siteDir }: CollectOptions): Article[] {
     fs.copyFileSync(from, to);
   };
   const writeDoc = (docPath: string, text: string) => write(path.join(docs, docPath), text);
+  /** A file's links rewritten for the site, with the images it names copied into public/. */
+  const linked = (text: string, source: string, docPath: string) => {
+    const { markdown, images } = rewriteLinks(text, source, docPath, pages, repoRoot);
+    for (const image of images) copy(path.join(repoRoot, image), path.join(siteDir, "public", IMAGES_DIR, image));
+    return markdown;
+  };
 
   const articles = findArticles(repoRoot);
   const pages = buildPages(articles, repoRoot);
@@ -57,7 +63,7 @@ export function collect({ repoRoot, siteDir }: CollectOptions): Article[] {
     const source = path.join(repoRoot, article.sourcePath);
     const docPath = pagePath(article);
     const folder = path.posix.dirname(article.sourcePath);
-    const body = rewriteLinks(article.body, source, docPath, pages, repoRoot);
+    const body = linked(article.body, source, docPath);
     const footer =
       "\n---\n\n" +
       `*Article ${article.series} in [the series](../series.md), published ${article.date}. ` +
@@ -161,7 +167,7 @@ export function collect({ repoRoot, siteDir }: CollectOptions): Article[] {
     const docPath = `catalogue/${file}`;
     writeDoc(
       docPath,
-      frontMatter({ title: catalogueTitle(text) }) + rewriteLinks(text, source, docPath, pages, repoRoot),
+      frontMatter({ title: catalogueTitle(text) }) + linked(text, source, docPath),
     );
   }
   const done = progress.reduce((n, p) => n + p.done, 0);

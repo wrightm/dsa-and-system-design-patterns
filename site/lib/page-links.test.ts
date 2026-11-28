@@ -1,7 +1,8 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import type { Root } from "mdast";
+import type { Definition, Root } from "mdast";
+import { fromMarkdown } from "mdast-util-from-markdown";
 import { afterAll, describe, expect, it } from "vitest";
 import { pageUrl, remarkPageLinks } from "./page-links";
 
@@ -66,5 +67,13 @@ describe("remarkPageLinks", () => {
     const paragraph = tree.children[0] as { children: { url: string }[] };
     expect(paragraph.children.map((c) => c.url)).toEqual(["/data-structures/hashmap/", "https://example.com/"]);
     expect((tree.children[1] as { url: string }).url).toBe("/series/");
+  });
+
+  it("rewrites the definition a reference-style link from collect resolves through", () => {
+    // What collect writes for `[c][cat]` with `[cat]: ../../topics/data-structures.md` in an article.
+    const tree = fromMarkdown("See [the catalogue][cat] and [the series][].\n\n[cat]: ../catalogue/index.md\n[the series]: <../series.md>\n");
+    remarkPageLinks({ docsDir: docs })(tree, { path: from("data-structures/hashmap.md") });
+    const urls = tree.children.filter((c): c is Definition => c.type === "definition").map((d) => d.url);
+    expect(urls).toEqual(["/catalogue/", "/series/"]);
   });
 });

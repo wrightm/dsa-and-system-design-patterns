@@ -1,13 +1,21 @@
 import fs from "node:fs";
 import path from "node:path";
+import type { Definition, Image, Link, Nodes, Root } from "mdast";
+import { fromMarkdown } from "mdast-util-from-markdown";
+import { gfm } from "micromark-extension-gfm";
 import { type Article, BRANCH, GITHUB, pagePath } from "./articles";
 import { catalogueFiles } from "./catalogue";
 
-// [text](target) and ![alt](target); target has no spaces or closing parenthesis.
-const LINK = /(!?\[[^\]]*\])\(([^)\s]+)\)/g;
-const FENCE = /^(```|~~~)/;
 const EXTERNAL = /^([a-z][a-z0-9+.-]*:|#|\/\/)/i;
-const ANIMATION = /(^|\/)animations\//;
+// An animation's still: `animations/<name>.svg`, captured as <name>.
+const ANIMATION = /^(?:.*\/)?animations\/([^/#]+)\.svg(?:#.*)?$/;
+
+function posix(p: string): string {
+  return p.split(path.sep).join("/");
+}
+
+/** Where collect copies an article's ordinary images, under `public/`. */
+export const IMAGES_DIR = "generated/images";
 
 /** Repo-relative source path to the docs-relative page it becomes. */
 export function buildPages(articles: Article[], repoRoot: string): Map<string, string> {
@@ -18,19 +26,27 @@ export function buildPages(articles: Article[], repoRoot: string): Map<string, s
   return pages;
 }
 
-/** Each `![alt](animations/<name>.svg)` image outside fenced code: its name (no extension) and alt text. */
+/**
+ * The Markdown as GitHub reads it, CommonMark plus GFM, with source positions. GFM's syntax decides
+ * what is code, a link or a footnote; its tree nodes (tables, footnotes, bare URLs) are left out,
+ * since links inside them are still found and a bare URL is never relative.
+ */
+function parse(markdown: string): Root {
+  return fromMarkdown(markdown, { extensions: [gfm()] });
+}
+
+/** Every node in the tree, parents before their children. */
+function* allNodes(node: Nodes): Generator<Nodes> {
+  yield node;
+  if ("children" in node) for (const child of node.children) yield* allNodes(child);
+}
+
+/** Each `![alt](animations/<name>.svg)` image outside code: its name (no extension) and alt text. */
 export function animationImages(markdown: string): { name: string; alt: string }[] {
-  const images: { name: string; alt: string }[] = [];
-  let inFence = false;
-  for (const line of markdown.split("\n")) {
-    if (FENCE.test(line.trimStart())) inFence = !inFence;
-    if (inFence) continue;
-    for (const match of line.matchAll(LINK)) {
-      const found = /^(?:.*\/)?animations\/([^/#]+)\.svg(?:#.*)?$/.exec(match[2]!);
-      if (match[1]!.startsWith("!") && found) images.push({ name: found[1]!, alt: match[1]!.slice(2, -1) });
-    }
-  }
-  return images;
+  return [...allNodes(parse(markdown))].flatMap((node) => {
+    const name = node.type === "image" ? ANIMATION.exec(node.url)?.[1] : undefined;
+    return name === undefined ? [] : [{ name, alt: (node as Image).alt! }];
+  });
 }
 
 /** The error for an animation image with empty alt text, shared with the remark plugin. */
@@ -38,13 +54,36 @@ export function missingAlt(article: string, name: string): string {
   return `${article}: animations/${name}.svg needs alt text: it names the animation for screen readers`;
 }
 
-function posix(p: string): string {
-  return p.split(path.sep).join("/");
+/**
+ * Where a node's URL is written in the source, as [start, end) offsets. The URL comes after the
+ * label: `](` for an inline link or image, `]:` for a definition, then optional spaces and `<`.
+ * It must be followed by `>`, `)`, whitespace or the end, which rules out a title that repeats it.
+ */
+function urlSpan(markdown: string, node: Link | Image | Definition, shown: string): [number, number] {
+  const start = node.position!.start.offset!;
+  const text = markdown.slice(start, node.position!.end.offset!);
+  const marker = node.type === "definition" ? "]:" : "](";
+  for (let at = text.indexOf(marker); at !== -1; at = text.indexOf(marker, at + 1)) {
+    let from = at + 2;
+    while (/\s/.test(text.charAt(from))) from++;
+    if (text.charAt(from) === "<") from++;
+    if (text.startsWith(node.url, from) && /^(?:[>)\s]|$)/.test(text.slice(from + node.url.length))) {
+      return [start + from, start + from + node.url.length];
+    }
+  }
+  throw new Error(`${shown}: cannot find the link target ${node.url} as written; write it without escapes or entities`);
 }
 
 /**
- * Rewrites links in a Markdown file that is moving into the docs tree.
+ * Rewrites the link, image and definition targets in a Markdown file that is moving into the docs
+ * tree, and lists the ordinary images it needs copied, as repo-relative paths. Only the target
+ * text changes: everything else stays byte for byte, and code is never touched.
  * `sourceFile` is absolute; `pagePath` is the docs-relative path of the page it becomes.
+ *
+ * - A link to a published page becomes a relative link to that page.
+ * - A link to anything else in the repository goes to it on GitHub.
+ * - An image under `animations/` is left for the remark plugin, which makes it a player.
+ * - Any other image is served from the site, at `/generated/images/<repo path>`.
  */
 export function rewriteLinks(
   markdown: string,
@@ -52,41 +91,60 @@ export function rewriteLinks(
   pagePath: string,
   pages: Map<string, string>,
   repoRoot: string,
-): string {
+): { markdown: string; images: string[] } {
   const root = path.resolve(repoRoot);
   const shown = posix(path.relative(root, sourceFile));
+  const images = new Set<string>();
 
-  const rewriteLink = (whole: string, label: string, target: string): string => {
-    if (EXTERNAL.test(target)) return whole;
+  const rewrite = (target: string, image: boolean): string | null => {
+    if (EXTERNAL.test(target)) return null;
     const hash = target.indexOf("#");
     const rawPath = hash === -1 ? target : target.slice(0, hash);
     const suffix = hash === -1 || hash === target.length - 1 ? "" : target.slice(hash);
-    if (label.startsWith("!") && ANIMATION.test(rawPath)) return whole;
 
     const resolved = path.resolve(path.dirname(sourceFile), rawPath);
     const relative = path.relative(root, resolved);
     if (relative.startsWith("..") || path.isAbsolute(relative)) {
       throw new Error(`${shown}: link leaves the repository: ${target}`);
     }
+    let repoPath = posix(relative);
+    if (image) {
+      if (!fs.existsSync(resolved) || !fs.statSync(resolved).isFile()) {
+        throw new Error(`${shown}: image not found: ${target}`);
+      }
+      images.add(repoPath);
+      return `/${IMAGES_DIR}/${repoPath}${suffix}`;
+    }
     if (!fs.existsSync(resolved)) throw new Error(`${shown}: broken link: ${target}`);
 
-    let repoPath = posix(relative);
     const isDir = fs.statSync(resolved).isDirectory();
     if (isDir && pages.has(posix(path.join(relative, "README.md")))) repoPath = `${repoPath}/README.md`;
     const page = pages.get(repoPath);
-    if (page !== undefined) {
-      const from = path.posix.dirname(pagePath);
-      return `${label}(${path.posix.relative(from, page)}${suffix})`;
-    }
-    return `${label}(${GITHUB}/${isDir ? "tree" : "blob"}/${BRANCH}/${repoPath}${suffix})`;
+    if (page !== undefined) return `${path.posix.relative(path.posix.dirname(pagePath), page)}${suffix}`;
+    return `${GITHUB}/${isDir ? "tree" : "blob"}/${BRANCH}/${repoPath}${suffix}`;
   };
 
-  let inFence = false;
-  return markdown
-    .split("\n")
-    .map((line) => {
-      if (FENCE.test(line.trimStart())) inFence = !inFence;
-      return inFence ? line : line.replace(LINK, rewriteLink);
-    })
-    .join("\n");
+  const nodes = [...allNodes(parse(markdown))];
+  // A definition an image uses is an image too. Identifiers are already normalised.
+  const imageIds = new Set<string>();
+  for (const node of nodes) if (node.type === "imageReference") imageIds.add(node.identifier);
+  const edits: { span: [number, number]; url: string }[] = [];
+  for (const node of nodes) {
+    if (node.type !== "link" && node.type !== "image" && node.type !== "definition") continue;
+    const image = node.type === "definition" ? imageIds.has(node.identifier) : node.type === "image";
+    const animation = image ? ANIMATION.exec(node.url)?.[1] : undefined;
+    if (animation !== undefined) {
+      if (node.type === "image") continue;
+      const file = `animations/${animation}.svg`;
+      throw new Error(`${shown}: write ${file} as an inline image, ![alt](${file}), not through a reference`);
+    }
+    const url = rewrite(node.url, image);
+    if (url !== null) edits.push({ span: urlSpan(markdown, node, shown), url });
+  }
+
+  let out = markdown;
+  for (const { span, url } of edits.sort((a, b) => b.span[0] - a.span[0])) {
+    out = out.slice(0, span[0]) + url + out.slice(span[1]);
+  }
+  return { markdown: out, images: [...images] };
 }

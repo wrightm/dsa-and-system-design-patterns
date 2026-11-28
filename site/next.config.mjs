@@ -8,6 +8,8 @@ const config = {
   basePath,
   trailingSlash: true,
   reactStrictMode: true,
+  // A static export has no image optimiser, so an article's images are served as they are.
+  images: { unoptimized: true },
   env: { NEXT_PUBLIC_BASE_PATH: basePath },
 };
 
