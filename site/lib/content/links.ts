@@ -4,14 +4,13 @@ import type { Definition, Image, Link, Nodes, Root } from "mdast";
 import { fromMarkdown } from "mdast-util-from-markdown";
 import { gfm } from "micromark-extension-gfm";
 import { ANIMATION_IMAGE } from "../animation-name";
+import { posix } from "../posix";
 import { type Article, BRANCH, GITHUB, pagePath } from "./articles";
 import { catalogueFiles } from "./catalogue";
 
+// Not in the repository: a URL with a scheme, a fragment only, or a protocol-relative URL. Unlike
+// EXTERNAL in lib/page-links.ts, a path from the root is not skipped: it fails as leaving the repository.
 const EXTERNAL = /^([a-z][a-z0-9+.-]*:|#|\/\/)/i;
-
-function posix(p: string): string {
-  return p.split(path.sep).join("/");
-}
 
 /** Where collect copies an article's ordinary images, under `public/`. */
 export const IMAGES_DIR = "generated/images";

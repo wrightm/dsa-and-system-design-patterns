@@ -3,6 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { readJson } from "../lib/read-json";
+import { posix } from "../lib/posix";
 import { findTraces, renderStill, stillPathOf } from "../lib/render/stills";
 import { validateTrace } from "../lib/trace/validate";
 
@@ -17,7 +18,7 @@ export const DEFAULTS: StillsDeps = {
 
 /** `pnpm stills`: renders every still, rewriting only those that changed. Returns the exit code. */
 export function main({ repoRoot, log, error }: StillsDeps): number {
-  const shown = (file: string) => path.relative(repoRoot, file).split(path.sep).join("/");
+  const shown = (file: string) => posix(path.relative(repoRoot, file));
   try {
     for (const file of findTraces(repoRoot)) {
       const trace = validateTrace(readJson(file, shown(file)), shown(file));

@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { parse } from "yaml";
+import { posix } from "../posix";
 
 export const GITHUB = "https://github.com/wrightm/dsa-and-system-design-patterns";
 export const BRANCH = "main";
@@ -110,7 +111,7 @@ export function findArticles(repoRoot: string): Article[] {
     for (const readme of readmes(path.join(repoRoot, module, "src", "main", "java"))) {
       const { meta, body } = splitFrontMatter(fs.readFileSync(readme, "utf8"));
       if (meta.status !== "published") continue;
-      const sourcePath = path.relative(repoRoot, readme).split(path.sep).join("/");
+      const sourcePath = posix(path.relative(repoRoot, readme));
       const missing = ["title", "summary", "date", "series"].filter((key) => !meta[key]);
       if (missing.length > 0) throw new Error(`${sourcePath}: published but missing ${missing.join(", ")}`);
       articles.push({

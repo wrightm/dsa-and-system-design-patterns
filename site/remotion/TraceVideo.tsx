@@ -3,11 +3,12 @@ import { AbsoluteFill, useCurrentFrame } from "remotion";
 import { FONT_SIZE, HashTableDrawing, type Positions } from "../lib/render/hash-table/HashTableSvg";
 import { type Scene, layoutTrace, slimState } from "../lib/render/hash-table/layout";
 import { LIGHT } from "../lib/render/hash-table/palette";
+import { BASE_PATH, HOST } from "../lib/site-path";
 import type { Trace } from "../lib/trace/types";
 import { at, mergeScenes, positionsAt, timeline } from "./interpolate";
 
 export const SIZE = 1080;
-const SITE = ["wrightm.github.io", "/dsa-and-system-design-patterns"];
+const SITE = [HOST, BASE_PATH];
 
 export type TraceVideoProps = {
   trace: Trace;

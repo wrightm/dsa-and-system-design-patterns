@@ -2,8 +2,9 @@
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
+import { BASE_PATH } from "../lib/site-path";
 
-export const BASE = "/dsa-and-system-design-patterns";
+export const BASE = BASE_PATH;
 
 const TYPES: Record<string, string> = {
   ".html": "text/html; charset=utf-8",

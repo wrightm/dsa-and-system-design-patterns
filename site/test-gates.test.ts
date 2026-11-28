@@ -34,7 +34,7 @@ const SKIPPED_FOLDERS = new Set([
 /** Tool configuration at the site root, read by the tools themselves rather than run by tests. */
 const CONFIG_FILES = new Set([
   "next-env.d.ts",
-  "next.config.mjs",
+  "next.config.ts",
   "playwright.config.ts",
   "postcss.config.mjs",
   "stryker.config.mjs",

@@ -5,6 +5,7 @@ import { type Article, BRANCH, findArticles, GITHUB, MODULES, pagePath } from ".
 import { catalogueFiles, catalogueProgress, catalogueTitle } from "./catalogue";
 import { animationImages, buildPages, IMAGES_DIR, markdownText as md, missingAlt, rewriteLinks } from "./links";
 import { isAnimationName, NAME_RULE } from "../animation-name";
+import { posix } from "../posix";
 import { readJson } from "../read-json";
 import { validateTrace } from "../trace/validate";
 
@@ -103,7 +104,7 @@ export function collect({ repoRoot, siteDir }: CollectOptions): Article[] {
     for (const file of fs.readdirSync(animations).sort()) {
       if (!file.endsWith(".trace.json")) continue;
       const name = file.slice(0, -".trace.json".length);
-      const shown = path.relative(repoRoot, path.join(animations, file)).split(path.sep).join("/");
+      const shown = posix(path.relative(repoRoot, path.join(animations, file)));
       if (!isAnimationName(name)) throw new Error(`${shown}: an animation name must be ${NAME_RULE}`);
       const trace = validateTrace(readJson(path.join(animations, file), shown), shown);
       copy(path.join(animations, file), path.join(traces, slugDir, `${name}.json`));

@@ -4,6 +4,7 @@ import type { Nodes, Paragraph, Parent, Root, RootContent } from "mdast";
 import type { MdxJsxFlowElement } from "mdast-util-mdx-jsx";
 import { ANIMATION_IMAGE } from "./animation-name";
 import { missingAlt } from "./content/links";
+import { posix } from "./posix";
 
 export type RemarkAnimationsOptions = {
   /** The page path of a compiled file, relative to the docs folder: `data-structures/hashmap.md`. */
@@ -30,7 +31,7 @@ function isBlank(node: Paragraph["children"][number]): boolean {
  */
 export function remarkAnimations({ pagePathOf, tracesDir = path.resolve("content/traces") }: RemarkAnimationsOptions) {
   return (tree: Root, file: { path: string }) => {
-    const article = pagePathOf(path.resolve(file.path)).split(path.sep).join("/");
+    const article = posix(pagePathOf(path.resolve(file.path)));
     const page = article.replace(/\.md$/, "");
 
     const element = (name: string, alt: string): MdxJsxFlowElement => {

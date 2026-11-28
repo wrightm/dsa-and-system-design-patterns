@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { BASE_PATH } from "../lib/site-path";
 
 // Relative to the base URL in playwright.config.ts, so every path sits under the base path.
 const urls = [
@@ -46,7 +47,7 @@ test("an invalid Mermaid diagram falls back to its source and leaves the page in
 test("links between pages resolve to trailing-slash URLs under the base path", async ({ page }) => {
   await page.goto("series/");
   const link = page.locator("article a", { hasText: "Hash map" }).first();
-  await expect(link).toHaveAttribute("href", "/dsa-and-system-design-patterns/data-structures/hashmap/");
+  await expect(link).toHaveAttribute("href", `${BASE_PATH}/data-structures/hashmap/`);
 });
 
 test("search finds the hash map article", async ({ page }) => {

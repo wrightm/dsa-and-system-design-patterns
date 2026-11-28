@@ -1,12 +1,11 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { Nodes, Root } from "mdast";
+import { posix } from "./posix";
 
+// Not a page link: a URL with a scheme, a fragment only, or a path from the root. Unlike EXTERNAL in
+// lib/content/links.ts, a root path is skipped, since after collect it is a site URL such as an image's.
 const EXTERNAL = /^([a-z][a-z0-9+.-]*:|#|\/)/i;
-
-function posix(p: string): string {
-  return p.split(path.sep).join("/");
-}
 
 /**
  * The site URL (no base path, with a trailing slash) for a relative link to a `.md` page,

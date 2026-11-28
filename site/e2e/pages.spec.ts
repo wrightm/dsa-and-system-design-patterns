@@ -1,11 +1,12 @@
 import fs from "node:fs";
 import path from "node:path";
 import { type Page, expect, test } from "@playwright/test";
+import { BASE_PATH } from "../lib/site-path";
 
 // One smoke test per page the build exported: every `index.html` under out/ is a page, so a new
 // article, domain or catalogue page is covered the moment it is built.
 const OUT = path.resolve(import.meta.dirname, "..", "out");
-const BASE = "/dsa-and-system-design-patterns";
+const BASE = BASE_PATH;
 
 function pagesIn(dir: string): string[] {
   const found: string[] = [];
@@ -17,7 +18,7 @@ function pagesIn(dir: string): string[] {
   return found;
 }
 
-/** `out/a/b/index.html` is served at `/dsa-and-system-design-patterns/a/b/`. */
+/** `out/a/b/index.html` is served at `<base path>/a/b/`. */
 function urlOf(file: string): string {
   const folder = path.relative(OUT, path.dirname(file)).split(path.sep).join("/");
   return folder === "" ? `${BASE}/` : `${BASE}/${folder}/`;
@@ -78,7 +79,8 @@ test("the build exported the pages the site links to", () => {
   for (const url of ["/", "/series/", "/about/", "/catalogue/", "/data-structures/", "/data-structures/hashmap/"]) {
     expect(PAGES).toContain(`${BASE}${url}`);
   }
-  expect(PAGES.some((url) => /^\/dsa-and-system-design-patterns\/catalogue\/[^/]+\/$/.test(url))).toBe(true);
+  const catalogue = `${BASE}/catalogue/`;
+  expect(PAGES.some((url) => url.startsWith(catalogue) && /^[^/]+\/$/.test(url.slice(catalogue.length)))).toBe(true);
   // At least one page carries an animation, so the still and player checks below check something.
   expect(PAGES.some((url) => stillsIn(fileFor(url)!).length > 0)).toBe(true);
 });
