@@ -59,3 +59,15 @@ Wrong turn worth keeping: the new site was deployed correctly, yet the browser s
 ### 2026-11-28: So how does this work and how did we get a micro frontend
 
 It is not a micro frontend. GitHub Pages gives an account one host; the repository named `<user>.github.io` is served at `/` and every other repository with Pages on is served at `/<repo>/`. GitHub routes by the first path segment, and each repository builds and deploys alone. A micro frontend has a shell composing separately built pieces into one application; here there is no shell, and a link between the two is a full page load. What the two do share is the origin (scheme and host), so service workers, `localStorage`, cookies and caches are common to both. A custom domain for this repository would give it an origin of its own.
+
+### 2026-11-28: with the design system and OO design I would like to code a little mini project and cover the main algorithmic points, libraries and open source systems, cloud etc that we can dive into or link to existing first principles I have already went over what do you think of that idea and how could it work?
+
+Claude's answer: a good idea, because an interview design is only convincing when its hard part has been built once, and it fits how this repo already works (start from the version that fails, read real source). The risk is size: one hour a day cannot carry 25 full projects. Proposed shape, the same for every chapter, in five or six sittings:
+
+1. Work the design cold in 45 minutes.
+2. Read the chapter, compare, and name the one or two hard parts.
+3. Mini project (two sittings): a single-process slice in `system-design/` or `oo-design/` that runs the hard part end to end, starting from the version that fails. It imports the structures already built in the earlier stage (heap, trie, hash ring) instead of rebuilding them, and the article links back to their articles.
+4. The real thing: read how one open-source system solves the same part at a pinned tag (for example Redis for rate limiting, Kafka for the log, Cassandra for the hash ring), and note which library a team would actually use.
+5. Cloud: a short table of the managed services that fill each box of the design, checked against their documentation. No cloud account and no spend; where running a real dependency teaches something, use a container in a nested subproject.
+
+Limits suggested: the mini project is one process and in memory unless the chapter is about storage or the network; full treatment for about ten chapters and the lighter four-sitting version for the rest. Not yet in the plan: waiting for Michael's choice of depth and chapters.
