@@ -112,6 +112,78 @@ Algorithms written from scratch in plain Java. Building applications on top of l
 - [ ] **Mixture of experts**
 - [ ] **Low-rank adaptation (LoRA)** — needs: matrices
 
+## Bayesian methods
+
+- [ ] **Priors, posteriors and conjugate pairs** — needs: Bayes' rule
+- [ ] **Maximum likelihood and maximum a posteriori estimation** — needs: likelihood
+- [ ] **Bayesian linear regression** — needs: linear regression, conjugate pairs
+- [ ] **Bayesian networks and conditional independence** — needs: graphs
+- [ ] **Exact inference by variable elimination** — needs: Bayesian networks
+- [ ] **Markov chain Monte Carlo: Metropolis-Hastings** — needs: Bayes' rule · wild: PyMC, Stan
+- [ ] **Gibbs sampling** — needs: Metropolis-Hastings
+- [ ] **Hamiltonian Monte Carlo, in outline** — needs: Metropolis-Hastings, gradients · wild: Stan
+- [ ] **Variational inference and the evidence lower bound** — needs: likelihood
+- [ ] **Gaussian processes** — needs: matrices, the kernel trick
+- [ ] **Bayesian optimisation for tuning hyperparameters** — needs: Gaussian processes
+- [ ] **Latent Dirichlet allocation for topics in text** — needs: Gibbs sampling
+- [ ] **A/B testing the Bayesian way** — needs: conjugate pairs
+
+## Time series
+
+- [ ] **Trend, seasonality and stationarity**
+- [ ] **Moving averages and exponential smoothing**
+- [ ] **Holt-Winters seasonal smoothing** — needs: exponential smoothing
+- [ ] **Autocorrelation and partial autocorrelation**
+- [ ] **Autoregressive and moving-average models (ARIMA)** — needs: autocorrelation · wild: statsmodels
+- [ ] **Backtesting: why you cannot shuffle a time series** — needs: cross-validation
+- [ ] **Forecast error metrics** (MAE, MAPE, sMAPE, MASE)
+- [ ] **Hidden Markov models: forward, Viterbi and Baum-Welch** — needs: dynamic programming, expectation-maximisation
+- [ ] **The Kalman filter** — needs: matrices, conjugate pairs
+- [ ] **Particle filters** — needs: the Kalman filter
+- [ ] **Dynamic time warping** — needs: dynamic programming
+- [ ] **Change-point detection** (CUSUM)
+- [ ] **Anomaly detection in a stream**
+- [ ] **Forecasting with lag features and gradient boosted trees** — needs: gradient boosted trees
+- [ ] **Forecasting with recurrent networks and transformers** — needs: LSTM, transformer block
+
+## Computer vision
+
+- [ ] **Images as arrays: channels, colour spaces and resizing**
+- [ ] **Filtering by convolution: blur, sharpen and Sobel edges** — needs: convolutions
+- [ ] **Canny edge detection** — needs: Sobel edges
+- [ ] **The Hough transform for lines and circles**
+- [ ] **Corner detection (Harris)**
+- [ ] **Histogram of oriented gradients**
+- [ ] **Scale-invariant keypoints (SIFT), in outline** · wild: OpenCV
+- [ ] **Connected components and flood fill** — needs: union-find
+- [ ] **Thresholding and Otsu's method**
+- [ ] **Data augmentation for images**
+- [ ] **Landmark convolutional networks: LeNet, AlexNet, VGG, ResNet** — needs: a convolutional network for digits, residual connections
+- [ ] **Transfer learning from a pretrained network**
+- [ ] **Object detection: sliding windows, anchor boxes and non-maximum suppression**
+- [ ] **Intersection over union and mean average precision**
+- [ ] **Semantic segmentation and U-Net** — needs: convolutions
+- [ ] **The vision transformer: an image as patches** — needs: transformer block
+- [ ] **Contrastive learning of images and text (CLIP)** — needs: cosine similarity
+- [ ] **Saliency maps: what a network looked at** — needs: backpropagation
+
+## Speech and audio
+
+- [ ] **Sound as samples: sampling rate, aliasing and bit depth**
+- [ ] **The discrete Fourier transform and the FFT**
+- [ ] **Windowing and the short-time Fourier transform** — needs: FFT
+- [ ] **Spectrograms and the mel scale** — needs: short-time Fourier transform
+- [ ] **Mel-frequency cepstral coefficients** — needs: mel scale · wild: librosa
+- [ ] **Voice activity detection**
+- [ ] **Keyword spotting with a small network** — needs: spectrograms, convolutions
+- [ ] **Speech recognition with hidden Markov models** — needs: hidden Markov models, MFCCs · wild: Kaldi
+- [ ] **Connectionist temporal classification (CTC)** — needs: dynamic programming, recurrent networks
+- [ ] **Beam search decoding with a language model** — needs: CTC, n-gram language models
+- [ ] **Encoder-decoder speech recognition** — needs: sequence-to-sequence models, spectrograms · wild: Whisper
+- [ ] **Word error rate** — needs: edit distance
+- [ ] **Speaker embeddings and telling speakers apart** — needs: cosine similarity
+- [ ] **Text to speech: from text to spectrogram to waveform, in outline**
+
 ## Search, recommendation and retrieval
 
 - [ ] **TF-IDF and BM25** — needs: inverted index · wild: Lucene
