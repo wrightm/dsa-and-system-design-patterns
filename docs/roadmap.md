@@ -1,54 +1,48 @@
 # Roadmap
 
-Drafted by Claude on 2026-11-28 from Michael's answers. A draft until he confirms it. Dates are estimates; the checkpoint in May 2027 rescales them against real hours.
+Drafted by Claude on 2026-11-28 from Michael's answers. A draft until he confirms it.
 
 ## The two projects
 
 | | This repo | The search platform |
 |---|---|---|
 | When | Monday to Friday, one hour a day | Saturday and Sunday, about five hours |
-| What | Courses, and a deeper dive here into the topics they raise | The 37-month build, compare and contribute plan |
+| Aim | Ready for interview loops: coding, object-oriented design, system design | Open-source contributions and a search specialism |
+| What | Course exercises, then the data structure or algorithm behind them built here | The 37-month build, compare and contribute plan |
 | Who codes | Michael, with Claude walking him through it | Michael writes the core; Claude does scaffolding, harnesses, tests and review |
-| Output | Articles with tested Java and animations | Decision records, retrospectives, upstream pull requests |
+| Output | Solutions in `challenges/`, articles with tested Java and animations | Decision records, retrospectives, upstream pull requests |
 
 One blog serves both: this site. Decision records and retrospectives from the platform are published here as their own section.
 
 The platform plan itself lives in the platform repository once that exists. Until then its source is the context file exported on 2026-11-28.
 
-## The weekday rhythm
+## How the plan is kept
 
-One course chapter, then one topic from it taken further here.
+There is no calendar. [work-queue.md](work-queue.md) holds two ordered lists, one for weekdays and one for weekends, and each sitting takes the next unticked item. A missed day is a missed day; nothing is moved.
 
-| Day | Hour |
-|---|---|
-| Monday, Tuesday | The course chapter and its exercises. Solutions go in `challenges/`. |
-| Wednesday to Friday | One topic from that chapter, built here: the version that fails, the real one, tests, questions logged in `NOTES.md`. |
+Each finished item is ticked with its date. `python3 scripts/progress.py` reads those dates and prints how many items are done, the pace over the last four weeks, and the date each stage would finish at that pace. Claude runs it at the start of a sitting when asked, and at the end of every stage.
 
-An article with code, tests and an animation takes more than three hours, so expect one published article about every two weeks, not every week. Chapters that raise nothing new get no article.
+## Weekdays: interview preparation
 
-**Choosing the topic.** First choice is whatever the chapter leaned on. About one topic in four is instead a feeder: something the current platform phase needs that weekend (listed per phase below).
+Three stages, in this order. Each is finished before the next starts.
 
-## The weekday tracks
-
-In the order Michael gave. Chapter counts were read from the course pages on 2026-11-28. One chapter a week, with a catch-up week about every sixth week.
-
-| Track | Course | Chapters | Feeds | Estimated dates |
+| Stage | Course | What a sitting is | Items | At five a week |
 |---|---|---|---|---|
-| A | Coding interview patterns | 19 | `data-structures/`, `algorithms/`, `challenges/` | 30 November 2026 to 9 May 2027 |
-| B | Object-oriented design interview | 14 | `oo-design/`, `design-patterns/` | 10 May to August 2027 |
-| C | System design interview | 28 | `system-design/`, `distributed-systems/`, `microservices-patterns/` | August 2027 to March 2028 |
-| D | Machine learning system design interview | 11 | `machine-learning/` | April to June 2028 |
-| E | Generative AI system design interview | 11 | `machine-learning/` (language models, retrieval) | July to September 2028 |
+| A | Coding interview patterns, 19 chapters, 101 problems | One problem. After a chapter's problems, one timed review and then the data structure or algorithm the chapter rests on, built here | 180 | 36 weeks |
+| B | Object-oriented design interview, 14 chapters | Each design attempted before its chapter is read, then implemented in `oo-design/`, then compared with the book; then the pattern it leaned on in `design-patterns/` | 57 | 12 weeks |
+| C | System design interview, 28 chapters | Each design worked cold in 45 minutes, then compared with the chapter; then its key component built here | 103 | 21 weeks |
 
-After track E, weekday topics come from the platform phase alone.
+Starting on 30 November 2026 and never missing a day, stage A would end in August 2027, stage B in October 2027 and stage C in March 2028. Those dates are a ceiling on speed, not a forecast; the forecast is whatever `scripts/progress.py` prints.
 
-The work items for each day up to the May 2027 checkpoint are in [roadmap-daily.md](roadmap-daily.md). Each checkpoint writes the next six months of days; planning single days further ahead than that would be guesswork.
+Stage A covers, in course order: dynamic array, open-addressing hash set, linked list, LRU cache, cycle detection, ring buffer and deque, binary search, stacks and queues, binary heap, sweep line, prefix sums and the Fenwick tree, tree traversal, balanced search tree, trie, graph traversal, topological sort, union-find, shortest paths, backtracking, dynamic programming, greedy algorithms, merge sort and quicksort, quickselect, bit set, and exact integer arithmetic.
 
-## The weekend phases
+If stage A needs to go faster, the lever is the Topic items: a topic can stop after its tests, with no article.
 
-Month 1 of the platform plan is December 2026.
+## Weekends: the search platform and open source
 
-| Phase | Theme | Dates | Feeder topics to write here |
+Month 1 of the platform plan is December 2026. The dates are the platform plan's own and move with the real pace.
+
+| Phase | Theme | Planned dates | Topics it can feed to this site |
 |---|---|---|---|
 | 0 | Harnesses, data, blog | Dec 2026 to Jan 2027 | Percentiles and tail latency; open and closed load models |
 | 1 | Storage and lexical search | Feb to May 2027 | LSM tree, bloom filter, skip list, B-tree, inverted index, BM25, WAND |
@@ -62,13 +56,24 @@ Month 1 of the platform plan is December 2026.
 | 8 | Engine depth | May to Aug 2029 | Column stores, expression evaluation |
 | 9 | Platform | Sep to Dec 2029 | Hybrid logical clocks, load balancing, SIMD |
 
-Where the tracks line up well: track C (system design) runs beside phases 2, 3a and 3b, and tracks D and E (machine learning) run just before and into phase 5. Where they do not: phase 2 needs vector topics while the weekday course is object-oriented design and then system design, so those weeks lean on feeder topics.
+Phases 0 and 1 are itemised in the work queue. Each later phase is itemised when the one before it ends.
+
+The topics in the last column are written on weekends, as part of the phase that needs them, and only when writing one helps the platform work. They are not in the weekday list. Several return in weekday stage C (consistent hashing, bloom filter, skip list, inverted index), where the earlier weekend work is reused.
+
+## Machine learning and generative AI
+
+Not on a schedule. The two courses (Machine learning system design interview, 11 chapters, and Generative AI system design interview, 11 chapters) are read on weekends, a chapter at a time, when the platform or an upstream contribution needs what the chapter teaches. Articles that come out of them go in `machine-learning/`.
+
+| Platform phase | What it is likely to need |
+|---|---|
+| 2, vectors and hybrid | Embeddings, nearest-neighbour search, evaluation of retrieval |
+| 5, ranking, agents, cited answers | Learning to rank, language models, retrieval-augmented generation |
+| 6, personalisation | Recommendation, two-tower models, bandits |
 
 ## Checkpoints
 
-- Every three months: which phase gate passed, how many articles were published, what merged upstream.
-- May 2027 (month 6): compare real hours with this plan and rescale both columns.
-- If the weekdays fall behind, skip articles, not chapters. If the weekends fall behind, cut in the order the platform plan gives.
+- At the end of each weekday stage and each platform phase: run `python3 scripts/progress.py`, note the pace, and decide whether anything in the next stage should be cut.
+- If the weekdays fall behind, drop articles, not problems. If the weekends fall behind, cut in the order the platform plan gives.
 
 ## Still to decide
 
