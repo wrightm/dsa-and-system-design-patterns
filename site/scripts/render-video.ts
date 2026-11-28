@@ -6,12 +6,12 @@ import fs from "node:fs";
 import path from "node:path";
 import { bundle } from "@remotion/bundler";
 import { renderMedia, selectComposition } from "@remotion/renderer";
+import { ANIMATION_ID } from "../lib/animation-name";
 import { readJson } from "../lib/read-json";
 import { validateTrace } from "../lib/trace/validate";
 import { FPS, MAX_FRAMES } from "../remotion/interpolate";
 import type { TraceVideoProps } from "../remotion/TraceVideo";
 
-const ID = /^([a-z0-9-]+\/[a-z0-9-]+)\/[a-z0-9-]+$/;
 
 export type VideoDeps = {
   /** The site folder, which holds `content/traces` and `remotion/index.ts`. */
@@ -37,7 +37,7 @@ export const DEFAULTS: VideoDeps = {
 
 async function render([id, output]: string[], deps: VideoDeps) {
   // No id at all reads as "undefined", which is not an id either.
-  const match = ID.exec(String(id));
+  const match = ANIMATION_ID.exec(String(id));
   if (!match || !output) throw new Error("usage: pnpm video <module>/<slug>/<name> <output.mp4>");
   const shown = `content/traces/${id}.json`;
   const file = path.join(deps.site, shown);

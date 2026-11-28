@@ -2,10 +2,8 @@ import fs from "node:fs";
 import path from "node:path";
 import type { Nodes, Paragraph, Parent, Root, RootContent } from "mdast";
 import type { MdxJsxFlowElement } from "mdast-util-mdx-jsx";
+import { ANIMATION_IMAGE } from "./animation-name";
 import { missingAlt } from "./content/links";
-
-// Same rule as `animationImages` in lib/content/links.ts, which collect checks first.
-const ANIMATION = /^(?:.*\/)?animations\/([^/#]+)\.svg(?:#.*)?$/;
 
 export type RemarkAnimationsOptions = {
   /** The page path of a compiled file, relative to the docs folder: `data-structures/hashmap.md`. */
@@ -17,7 +15,7 @@ export type RemarkAnimationsOptions = {
 /** The animation an image stands for, or null for any other node. */
 function animationOf(node: Nodes): { name: string; alt: string } | null {
   if (node.type !== "image") return null;
-  const name = ANIMATION.exec(node.url)?.[1];
+  const name = ANIMATION_IMAGE.exec(node.url)?.[1];
   return name === undefined ? null : { name, alt: node.alt ?? "" };
 }
 

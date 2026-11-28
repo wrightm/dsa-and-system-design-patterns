@@ -211,6 +211,44 @@ describe("collect", () => {
     );
   });
 
+  const rule = "lowercase letters, digits and hyphens ([a-z0-9-]+)";
+
+  it.each(["Put", "put_all", "put.all", "püt"])("rejects an animation named %j in the article, naming it and the rule", (name) => {
+    const { repo, dir } = tempRepo();
+    fs.copyFileSync(path.join(dir, "animations/put.trace.json"), path.join(dir, `animations/${name}.trace.json`));
+    fs.appendFileSync(path.join(dir, "README.md"), `\n![x](animations/${name}.svg)\n`);
+    expect(() => collect({ repoRoot: repo, siteDir })).toThrow(
+      `data-structures/src/main/java/learn/ds/hashmap/README.md: animations/${name}.svg: ` +
+        `an animation name must be ${rule}`,
+    );
+  });
+
+  it("rejects a trace whose name breaks the rule even when no image uses it, naming the file", () => {
+    const { repo, dir } = tempRepo();
+    fs.copyFileSync(path.join(dir, "animations/put.trace.json"), path.join(dir, "animations/Put_All.trace.json"));
+    expect(() => collect({ repoRoot: repo, siteDir })).toThrow(
+      "data-structures/src/main/java/learn/ds/hashmap/animations/Put_All.trace.json: " +
+        `an animation name must be ${rule}`,
+    );
+  });
+
+  it("accepts lowercase letters, digits and hyphens in an animation name", () => {
+    const { repo, dir } = tempRepo();
+    fs.copyFileSync(path.join(dir, "animations/put.trace.json"), path.join(dir, "animations/put-2.trace.json"));
+    fs.appendFileSync(path.join(dir, "README.md"), "\n![x](animations/put-2.svg)\n");
+    collect({ repoRoot: repo, siteDir });
+    expect(exists("content/traces/data-structures/hashmap/put-2.json")).toBe(true);
+  });
+
+  it("rejects an article with animations whose folder name breaks the rule, since it is part of the id", () => {
+    const { repo, dir } = tempRepo();
+    const moved = path.join(path.dirname(dir), "Hash_Map");
+    fs.renameSync(dir, moved);
+    expect(() => collect({ repoRoot: repo, siteDir })).toThrow(
+      `data-structures/src/main/java/learn/ds/Hash_Map: an article with animations needs a folder name of ${rule}`,
+    );
+  });
+
   it("ignores an animations image inside a code fence", () => {
     const { repo, dir } = tempRepo();
     fs.appendFileSync(path.join(dir, "README.md"), "\n```md\n![x](animations/typo.svg)\n```\n");

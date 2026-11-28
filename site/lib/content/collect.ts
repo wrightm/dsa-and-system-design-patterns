@@ -4,6 +4,7 @@ import { stringify } from "yaml";
 import { type Article, BRANCH, findArticles, GITHUB, MODULES, pagePath } from "./articles";
 import { catalogueFiles, catalogueProgress, catalogueTitle } from "./catalogue";
 import { animationImages, buildPages, IMAGES_DIR, markdownText as md, missingAlt, rewriteLinks } from "./links";
+import { isAnimationName, NAME_RULE } from "../animation-name";
 import { readJson } from "../read-json";
 import { validateTrace } from "../trace/validate";
 
@@ -80,6 +81,9 @@ export function collect({ repoRoot, siteDir }: CollectOptions): Article[] {
     });
     writeDoc(docPath, header + body.replace(/\n+$/, "") + "\n" + footer);
     for (const { name, alt } of animationImages(article.body)) {
+      if (!isAnimationName(name)) {
+        throw new Error(`${article.sourcePath}: animations/${name}.svg: an animation name must be ${NAME_RULE}`);
+      }
       if (alt.trim() === "") throw new Error(missingAlt(article.sourcePath, name));
       if (!fs.existsSync(path.join(path.dirname(source), "animations", `${name}.trace.json`))) {
         throw new Error(`${article.sourcePath}: no trace for animations/${name}.svg`);
@@ -91,11 +95,16 @@ export function collect({ repoRoot, siteDir }: CollectOptions): Article[] {
   function collectTraces(article: Article, articleDir: string) {
     const animations = path.join(articleDir, "animations");
     if (!fs.existsSync(animations)) return;
+    if (!isAnimationName(article.slug)) {
+      const folder = path.posix.dirname(article.sourcePath);
+      throw new Error(`${folder}: an article with animations needs a folder name of ${NAME_RULE}`);
+    }
     const slugDir = `${article.module}/${article.slug}`;
     for (const file of fs.readdirSync(animations).sort()) {
       if (!file.endsWith(".trace.json")) continue;
       const name = file.slice(0, -".trace.json".length);
       const shown = path.relative(repoRoot, path.join(animations, file)).split(path.sep).join("/");
+      if (!isAnimationName(name)) throw new Error(`${shown}: an animation name must be ${NAME_RULE}`);
       const trace = validateTrace(readJson(path.join(animations, file), shown), shown);
       copy(path.join(animations, file), path.join(traces, slugDir, `${name}.json`));
       for (const ref of new Set(trace.steps.flatMap((s) => (s.source ? [s.source.file] : [])))) {

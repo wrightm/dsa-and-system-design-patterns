@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { ANIMATION_ID } from "../lib/animation-name";
 import { readJson } from "../lib/read-json";
 import { slimState } from "../lib/render/hash-table/layout";
 import { BASE_PATH } from "../lib/site";
@@ -8,7 +9,6 @@ import { validateTrace } from "../lib/trace/validate";
 import { type AnimationStep, HashTablePlayer } from "./HashTablePlayer";
 import { CONTEXT_LINES, type Excerpt } from "./SourceExcerpt";
 
-const ID = /^[a-z0-9-]+\/[a-z0-9-]+\/[a-z0-9-]+$/;
 const NOSCRIPT_RULE = "[data-animation-player]{display:none}";
 
 /**
@@ -20,7 +20,7 @@ const RENDERERS: Record<Trace["kind"], typeof HashTablePlayer> = { "hash-table":
 /** The validated trace for an animation id, from `<content>/traces`. Errors name the file. */
 export function loadTrace(id: string, content: string): Trace {
   const shown = `content/traces/${id}.json`;
-  if (!ID.test(id)) throw new Error(`Animation: id must be <module>/<slug>/<name>, found ${JSON.stringify(id)}`);
+  if (!ANIMATION_ID.test(id)) throw new Error(`Animation: id must be <module>/<slug>/<name>, found ${JSON.stringify(id)}`);
   const file = path.join(content, "traces", `${id}.json`);
   if (!fs.existsSync(file)) throw new Error(`${shown}: no trace for animation ${id}`);
   return validateTrace(readJson(file, shown), shown);

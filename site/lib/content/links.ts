@@ -3,12 +3,11 @@ import path from "node:path";
 import type { Definition, Image, Link, Nodes, Root } from "mdast";
 import { fromMarkdown } from "mdast-util-from-markdown";
 import { gfm } from "micromark-extension-gfm";
+import { ANIMATION_IMAGE } from "../animation-name";
 import { type Article, BRANCH, GITHUB, pagePath } from "./articles";
 import { catalogueFiles } from "./catalogue";
 
 const EXTERNAL = /^([a-z][a-z0-9+.-]*:|#|\/\/)/i;
-// An animation's still: `animations/<name>.svg`, captured as <name>.
-const ANIMATION = /^(?:.*\/)?animations\/([^/#]+)\.svg(?:#.*)?$/;
 
 function posix(p: string): string {
   return p.split(path.sep).join("/");
@@ -52,7 +51,7 @@ function* allNodes(node: Nodes): Generator<Nodes> {
 /** Each `![alt](animations/<name>.svg)` image outside code: its name (no extension) and alt text. */
 export function animationImages(markdown: string): { name: string; alt: string }[] {
   return [...allNodes(parse(markdown))].flatMap((node) => {
-    const name = node.type === "image" ? ANIMATION.exec(node.url)?.[1] : undefined;
+    const name = node.type === "image" ? ANIMATION_IMAGE.exec(node.url)?.[1] : undefined;
     return name === undefined ? [] : [{ name, alt: (node as Image).alt! }];
   });
 }
@@ -140,7 +139,7 @@ export function rewriteLinks(
   for (const node of nodes) {
     if (node.type !== "link" && node.type !== "image" && node.type !== "definition") continue;
     const image = node.type === "definition" ? imageIds.has(node.identifier) : node.type === "image";
-    const animation = image ? ANIMATION.exec(node.url)?.[1] : undefined;
+    const animation = image ? ANIMATION_IMAGE.exec(node.url)?.[1] : undefined;
     if (animation !== undefined) {
       if (node.type === "image") continue;
       const file = `animations/${animation}.svg`;
