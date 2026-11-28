@@ -69,7 +69,7 @@ data-structures/src/test/java/learn/ds/hashmap/
 | [`benchmarks`](benchmarks/) | `learn.bench` | JMH benchmarks behind performance claims |
 | [`trace`](trace/) | `learn.trace` | Records the steps an implementation takes, for the animations |
 
-Other folders: [`topics/`](topics/README.md) is the catalogue, [`templates/`](templates/) holds the article templates, [`site/`](site/) builds the website (a Next.js static export; [CONTRIBUTING.md](CONTRIBUTING.md#preview-the-site-locally) shows how to preview it), [`blog/linkedin/`](blog/linkedin/) keeps the post that announces each article, and [`docs/roadmap.md`](docs/roadmap.md) with [`docs/work-queue.md`](docs/work-queue.md) is the plan: what gets worked on next, in order. `python3 scripts/progress.py` reports how far through it the work is.
+Other folders: [`topics/`](topics/README.md) is the catalogue, [`templates/`](templates/) holds the article templates, [`site/`](site/) builds the website (a Next.js static export; [CONTRIBUTING.md](CONTRIBUTING.md#preview-the-site-locally) shows how to preview it), [`blog/linkedin/`](blog/linkedin/) keeps the post that announces each article, and [`docs/roadmap.md`](docs/roadmap.md) is the plan, with [`docs/weekday-plan.md`](docs/weekday-plan.md) and [`docs/weekend-plan.md`](docs/weekend-plan.md) listing what gets worked on next, in order. `python3 scripts/progress.py` reports how far through it the work is.
 
 ## Start a new topic
 

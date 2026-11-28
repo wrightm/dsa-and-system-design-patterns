@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Reports progress through docs/work-queue.md and where the current pace leads.
+"""Reports progress through the weekday and weekend plans and where the current pace leads.
 
     python3 scripts/progress.py
 
-The queue has no dates. An item is ticked with the day it was done, and this script turns those
+The plans (docs/weekday-plan.md and docs/weekend-plan.md) have no dates. An item is ticked with the day it was done, and this script turns those
 days into a pace (items a week over the last four weeks) and a projected finish for each stage.
 Uses only the standard library.
 """
@@ -15,13 +15,18 @@ import sys
 from datetime import date, timedelta
 from pathlib import Path
 
-QUEUE = Path(__file__).resolve().parent.parent / "docs" / "work-queue.md"
-ITEM = re.compile(r"^- \[( |x)\] ([WP])\d{3} .*?(?: \(done (\d{4}-\d{2}-\d{2})\))?$")
-LANES = {"W": ("Weekdays", 10.0), "P": ("Weekends", 2.0)}
+DOCS = Path(__file__).resolve().parent.parent / "docs"
+PLANS = ("weekday-plan.md", "weekend-plan.md")
+ITEM = re.compile(r"^- \[( |x)\] ([WLP])\d{3} .*?(?: \(done (\d{4}-\d{2}-\d{2})\))?$")
+LANES = {
+    "W": ("Weekday practice", 10.0),
+    "L": ("Weekday learning and blog", 5.0),
+    "P": ("Weekends", 2.0),
+}
 WINDOW = timedelta(weeks=4)
 
 
-def read_queue(text: str):
+def read_queue(text: str, name: str = "plan"):
     """Yields (lane, stage, done, day) for each item, with the stage taken from the H2 above it."""
     stage = ""
     for number, line in enumerate(text.split("\n"), start=1):
@@ -29,12 +34,12 @@ def read_queue(text: str):
             stage = line[3:]
         match = ITEM.match(line)
         if not match:
-            if line.startswith("- [") and re.match(r"^- \[.\] [WP]\d", line):
-                raise SystemExit(f"docs/work-queue.md:{number}: cannot read this item: {line}")
+            if line.startswith("- [") and re.match(r"^- \[.\] [WLP]\d", line):
+                raise SystemExit(f"docs/{name}:{number}: cannot read this item: {line}")
             continue
         ticked, lane, day = match.groups()
         if ticked == "x" and not day:
-            raise SystemExit(f"docs/work-queue.md:{number}: ticked without a date; add (done YYYY-MM-DD)")
+            raise SystemExit(f"docs/{name}:{number}: ticked without a date; add (done YYYY-MM-DD)")
         yield lane, stage, ticked == "x", date.fromisoformat(day) if day else None
 
 
@@ -47,8 +52,8 @@ def pace(days: list[date], today: date) -> float | None:
     return sum(1 for day in days if day >= start) / weeks
 
 
-def report(text: str, today: date) -> list[str]:
-    items = list(read_queue(text))
+def report(texts: dict[str, str], today: date) -> list[str]:
+    items = [item for name, text in texts.items() for item in read_queue(text, name)]
     out = []
     for lane, (name, planned) in LANES.items():
         mine = [item for item in items if item[0] == lane]
@@ -71,11 +76,12 @@ def report(text: str, today: date) -> list[str]:
             left += remaining
             done = len(in_stage) - remaining
             when = "finished" if left == 0 else f"about {(today + timedelta(weeks=left / rate)).isoformat()}"
-            out.append(f"  {stage.split(', ', 1)[-1]}: {done} of {len(in_stage)}, {when}")
+            out.append(f"  {stage}: {done} of {len(in_stage)}, {when}")
         out.append("")
     return out
 
 
 if __name__ == "__main__":
     today = date.fromisoformat(sys.argv[1]) if len(sys.argv) > 1 else date.today()
-    print("\n".join(report(QUEUE.read_text(encoding="utf-8"), today)))
+    texts = {name: (DOCS / name).read_text(encoding="utf-8") for name in PLANS}
+    print("\n".join(report(texts, today)))
