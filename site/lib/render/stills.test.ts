@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import type { Trace } from "../trace/types";
 import { validateTrace } from "../trace/validate";
 import { REPO_ROOT as repoRoot } from "../../test/repo-root";
-import { tempDir, writeFiles } from "../../test/temp";
+import { git as inRepo, tempDir, tempRepo, writeFiles } from "../../test/temp";
 import { findTraces, renderStill, stillPathOf, wrap } from "./stills";
 
 afterEach(() => {
@@ -132,21 +132,37 @@ describe("committed stills", () => {
     expect(shown.filter((f) => f.startsWith("site/"))).toEqual([]);
   });
 
-  it("skips build output, dependencies, the site and dot-folders, and sorts what it finds", () => {
-    const root = tempDir("traces");
-    const files = ["b/x.trace.json", "a/x.trace.json", "a/y.trace.json"];
+  it("asks git: committed and new traces count, ignored folders, the site and deleted files do not", () => {
+    const root = tempRepo("traces");
+    const git = (...args: string[]) => inRepo(root, ...args);
     writeFiles(root, {
-      ...Object.fromEntries(files.map((f) => [f, "{}"])),
-      "node_modules/m/x.trace.json": "{}",
-      "a/build/x.trace.json": "{}",
+      ".gitignore": "bin/\nout/\n",
+      "b/x.trace.json": "{}",
+      "gone.trace.json": "{}",
       "site/x.trace.json": "{}",
-      ".git/x.trace.json": "{}",
-      "a/x.trace.json.bak": "{}",
     });
-    const list = fs.readdirSync;
-    vi.spyOn(fs, "readdirSync").mockImplementation(((dir: fs.PathLike, options: never) =>
-      (list(dir, options) as unknown[]).reverse()) as typeof fs.readdirSync);
-    expect(findTraces(root).map((f) => path.relative(root, f))).toEqual(["a/x.trace.json", "a/y.trace.json", "b/x.trace.json"]);
+    git("add", ".");
+    git("commit", "-q", "-m", "first");
+    fs.unlinkSync(path.join(root, "gone.trace.json"));
+    writeFiles(root, {
+      "a/new.trace.json": "{}",
+      "a/x.trace.json.bak": "{}",
+      "a/bin/x.trace.json": "{}",
+      "out/x.trace.json": "{}",
+      "a b/spaced.trace.json": "{}",
+    });
+    expect(findTraces(root).map((f) => path.relative(root, f))).toEqual([
+      "a b/spaced.trace.json",
+      "a/new.trace.json",
+      "b/x.trace.json",
+    ]);
+  });
+
+  it("fails when the folder is not in a git repository", () => {
+    const dir = tempDir("not-git");
+    // Exactly git's one line, trimmed, after the folder.
+    expect(() => findTraces(dir)).toThrow(/^cannot ask git for the traces in (.+): fatal: not a git repository[^\n]*$/);
+    expect(() => findTraces(dir)).toThrow(`in ${dir}: fatal`);
   });
 
   it("puts a still beside its trace, replacing only the final extension", () => {

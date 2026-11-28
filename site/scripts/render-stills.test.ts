@@ -3,14 +3,14 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { renderStill } from "../lib/render/stills";
 import { validateTrace } from "../lib/trace/validate";
-import { FIXTURES, tempDir } from "../test/temp";
+import { FIXTURES, tempRepo } from "../test/temp";
 import { DEFAULTS, main } from "./render-stills";
 
 const fixture = path.join(FIXTURES, "repo/data-structures/src/main/java/learn/ds/hashmap/animations/put.trace.json");
 const animations = "data-structures/src/main/java/learn/ds/hashmap/animations";
 
 function repoWithTrace(text = fs.readFileSync(fixture, "utf8")) {
-  const repo = tempDir("stills-main");
+  const repo = tempRepo("stills-main");
   fs.mkdirSync(path.join(repo, animations), { recursive: true });
   fs.writeFileSync(path.join(repo, animations, "put.trace.json"), text);
   return repo;

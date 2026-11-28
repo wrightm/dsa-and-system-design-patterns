@@ -1,3 +1,4 @@
+import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -128,24 +129,22 @@ export function renderStill(trace: Trace): string {
   return `${renderToStaticMarkup(svg)}\n`;
 }
 
-const SKIP = new Set(["site", "node_modules", "build"]);
-
-/** Every `*.trace.json` in the topic modules, sorted. Skips `site/`, build output and dot-directories. */
+/**
+ * Every `*.trace.json` git would commit, outside `site/`, in path order: tracked files still on
+ * disk and new files not yet added, but nothing in a git-ignored folder such as `build/` or `bin/`.
+ */
 export function findTraces(repoRoot: string): string[] {
-  const found: string[] = [];
-  const walk = (dir: string) => {
-    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-      if (entry.name.startsWith(".")) continue;
-      const full = path.join(dir, entry.name);
-      if (entry.isDirectory()) {
-        if (!SKIP.has(entry.name)) walk(full);
-      } else if (entry.name.endsWith(".trace.json")) {
-        found.push(full);
-      }
-    }
-  };
-  walk(repoRoot);
-  return found.sort();
+  const git = spawnSync(
+    "git",
+    ["ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", "*.trace.json", ":(exclude)site"],
+    { cwd: repoRoot, encoding: "utf8" },
+  );
+  if (git.status !== 0) throw new Error(`cannot ask git for the traces in ${repoRoot}: ${git.stderr.trim()}`);
+  return git.stdout
+    .split("\0")
+    .filter((file) => file !== "")
+    .map((file) => path.join(repoRoot, file))
+    .filter((file) => fs.existsSync(file));
 }
 
 /** `<name>.svg` beside `<name>.trace.json`. */
