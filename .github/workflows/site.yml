@@ -1,8 +1,11 @@
 name: site
 
 # Builds and tests the Next.js static export in site/. Pull requests run every check;
-# only a push to main (or a manual run on main) deploys to GitHub Pages. Together the two jobs
-# run what `pnpm verify` runs locally: coverage, build and smoke tests in one, mutation in the other.
+# only a push to main (or a manual run on main) deploys to GitHub Pages. Together the build and
+# mutation jobs run what `pnpm verify` runs locally: coverage, build and smoke tests in one,
+# mutation in the other. The traces job runs the Gradle checks, whose freshness tests compare each
+# committed trace (and its source line numbers) with what the Java code records now, so a stale
+# animation cannot deploy. Only that job needs a JDK; the site build does not.
 on:
   push:
     branches: [main]
@@ -99,11 +102,23 @@ jobs:
           path: site/reports/mutation/
           if-no-files-found: ignore
 
+  traces:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 25
+      - uses: gradle/actions/setup-gradle@v6
+      - name: Check the committed traces are fresh
+        run: ./gradlew check
+
   deploy:
-    # Waits for mutation too: a change is not done until every gate passes, and that includes
-    # what reaches the live site. The two jobs run side by side, so this costs no extra time
-    # unless mutation is the slower of the two.
-    needs: [build, mutation]
+    # Waits for mutation and traces too: a change is not done until every gate passes, and that
+    # includes what reaches the live site. The jobs run side by side, so this costs no extra time
+    # unless one of them is slower than the build.
+    needs: [build, mutation, traces]
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment:
