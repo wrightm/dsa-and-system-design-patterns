@@ -1,11 +1,11 @@
 ---
 title: Home
-description: Data structures, algorithms, design patterns and distributed system patterns, built from scratch in Java and compared with production source code.
+description: Data structures, algorithms, machine learning, design patterns and distributed system patterns, built from scratch in Java and compared with production source code.
 ---
 
 # DSA and system design patterns in Java
 
-Data structures, algorithms, design patterns and distributed system patterns. Each one is built from scratch in Java, tested, and then compared with the code that runs in production.
+Data structures, algorithms, machine learning, design patterns and distributed system patterns. Each one is built from scratch in Java, tested, and then compared with the code that runs in production.
 
 ## Why another set of tutorials
 

@@ -3,7 +3,7 @@
 [![build](https://github.com/wrightm/dsa-and-system-design-patterns/actions/workflows/ci.yml/badge.svg)](https://github.com/wrightm/dsa-and-system-design-patterns/actions/workflows/ci.yml)
 [![site](https://github.com/wrightm/dsa-and-system-design-patterns/actions/workflows/site.yml/badge.svg)](https://github.com/wrightm/dsa-and-system-design-patterns/actions/workflows/site.yml)
 
-Data structures, algorithms, design patterns and distributed system patterns, each one built from scratch in Java, tested, and written up as an article.
+Data structures, algorithms, machine learning, design patterns and distributed system patterns, each one built from scratch in Java, tested, and written up as an article.
 
 **Read the articles:** <https://wrightm.github.io/dsa-and-system-design-patterns/>
 
