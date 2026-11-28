@@ -30,17 +30,19 @@ An article with code, tests and an animation takes more than three hours, so exp
 
 ## The weekday tracks
 
-In the order Michael gave. Chapter counts are from Claude's memory of the courses and need checking against the course pages.
+In the order Michael gave. Chapter counts were read from the course pages on 2026-11-28. One chapter a week, with a catch-up week about every sixth week.
 
-| Track | Course | Feeds | Estimated dates |
-|---|---|---|---|
-| A | Coding interview patterns (about 19 chapters) | `data-structures/`, `algorithms/`, `challenges/` | December 2026 to April 2027 |
-| B | Object-oriented design interview | `oo-design/`, `design-patterns/` | May to July 2027 |
-| C | System design interview | `system-design/`, `distributed-systems/`, `microservices-patterns/` | August to November 2027 |
-| D | Machine learning system design interview | `machine-learning/` | December 2027 to March 2028 |
-| E | Generative AI system design interview | `machine-learning/` (language models, retrieval) | April to July 2028 |
+| Track | Course | Chapters | Feeds | Estimated dates |
+|---|---|---|---|---|
+| A | Coding interview patterns | 19 | `data-structures/`, `algorithms/`, `challenges/` | 30 November 2026 to 9 May 2027 |
+| B | Object-oriented design interview | 14 | `oo-design/`, `design-patterns/` | 10 May to August 2027 |
+| C | System design interview | 28 | `system-design/`, `distributed-systems/`, `microservices-patterns/` | August 2027 to March 2028 |
+| D | Machine learning system design interview | 11 | `machine-learning/` | April to June 2028 |
+| E | Generative AI system design interview | 11 | `machine-learning/` (language models, retrieval) | July to September 2028 |
 
 After track E, weekday topics come from the platform phase alone.
+
+The work items for each day up to the May 2027 checkpoint are in [roadmap-daily.md](roadmap-daily.md). Each checkpoint writes the next six months of days; planning single days further ahead than that would be guesswork.
 
 ## The weekend phases
 
@@ -60,16 +62,7 @@ Month 1 of the platform plan is December 2026.
 | 8 | Engine depth | May to Aug 2029 | Column stores, expression evaluation |
 | 9 | Platform | Sep to Dec 2029 | Hybrid logical clocks, load balancing, SIMD |
 
-Where the tracks line up well: track C (system design) runs beside phases 2 and 3a, and tracks D and E (machine learning) finish just before phase 5 needs them. Where they do not: phase 2 needs vector topics while the weekday course is still object-oriented design, so those weeks lean on feeder topics.
-
-## The next four weeks
-
-| Week of | Weekdays | Weekend |
-|---|---|---|
-| 30 Nov 2026 | Merge the site and the machine-learning module. Coding patterns chapter 1. | Settle the platform's open decisions (below). Create its repository and GitHub project. |
-| 7 Dec | Chapter 2. First topic built here with Claude walking through it. | Phase 0: load generator and latency harness. |
-| 14 Dec | Chapter 3. Finish and publish the first new article. | Phase 0: relevance harness. |
-| 21 Dec | Chapter 4, lighter over the holiday. | Phase 0: BM25 reference baseline with Pyserini. |
+Where the tracks line up well: track C (system design) runs beside phases 2, 3a and 3b, and tracks D and E (machine learning) run just before and into phase 5. Where they do not: phase 2 needs vector topics while the weekday course is object-oriented design and then system design, so those weeks lean on feeder topics.
 
 ## Checkpoints
 
