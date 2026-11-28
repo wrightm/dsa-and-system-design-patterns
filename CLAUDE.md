@@ -29,7 +29,7 @@ Michael's questions are raw material for the articles. This is the most importan
 ## Starting and finishing a topic
 
 - Start with `scripts/new-topic.sh <module> <slug> "Title"`. Add the topic to `topics/` if it is missing.
-- A topic is not done, and its article is not `status: published`, until: `./gradlew build` passes, `python3 scripts/check-links.py` passes, `pnpm verify` passes from `site/`, and every template section is filled.
+- A topic is not done, and its article is not `status: published`, until: `./gradlew build` passes, `python3 scripts/check-links.py` and `python3 scripts/check-docs.py` pass, `pnpm verify` passes from `site/`, and every template section is filled.
 - On publishing: set `status`, `date`, `summary` and the next `series` number in the front matter; tick the catalogue entry and link it to the article; add a row to the table in the root `README.md`; draft `blog/linkedin/NNN-<slug>.md`. If the article has an animation, the post can carry a video rendered from the same trace with `pnpm video`, saved under `blog/linkedin/media/` (see `blog/linkedin/README.md`). Like the text, it is never posted without Michael's approval.
 - When a challenge solution in `challenges/` uses a topic, link it from that article's "Seen in" line, and link the article from the solution.
 
@@ -54,7 +54,21 @@ The site's tests are a gate, not a report. These hold for every change under `si
 - Test output stays clean: no warnings, no stray logging, no React `act` notices.
 - A change is not done until `pnpm verify` passes. Report the real numbers from that run (tests passed, coverage, mutants killed out of the total, smoke tests passed and pages covered), never a summary from memory.
 
+## Keeping the guides accurate
+
+`README.md`, `CONTRIBUTING.md`, `CLAUDE.md` and each module's `README.md` are part of every change, not a follow-up.
+
+- Before opening or updating a pull request, read the diff and ask of each guide: does anything it says about these files, commands, gates, versions or settings still hold? Fix it in the same pull request and say what you updated in the description.
+- `python3 scripts/check-docs.py` checks what a script can: module and article tables, catalogue index, `pnpm` commands, the `pnpm verify` steps, named paths and pinned versions. It runs in CI beside `scripts/check-links.py`. Run both before pushing.
+- When you add something a guide describes that the script could check but does not, add the check to `scripts/check-docs.py` in the same pull request.
+- The script cannot read prose. A passing check is not evidence the guides are accurate; reading them against the diff is.
+
+## Pull requests and `main`
+
+- `main` is protected: no direct pushes, no force pushes. Work on a branch and open a pull request. The required checks are `java build`, `site build`, `mutation` and `traces`.
+- Merging into `main` deploys the website, and the `smoke-live` job then tests the live site. Only merge when asked.
+- Merged branches are deleted automatically. Actions in `.github/workflows/` are pinned to commit hashes with the version in a comment; Dependabot (`.github/dependabot.yml`) keeps them, Gradle and the site's packages current.
+
 ## Publishing outside the repo
 
-- Pushing to `main` deploys the website. Only push when asked.
 - Nothing is posted to LinkedIn, or anywhere else outside GitHub, without Michael approving the exact text first.

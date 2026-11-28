@@ -34,13 +34,40 @@ The [hash map article](data-structures/src/main/java/learn/ds/hashmap/README.md)
 ## 4. Publish
 
 1. `./gradlew build` passes.
-2. `python3 scripts/check-links.py` passes.
+2. `python3 scripts/check-links.py` and `python3 scripts/check-docs.py` pass.
 3. In the article's front matter set `status: published`, the `date`, a one-sentence `summary`, and the next free `series` number.
 4. Tick the entry in the catalogue and link its name to the article.
 5. Add the article to the table in the root README.
 6. Draft the announcement in `blog/linkedin/NNN-<slug>.md`.
 
-Pushing to `main` rebuilds the website. Articles still marked `draft` are left out of it.
+Merging the pull request into `main` rebuilds the website. Articles still marked `draft` are left out of it.
+
+## Pull requests
+
+Every change reaches `main` through a pull request; `main` does not accept direct pushes. A pull request can be merged when its four checks pass:
+
+| Check | Workflow | What it runs |
+|---|---|---|
+| `java build` | `.github/workflows/ci.yml` | `./gradlew build`, then the link and document checks |
+| `site build` | `.github/workflows/site.yml` | collect, type check, unit tests with coverage, build, smoke tests |
+| `mutation` | `.github/workflows/site.yml` | every mutant of the site's code |
+| `traces` | `.github/workflows/site.yml` | the Gradle checks, so a stale animation cannot deploy |
+
+After a merge the site workflow deploys to GitHub Pages and then runs the smoke tests again against the live site (the `smoke-live` job). The merged branch is deleted automatically. Dependabot opens a grouped pull request each week for GitHub Actions, Gradle and the site's packages; actions are pinned to commit hashes, with the version in a comment beside each.
+
+## Keeping the guides accurate
+
+`README.md`, `CONTRIBUTING.md` and `CLAUDE.md` are part of every change: a pull request that moves a file, renames a command, adds a module or changes a gate updates the guides in the same pull request. `python3 scripts/check-docs.py` runs in CI and fails when it can see they have drifted:
+
+- a Gradle module with no row in the README's layout table, or a row with no module;
+- a published article missing from "Published so far", or numbered differently from its `series`;
+- a catalogue file not listed in `topics/README.md`;
+- a `pnpm` command that is not a script in `site/package.json`;
+- the table of `pnpm verify` steps differing from the script;
+- a file or folder named in backticks that does not exist;
+- a Java or pnpm version that differs from the one the build pins.
+
+The script checks facts, not prose. Whether an explanation still reads true is for the author and the reviewer, and the pull request template asks.
 
 ## Adding an animation
 
@@ -110,4 +137,10 @@ lib/render/stills.tsx:151:28
 
 That one came up when the site's mutation testing was first switched on, in `stillPathOf` (the line number moves as the file changes). Read it as a question: what input would behave differently with this change? Here it is a path with `.trace.json` somewhere before its end, such as a folder named `a.trace.json`. A test that `stillPathOf("/r/a.trace.json/put.trace.json")` is `"/r/a.trace.json/put.svg"` passes on the real code and fails on the mutant, so the mutant is killed. Very rarely a mutant changes nothing anyone could observe (an equivalent mutant). Then mark that line with `// Stryker disable next-line <mutator>: <why no test can tell the difference>` and mention it in the pull request.
 
-**Smoke tests.** `e2e/pages.spec.ts` opens every page in `out/` and checks that it returns 200 with a title and a single visible heading, logs no errors, fails no requests, links only to pages and headings that exist, loads every image with alt text, shows the navigation, that each animation's still is built and has a player beside it, and that each player draws and steps forward. A separate test checks that an address with no page answers 404 with the not-found page. A new page is covered as soon as it is built. A new interactive feature also needs a test of its own in `e2e/smoke.spec.ts`.
+**Smoke tests.** `e2e/pages.spec.ts` opens every page in `out/` and checks that it returns 200 with a title and a single visible heading, logs no errors, fails no requests, links only to pages and headings that exist, loads every image with alt text, shows the navigation, that each animation's still is built and has a player beside it, and that each player draws and steps forward. A separate test checks that an address with no page answers 404 with the not-found page. A new page is covered as soon as it is built. A new interactive feature also needs a test of its own in `e2e/smoke.spec.ts`. The same tests run against a deployed copy when `SMOKE_ORIGIN` names its origin, which is how the site workflow checks the live site after each deploy:
+
+```bash
+SMOKE_ORIGIN=https://wrightm.github.io pnpm exec playwright test
+```
+
+Build first, because the tests read `out/` to know which pages to expect.

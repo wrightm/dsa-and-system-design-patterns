@@ -1,0 +1,12 @@
+## What changed and why
+
+## Checks
+
+- [ ] `./gradlew build` passes
+- [ ] `python3 scripts/check-links.py` and `python3 scripts/check-docs.py` pass
+- [ ] For a change under `site/`: `pnpm verify` passes (numbers below)
+- [ ] `README.md`, `CONTRIBUTING.md` and `CLAUDE.md` still describe the repo after this change, read against the diff, not only by the script
+
+## Guides updated
+
+<!-- Which guide sections changed, or "none needed" with the reason. -->

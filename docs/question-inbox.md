@@ -33,3 +33,13 @@ Decided by Michael on 2026-11-27: "algorithms from scratch, create the machine-l
 ### 2026-11-27: did you add topics around neural networks and all the different algorithms and how to build an LLM
 
 Mostly yes in the first draft: a neural networks section (neuron to backpropagation, a small autodiff engine, convolutional and recurrent networks) and a language models section ending in "A small GPT, trained on a small text". Gaps Claude found on re-reading and then added: preparing training data, the training loop and perplexity, causal masking, loading GPT-2 weights, fine-tuning, instruction tuning, encoder and decoder variants, plus VAEs, GANs, diffusion models and graph neural networks.
+
+## Repository and CI (not a topic)
+
+### 2026-11-28: can you check the repo on github and make sure it is setup correctly follow best practices and also its deployed to github pages and we can run the smoke tests against it. is that built into the ci / cd?
+
+It was not built in. CI ran the Playwright smoke tests against a local server on the built `out/` folder and then deployed; nothing tested the deployed site. Fixed by letting `playwright.config.ts` take a `SMOKE_ORIGIN` and adding a `smoke-live` job that runs the same tests against GitHub Pages after each deploy. The settings check found Pages, HTTPS, secret scanning and the read-only workflow token already right; Dependabot alerts and security updates, private vulnerability reporting and delete-branch-on-merge were off and were switched on.
+
+### 2026-11-28: can we make sure the README.md, CONTRIBUTING.md and other documents are updated and kept accurate on every PR as well I would like the agent to maintain that and CI checks /validations
+
+Three parts. `scripts/check-docs.py` runs in CI and fails when a guide disagrees with the repo on something a script can check (module table, published articles, catalogue index, `pnpm` commands, the `pnpm verify` steps, named paths, pinned versions). `CLAUDE.md` gained "Keeping the guides accurate", which makes reading the guides against the diff part of every pull request for an agent. The pull request template asks the same of a person. The script cannot judge prose, so the rule says a passing check is not evidence on its own.
