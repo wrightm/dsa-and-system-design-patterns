@@ -312,6 +312,29 @@ describe("collect", () => {
     expect(exists("content/traces/data-structures/trie")).toBe(false);
   });
 
+  it("escapes | [ and ] in titles and summaries, so they cannot break a link or a table cell", () => {
+    const { repo } = tempRepo();
+    const dir = path.join(repo, "data-structures/src/main/java/learn/ds/pipe");
+    fs.mkdirSync(dir);
+    fs.writeFileSync(
+      path.join(dir, "README.md"),
+      '---\ntitle: "A | b [c] d"\nsummary: "x | y ] z ["\nstatus: published\ndate: 2026-11-22\nseries: 2\n---\n# A\n',
+    );
+    const catalogue = path.join(repo, "topics/data-structures.md");
+    fs.writeFileSync(catalogue, fs.readFileSync(catalogue, "utf8").replace(/^# .*/, "# Lists | [and] maps"));
+    collect({ repoRoot: repo, siteDir });
+    const title = "A \\| b \\[c\\] d";
+    const summary = "x \\| y \\] z \\[";
+    expect(read("content/docs/data-structures/index.md")).toContain(`- **[${title}](pipe.md)**: ${summary}\n`);
+    expect(read("content/docs/series.md")).toContain(
+      `| 2 | **[${title}](data-structures/pipe.md)**<br>${summary} | [Data structures](data-structures/index.md) | 2026-11-22 |`,
+    );
+    expect(read("content/docs/index.md")).toContain(`- **[${title}](data-structures/pipe.md)**<br>${summary}`);
+    expect(read("content/docs/catalogue/index.md")).toContain("| [Lists \\| \\[and\\] maps](data-structures.md) |");
+    // The front matter is YAML, which needs no Markdown escapes.
+    expect(read("content/docs/data-structures/pipe.md")).toMatch(/^---\ntitle: A \| b \[c\] d\n/);
+  });
+
   it("replaces what it wrote last time and leaves the rest of public/ alone", () => {
     fs.mkdirSync(path.join(siteDir, "content/docs"), { recursive: true });
     fs.writeFileSync(path.join(siteDir, "content/docs/stale.md"), "old");

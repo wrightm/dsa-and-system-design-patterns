@@ -3,7 +3,7 @@ import path from "node:path";
 import { stringify } from "yaml";
 import { type Article, BRANCH, findArticles, GITHUB, MODULES, pagePath } from "./articles";
 import { catalogueFiles, catalogueProgress, catalogueTitle } from "./catalogue";
-import { animationImages, buildPages, IMAGES_DIR, missingAlt, rewriteLinks } from "./links";
+import { animationImages, buildPages, IMAGES_DIR, markdownText as md, missingAlt, rewriteLinks } from "./links";
 import { readJson } from "../read-json";
 import { validateTrace } from "../trace/validate";
 
@@ -121,7 +121,7 @@ export function collect({ repoRoot, siteDir }: CollectOptions): Article[] {
     ];
     if (mine.length > 0) {
       lines.push("## Articles\n");
-      lines.push(...mine.map((a) => `- **[${a.title}](${a.slug}.md)**: ${a.summary}`));
+      lines.push(...mine.map((a) => `- **[${md(a.title)}](${a.slug}.md)**: ${md(a.summary)}`));
       lines.push("");
     } else {
       lines.push("No articles published here yet.\n");
@@ -140,15 +140,15 @@ export function collect({ repoRoot, siteDir }: CollectOptions): Article[] {
     "|---|---|---|---|",
     ...inSeries.map(
       (a) =>
-        `| ${a.series} | **[${a.title}](${pagePath(a)})**<br>${a.summary} ` +
-        `| [${MODULES[a.module]!.title}](${a.module}/index.md) | ${a.date} |`,
+        `| ${a.series} | **[${md(a.title)}](${pagePath(a)})**<br>${md(a.summary)} ` +
+        `| [${md(MODULES[a.module]!.title)}](${a.module}/index.md) | ${a.date} |`,
     ),
   ];
   writeDoc("series.md", seriesLines.join("\n") + "\n");
 
   // Home, with the latest five articles, and about.
   const latest = [...inSeries].reverse().slice(0, 5);
-  const items = latest.map((a) => `- **[${a.title}](${pagePath(a)})**<br>${a.summary}`).join("\n");
+  const items = latest.map((a) => `- **[${md(a.title)}](${pagePath(a)})**<br>${md(a.summary)}`).join("\n");
   const home = fs.readFileSync(path.join(siteDir, "content-src", "index.md"), "utf8");
   writeDoc("index.md", home.replace("<!-- LATEST -->", () => items || "Nothing published yet."));
   copy(path.join(siteDir, "content-src", "about.md"), path.join(docs, "about.md"));
@@ -181,7 +181,7 @@ export function collect({ repoRoot, siteDir }: CollectOptions): Article[] {
         "topics are written as they come up in coding challenges and day-to-day work.\n",
       "| Domain | Published | Planned |",
       "|---|---|---|",
-      ...progress.map((p) => `| [${p.title}](${p.file}) | ${p.done} | ${p.total} |`),
+      ...progress.map((p) => `| [${md(p.title)}](${p.file}) | ${p.done} | ${p.total} |`),
       "",
       "A ticked entry links to its article. **needs** lists what helps to know first, " +
         "and **wild** names real implementations worth reading alongside the topic.\n",

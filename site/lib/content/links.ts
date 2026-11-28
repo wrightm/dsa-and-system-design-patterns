@@ -17,6 +17,14 @@ function posix(p: string): string {
 /** Where collect copies an article's ordinary images, under `public/`. */
 export const IMAGES_DIR = "generated/images";
 
+/**
+ * Plain text, such as a title or summary, made safe to put in a link's text or a table cell:
+ * `[` and `]` cannot end or start a link, and `|` cannot split a GFM table row.
+ */
+export function markdownText(text: string): string {
+  return text.replace(/[[\]|]/g, (c) => `\\${c}`);
+}
+
 /** Repo-relative source path to the docs-relative page it becomes. */
 export function buildPages(articles: Article[], repoRoot: string): Map<string, string> {
   const pages = new Map<string, string>();
