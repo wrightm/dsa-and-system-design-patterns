@@ -17,6 +17,9 @@ bin/
 .DS_Store
 
 # Site
+# Left over from the retired MkDocs build: its generated docs and Python virtualenv.
+site/.generated/
+site/.venv/
 __pycache__/
 site/node_modules/
 site/.next/

@@ -41,6 +41,7 @@ export default {
   tempDirName: ".stryker-tmp",
   // Anchored to the site folder, so nested folders of the same name are still copied.
   ignorePatterns: [
+    // Left over from the retired MkDocs build; git and scripts/check-links.py skip them too.
     "/.venv",
     "/.generated",
     "/.next",
