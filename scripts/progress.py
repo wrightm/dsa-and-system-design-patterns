@@ -19,7 +19,7 @@ DOCS = Path(__file__).resolve().parent.parent / "docs"
 PLANS = ("weekday-plan.md", "weekend-plan.md")
 ITEM = re.compile(r"^- \[( |x)\] ([WLP])\d{3} .*?(?: \(done (\d{4}-\d{2}-\d{2})\))?$")
 LANES = {
-    "W": ("Weekday practice", 10.0),
+    "W": ("Weekday practice", 5.0),
     "L": ("Weekday learning and blog", 5.0),
     "P": ("Weekends", 2.0),
 }

@@ -13,8 +13,8 @@ Michael's questions are raw material for the articles. This is the most importan
 
 ## The plan
 
-- `docs/roadmap.md` is the overview. `docs/weekday-plan.md` is Monday to Friday in this repo: `W` items are interview practice (two hours a day) and `L` items are learning and blog (one hour a day). `docs/weekend-plan.md` is Saturday and Sunday: `P` items, search and open source only. There are no dates. Each hour takes the first unticked item of its list unless Michael says otherwise.
-- Every weekday has at least one coding problem: the first practice hour is a Problem or Redo item. An `L` topic is not started before practice has finished its chapter.
+- `docs/roadmap.md` is the overview. `docs/weekday-plan.md` is Monday to Friday in this repo: two hours a day, where `W` items are coding practice (one hour) and `L` items are learning and blog (one hour). `docs/weekend-plan.md` is Saturday and Sunday: `P` items, search and open source only. There are no dates. Each hour takes the first unticked item of its list unless Michael says otherwise.
+- Every weekday has at least one coding problem: the practice hour is a Problem or Redo item. A stage A `L` topic is not started before practice has finished its chapter; while it waits, the hour takes a second problem.
 - The two plans are separate but each has a section on where it meets the other. Before building a structure in one, check that section: if the other plan has built it, reuse and link it, and keep both sections current when either plan changes.
 - Michael writes the code for topic and problem items; walk him through it and do not hand him a finished implementation unasked.
 - When an item is finished, tick it and add the day, like `- [x] W001 ... (done 2026-11-30)`, in the same turn. Never tick an item that was not done.

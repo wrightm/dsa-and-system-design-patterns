@@ -7,9 +7,9 @@ Drafted by Claude on 2026-11-28 from Michael's answers. A draft until he confirm
 | | Weekday plan | Weekend plan |
 |---|---|---|
 | File | [weekday-plan.md](weekday-plan.md) | [weekend-plan.md](weekend-plan.md) |
-| When | Monday to Friday, three hours a day | Saturday and Sunday |
+| When | Monday to Friday, two hours a day | Saturday and Sunday |
 | Aim | Ready for interview loops: coding, object-oriented design, system design | A search specialism: learning the open-source search projects and contributing to them |
-| What | Two hours of practice (a coding problem every day), one hour of learning and blog | The search platform's build, compare and contribute plan |
+| What | One hour of practice (a coding problem every day), one hour of learning and blog | The search platform's build, compare and contribute plan |
 | Where | This repo | The platform's own repository, and upstream projects |
 | Who codes | Michael, with Claude walking him through it | Michael writes the core; Claude does scaffolding, harnesses, tests and review |
 | Output | Solutions in `challenges/`, articles with tested Java and animations | Decision records, retrospectives, upstream pull requests |
@@ -26,17 +26,21 @@ Each finished item is ticked with its date. `python3 scripts/progress.py` reads 
 
 ## Weekdays: interview preparation
 
-Two lists run side by side, each in three stages.
+Two lists run side by side, one hour a day each.
 
-| Stage | Practice, two hours a day | Items | Learning and blog, one hour a day | Items |
-|---|---|---|---|---|
-| A | Coding interview patterns: 101 problems, one or two a day | 101 | The data structure or algorithm behind each chapter, built here and written up | 60 |
-| B | Object-oriented design: a problem redone cold, then each design attempted before its chapter is read, implemented in `oo-design/` and compared with the book | 70 | The design pattern each design leaned on, in `design-patterns/` | 23 |
-| C | System design: a problem redone cold, then each design worked in 45 minutes and compared with the chapter | 106 | The key component of each design, built here | 50 |
+**Practice (`W`).** One coding problem every day: the 101 problems of the coding interview patterns course in order, then the same 101 again, cold and timed.
 
-Every weekday includes at least one coding problem. A learning topic waits until practice has finished the chapter it belongs to.
+**Learning and blog (`L`).** Three stages, each finished before the next starts.
 
-Starting on 30 November 2026 and never missing a day, both lists would finish stage A in February 2027, stage B in March 2027 and stage C in June 2027. Those dates are a ceiling on speed, not a forecast; the forecast is whatever `scripts/progress.py` prints.
+| Stage | What an hour is | Items |
+|---|---|---|
+| A | The data structure or algorithm behind each coding chapter, built here and written up | 60 |
+| B | Object-oriented design: each design attempted before its chapter is read, implemented in `oo-design/`, compared with the book; then the pattern it leaned on in `design-patterns/` | 57 |
+| C | System design: each design worked cold in 45 minutes and compared with the chapter; then its key component built here | 103 |
+
+In stage A a topic waits until practice has finished its chapter. While it waits, the learning hour takes a second problem, so the two lists reach the end of the course together.
+
+Starting on 30 November 2026 and never missing a day, the first pass of problems and stage A would end in March 2027, stage B in June 2027 and stage C in late October 2027. Those dates are a ceiling on speed, not a forecast; the forecast is whatever `scripts/progress.py` prints.
 
 Learning stage A covers, in course order: dynamic array, open-addressing hash set, linked list, LRU cache, cycle detection, ring buffer and deque, binary search, stacks and queues, binary heap, sweep line, prefix sums and the Fenwick tree, tree traversal, balanced search tree, trie, graph traversal, topological sort, union-find, shortest paths, backtracking, dynamic programming, greedy algorithms, merge sort and quicksort, quickselect, bit set, and exact integer arithmetic.
 
