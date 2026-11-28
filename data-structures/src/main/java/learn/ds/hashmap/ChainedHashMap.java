@@ -70,7 +70,9 @@ public final class ChainedHashMap<K, V> implements SimpleMap<K, V> {
     int position = 0;
     for (Node<K, V> node = table[index]; node != null; node = node.next) {
       boolean matched = matches(node, hash, key);
-      probe.visited(index, position++, matched);
+      if (probe != HashMapProbe.NONE) {
+        probe.visited(index, position++, matched);
+      }
       if (matched) {
         V previous = node.value;
         node.value = value;
@@ -228,7 +230,10 @@ public final class ChainedHashMap<K, V> implements SimpleMap<K, V> {
         int index = indexFor(node.hash, newCapacity);
         node.next = grown[index];
         grown[index] = node;
-        probe.moved(node.key, indexFor(node.hash, old.length), index);
+        if (probe != HashMapProbe.NONE) {
+          // Once per node, so skip the call and the old index when nothing is listening.
+          probe.moved(node.key, indexFor(node.hash, old.length), index);
+        }
         node = next;
       }
     }

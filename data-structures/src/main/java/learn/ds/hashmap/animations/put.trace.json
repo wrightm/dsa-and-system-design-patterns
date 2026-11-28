@@ -41,7 +41,7 @@
       "caption": "Bucket 1 was empty, so \"alice\" becomes its only node. Size is now 1.",
       "source": {
         "file": "ChainedHashMap.java",
-        "line": 83
+        "line": 85
       },
       "state": {
         "capacity": 8,
@@ -119,7 +119,7 @@
       "caption": "Bucket 4 was empty, so \"bob\" becomes its only node. Size is now 2.",
       "source": {
         "file": "ChainedHashMap.java",
-        "line": 83
+        "line": 85
       },
       "state": {
         "capacity": 8,
@@ -211,7 +211,7 @@
       "caption": "Node 1 of bucket 1 holds \"alice\", not \"carol\".",
       "source": {
         "file": "ChainedHashMap.java",
-        "line": 73
+        "line": 74
       },
       "state": {
         "capacity": 8,
@@ -257,7 +257,7 @@
       "caption": "\"carol\" is not in bucket 1, so a new node goes at the head of the chain, in front of 1 other. Size is now 3.",
       "source": {
         "file": "ChainedHashMap.java",
-        "line": 83
+        "line": 85
       },
       "state": {
         "capacity": 8,
@@ -361,7 +361,7 @@
       "caption": "Bucket 2 was empty, so \"dave\" becomes its only node. Size is now 4.",
       "source": {
         "file": "ChainedHashMap.java",
-        "line": 83
+        "line": 85
       },
       "state": {
         "capacity": 8,
@@ -479,7 +479,7 @@
       "caption": "Node 1 of bucket 1 holds \"carol\", not \"alice\".",
       "source": {
         "file": "ChainedHashMap.java",
-        "line": 73
+        "line": 74
       },
       "state": {
         "capacity": 8,
@@ -538,7 +538,7 @@
       "caption": "Node 2 of bucket 1 holds \"alice\": a match.",
       "source": {
         "file": "ChainedHashMap.java",
-        "line": 73
+        "line": 74
       },
       "state": {
         "capacity": 8,
@@ -597,7 +597,7 @@
       "caption": "\"alice\" is already in bucket 1, so put() replaces its value and size stays at 4.",
       "source": {
         "file": "ChainedHashMap.java",
-        "line": 77
+        "line": 79
       },
       "state": {
         "capacity": 8,

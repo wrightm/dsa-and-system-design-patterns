@@ -49,7 +49,7 @@
       "caption": "Bucket 1 was empty, so \"1\" becomes its only node. Size is now 1.",
       "source": {
         "file": "ChainedHashMap.java",
-        "line": 83
+        "line": 85
       },
       "state": {
         "capacity": 16,
@@ -143,7 +143,7 @@
       "caption": "Bucket 2 was empty, so \"2\" becomes its only node. Size is now 2.",
       "source": {
         "file": "ChainedHashMap.java",
-        "line": 83
+        "line": 85
       },
       "state": {
         "capacity": 16,
@@ -251,7 +251,7 @@
       "caption": "Bucket 3 was empty, so \"3\" becomes its only node. Size is now 3.",
       "source": {
         "file": "ChainedHashMap.java",
-        "line": 83
+        "line": 85
       },
       "state": {
         "capacity": 16,
@@ -373,7 +373,7 @@
       "caption": "Bucket 4 was empty, so \"4\" becomes its only node. Size is now 4.",
       "source": {
         "file": "ChainedHashMap.java",
-        "line": 83
+        "line": 85
       },
       "state": {
         "capacity": 16,
@@ -509,7 +509,7 @@
       "caption": "Bucket 5 was empty, so \"5\" becomes its only node. Size is now 5.",
       "source": {
         "file": "ChainedHashMap.java",
-        "line": 83
+        "line": 85
       },
       "state": {
         "capacity": 16,
@@ -659,7 +659,7 @@
       "caption": "Bucket 6 was empty, so \"6\" becomes its only node. Size is now 6.",
       "source": {
         "file": "ChainedHashMap.java",
-        "line": 83
+        "line": 85
       },
       "state": {
         "capacity": 16,
@@ -823,7 +823,7 @@
       "caption": "Bucket 7 was empty, so \"7\" becomes its only node. Size is now 7.",
       "source": {
         "file": "ChainedHashMap.java",
-        "line": 83
+        "line": 85
       },
       "state": {
         "capacity": 16,
@@ -1001,7 +1001,7 @@
       "caption": "Bucket 8 was empty, so \"8\" becomes its only node. Size is now 8.",
       "source": {
         "file": "ChainedHashMap.java",
-        "line": 83
+        "line": 85
       },
       "state": {
         "capacity": 16,
@@ -1193,7 +1193,7 @@
       "caption": "Bucket 9 was empty, so \"9\" becomes its only node. Size is now 9.",
       "source": {
         "file": "ChainedHashMap.java",
-        "line": 83
+        "line": 85
       },
       "state": {
         "capacity": 16,
@@ -1399,7 +1399,7 @@
       "caption": "Bucket 15 was empty, so \"10\" becomes its only node. Size is now 10.",
       "source": {
         "file": "ChainedHashMap.java",
-        "line": 83
+        "line": 85
       },
       "state": {
         "capacity": 16,
@@ -1619,7 +1619,7 @@
       "caption": "Bucket 0 was empty, so \"11\" becomes its only node. Size is now 11.",
       "source": {
         "file": "ChainedHashMap.java",
-        "line": 83
+        "line": 85
       },
       "state": {
         "capacity": 16,
@@ -1853,7 +1853,7 @@
       "caption": "Node 1 of bucket 1 holds \"1\", not \"12\".",
       "source": {
         "file": "ChainedHashMap.java",
-        "line": 73
+        "line": 74
       },
       "state": {
         "capacity": 16,
@@ -1970,7 +1970,7 @@
       "caption": "\"12\" is not in bucket 1, so a new node goes at the head of the chain, in front of 1 other. Size is now 12.",
       "source": {
         "file": "ChainedHashMap.java",
-        "line": 83
+        "line": 85
       },
       "state": {
         "capacity": 16,
@@ -2216,7 +2216,7 @@
       "caption": "Node 1 of bucket 2 holds \"2\", not \"13\".",
       "source": {
         "file": "ChainedHashMap.java",
-        "line": 73
+        "line": 74
       },
       "state": {
         "capacity": 16,
@@ -2339,7 +2339,7 @@
       "caption": "\"13\" is not in bucket 2, so a new node goes at the head of the chain, in front of 1 other. Size is now 13.",
       "source": {
         "file": "ChainedHashMap.java",
-        "line": 83
+        "line": 85
       },
       "state": {
         "capacity": 16,
@@ -2468,7 +2468,7 @@
       "caption": "Size 13 is over the threshold of 12, so the table doubles from 16 to 32 buckets. Each node can only keep its index or move up by 16, and resize() relinks them one at a time.",
       "source": {
         "file": "ChainedHashMap.java",
-        "line": 222
+        "line": 224
       },
       "state": {
         "capacity": 32,
@@ -2605,7 +2605,7 @@
       "caption": "\"11\" stays in bucket 0.",
       "source": {
         "file": "ChainedHashMap.java",
-        "line": 231
+        "line": 235
       },
       "state": {
         "capacity": 32,
@@ -2745,7 +2745,7 @@
       "caption": "\"12\" stays in bucket 1.",
       "source": {
         "file": "ChainedHashMap.java",
-        "line": 231
+        "line": 235
       },
       "state": {
         "capacity": 32,
@@ -2885,7 +2885,7 @@
       "caption": "\"1\" moves from bucket 1 to bucket 17 (1 + 16).",
       "source": {
         "file": "ChainedHashMap.java",
-        "line": 231
+        "line": 235
       },
       "state": {
         "capacity": 32,
@@ -3026,7 +3026,7 @@
       "caption": "\"13\" stays in bucket 2.",
       "source": {
         "file": "ChainedHashMap.java",
-        "line": 231
+        "line": 235
       },
       "state": {
         "capacity": 32,
@@ -3167,7 +3167,7 @@
       "caption": "\"2\" moves from bucket 2 to bucket 18 (2 + 16).",
       "source": {
         "file": "ChainedHashMap.java",
-        "line": 231
+        "line": 235
       },
       "state": {
         "capacity": 32,
@@ -3309,7 +3309,7 @@
       "caption": "\"3\" moves from bucket 3 to bucket 19 (3 + 16).",
       "source": {
         "file": "ChainedHashMap.java",
-        "line": 231
+        "line": 235
       },
       "state": {
         "capacity": 32,
@@ -3451,7 +3451,7 @@
       "caption": "\"4\" moves from bucket 4 to bucket 20 (4 + 16).",
       "source": {
         "file": "ChainedHashMap.java",
-        "line": 231
+        "line": 235
       },
       "state": {
         "capacity": 32,
@@ -3593,7 +3593,7 @@
       "caption": "\"5\" moves from bucket 5 to bucket 21 (5 + 16).",
       "source": {
         "file": "ChainedHashMap.java",
-        "line": 231
+        "line": 235
       },
       "state": {
         "capacity": 32,
@@ -3735,7 +3735,7 @@
       "caption": "\"6\" moves from bucket 6 to bucket 22 (6 + 16).",
       "source": {
         "file": "ChainedHashMap.java",
-        "line": 231
+        "line": 235
       },
       "state": {
         "capacity": 32,
@@ -3877,7 +3877,7 @@
       "caption": "\"7\" moves from bucket 7 to bucket 23 (7 + 16).",
       "source": {
         "file": "ChainedHashMap.java",
-        "line": 231
+        "line": 235
       },
       "state": {
         "capacity": 32,
@@ -4019,7 +4019,7 @@
       "caption": "\"8\" moves from bucket 8 to bucket 24 (8 + 16).",
       "source": {
         "file": "ChainedHashMap.java",
-        "line": 231
+        "line": 235
       },
       "state": {
         "capacity": 32,
@@ -4161,7 +4161,7 @@
       "caption": "\"9\" moves from bucket 9 to bucket 25 (9 + 16).",
       "source": {
         "file": "ChainedHashMap.java",
-        "line": 231
+        "line": 235
       },
       "state": {
         "capacity": 32,
@@ -4303,7 +4303,7 @@
       "caption": "\"10\" moves from bucket 15 to bucket 31 (15 + 16).",
       "source": {
         "file": "ChainedHashMap.java",
-        "line": 231
+        "line": 235
       },
       "state": {
         "capacity": 32,
@@ -4445,7 +4445,7 @@
       "caption": "Every node is in its new bucket. The table now has 32 buckets and the next resize comes when the size passes 24.",
       "source": {
         "file": "ChainedHashMap.java",
-        "line": 237
+        "line": 242
       },
       "state": {
         "capacity": 32,

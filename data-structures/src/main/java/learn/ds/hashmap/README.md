@@ -129,13 +129,13 @@ if (size > threshold) {
 }
 ```
 
-The `probe` call does nothing unless a test is listening; it is how the animations in this article were recorded from the real code.
+The `probe` calls are how the animations in this article were recorded from the real code. With no listener attached they do nothing, and the ones that run once per node are skipped altogether. `aProbeDoesNotChangeBehaviour` in [`HashMapScenarios`](../../../../../test/java/learn/ds/hashmap/HashMapScenarios.java) checks that a map with a listener returns the same values and ends with exactly the same buckets as one without.
 
 Resizing visits every node and moves it to its bucket in the larger table. That single `put` costs O(n), which sounds like it brings back the original problem. It does not, because doubling makes resizes rare. Growing to n entries moves at most n + n/2 + n/4 + … nodes in total, which is less than 2n. Spread over the n insertions that caused them, that is a constant amount of extra work each. This is what "amortised O(1)" means: any single operation may be slow, but the average over a sequence is constant.
 
 ![The thirteenth entry doubles a 16-bucket table to 32](animations/resize.svg)
 
-Watch the thirteenth entry push the size past the threshold of 12: during the resize every node either stays in its bucket or moves exactly 16 along, because the larger mask looks at one more bit of the hash.
+Watch the thirteenth entry push the size past the threshold of 12: during the resize every node either stays in its bucket or moves exactly 16 along, because the larger mask looks at one more bit of the hash. `resizeStepsKeepEveryNodeInItsOldBucketOrSixteenAlong` checks that against every recorded step of the resize.
 
 `doublesWhenLoadFactorIsExceeded` checks the exact moment of growth (the 13th entry in a 16-bucket table), and `keepsEveryEntryAcrossManyResizes` starts from a single bucket and checks that 10,000 entries survive fourteen doublings.
 
