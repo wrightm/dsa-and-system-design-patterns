@@ -16,8 +16,9 @@ Areas, in his order: vectors and hybrid search, distributed search, then AI sear
 
 - **One ordered list (`P`) and no dates.** One item is about two hours, so a weekend takes two. A missed weekend is just a missed weekend.
 - **Marking an item done:** tick it and add the date, like `- [x] P001 ... (done 2026-12-05)`. `python3 scripts/progress.py` reads those dates and reports the pace and where it leads.
-- **Three kinds of item.** *Study* ends with notes in his own words. *Contribute* ends with a pull request opened, or a review or benchmark posted. *Build* is a small piece written from scratch in this repo, only where it helps him understand code he is about to change.
+- **Three kinds of item.** *Study* ends with notes in his own words. *Contribute* ends with a pull request opened, or a review or benchmark posted. *Build* is a small, simplified version of part of a real engine, written from scratch in [`search/`](../search/README.md), to give him a grounding in the idea before or while he works on the real code.
 - **Issues go stale.** Every issue number below was open with no pull request against it on 28 November 2026. Before starting one, check it is still open and unclaimed, and comment on it before writing code. If it has gone, take another from the same area and edit the item.
+- **Where things go.** Notes go in [`search/notes/`](../search/notes/README.md), one file per project. Build items and articles are topics in `search/`, listed in the [search catalogue](../topics/search.md). He can take a Build topic from the catalogue at any point; add it to the list as an item when he does.
 - Stages 0 to 2 are itemised. Each later stage is itemised when the one before it ends.
 
 ## Rules for working upstream
@@ -91,7 +92,7 @@ Small, well-specified changes, to learn each project's process. Passed when thre
 His first area. Each topic is studied when the issue needs it. Passed when a change is merged that needed a benchmark to justify it.
 
 - [ ] P023 Study: HNSW in depth. The paper, then Lucene's implementation under `org.apache.lucene.util.hnsw`: how a search walks the layers, and how a node is inserted.
-- [ ] P024 Build: a minimal HNSW in this repo, in memory, insert and search only, measured for recall against a brute-force scan. It reuses the weekday heap if that exists.
+- [ ] P024 Build: a minimal HNSW in `search/`, in memory, insert and search only, measured for recall against a brute-force scan. It reuses the weekday heap if that exists.
 - [ ] P025 Study for Lucene [#15869](https://github.com/apache/lucene/issues/15869), short-circuiting HNSW for similarity-based vector queries: read the nearest-neighbour path it mirrors. Comment on the issue with the approach.
 - [ ] P026 Contribute: #15869, with luceneutil numbers before and after.
 - [ ] P027 Study: scalar quantisation. What is lost, what is re-scored, and how Lucene's quantised vector formats store it.

@@ -37,7 +37,7 @@ describe("findArticles", () => {
   });
 
   it("has the module table", () => {
-    expect(Object.keys(MODULES)).toHaveLength(12);
+    expect(Object.keys(MODULES)).toHaveLength(13);
     expect(MODULES["data-structures"]).toEqual({
       title: "Data structures",
       description: "Structures built from scratch, each compared with the JDK or library version.",

@@ -60,6 +60,7 @@ describe("collect", () => {
         "data-structures",
         "algorithms",
         "machine-learning",
+        "search",
         "concurrency",
         "oo-design",
         "design-patterns",

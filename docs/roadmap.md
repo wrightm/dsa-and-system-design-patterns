@@ -83,7 +83,7 @@ Not on a schedule. The two courses (Machine learning system design interview, 11
 
 ## Still to decide
 
-1. Which module of this repo holds the weekend notes, small builds and search articles.
+1. Whether the weekend notes stay in `search/notes/` or move, to be settled as each project is covered.
 2. Whether the weekday start date of 30 November 2026 stands.
 3. Whether every weekday topic ends with an article, and whether the "real library" sitting in object-oriented design stays.
 

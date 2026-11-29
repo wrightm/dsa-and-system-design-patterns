@@ -8,6 +8,7 @@ Everything this repo intends to cover, as checklists. There is no required order
 | [Data structures](data-structures.md) | `data-structures/` |
 | [Algorithms](algorithms.md) | `algorithms/` |
 | [Machine learning](machine-learning.md) | `machine-learning/` |
+| [Search](search.md) | `search/` |
 | [Concurrency](concurrency.md) | `concurrency/` |
 | [Object-oriented design](oo-design.md) | `oo-design/` |
 | [Design patterns](design-patterns.md) | `design-patterns/` |

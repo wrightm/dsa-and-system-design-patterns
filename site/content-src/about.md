@@ -5,7 +5,7 @@ description: Who writes this, how the articles are made, and how to get involved
 
 # About
 
-I'm Michael Wright. This site is my working notebook for data structures, algorithms, machine learning, design patterns and distributed systems, written so that other people can learn from it too.
+I'm Michael Wright. This site is my working notebook for data structures, algorithms, machine learning, search, design patterns and distributed systems, written so that other people can learn from it too.
 
 ## How an article is made
 

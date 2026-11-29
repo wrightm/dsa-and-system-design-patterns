@@ -3,7 +3,7 @@
 [![build](https://github.com/wrightm/dsa-and-system-design-patterns/actions/workflows/ci.yml/badge.svg)](https://github.com/wrightm/dsa-and-system-design-patterns/actions/workflows/ci.yml)
 [![site](https://github.com/wrightm/dsa-and-system-design-patterns/actions/workflows/site.yml/badge.svg)](https://github.com/wrightm/dsa-and-system-design-patterns/actions/workflows/site.yml)
 
-Data structures, algorithms, machine learning, design patterns and distributed system patterns, each one built from scratch in Java, tested, and written up as an article.
+Data structures, algorithms, machine learning, search, design patterns and distributed system patterns, each one built from scratch in Java, tested, and written up as an article.
 
 **Read the articles:** <https://wrightm.github.io/dsa-and-system-design-patterns/>
 
@@ -57,6 +57,7 @@ data-structures/src/test/java/learn/ds/hashmap/
 | [`data-structures`](data-structures/) | `learn.ds` | Structures built from scratch |
 | [`algorithms`](algorithms/) | `learn.algo` | Algorithms and problem-solving patterns |
 | [`machine-learning`](machine-learning/) | `learn.ml` | Machine learning and AI algorithms built from scratch |
+| [`search`](search/) | `learn.search` | Search engine internals: small, simplified versions of parts of Lucene, OpenSearch and others |
 | [`concurrency`](concurrency/) | `learn.concurrency` | Threads, locks, lock-free code, executors |
 | [`oo-design`](oo-design/) | `learn.ood` | Principles and low-level design case studies |
 | [`design-patterns`](design-patterns/) | `learn.patterns` | GoF, architectural, enterprise and DDD patterns |
