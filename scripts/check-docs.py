@@ -169,6 +169,10 @@ def check_paths(errors: list[str]) -> None:
                     continue
                 if not exists(token, names):
                     errors.append(f"{guide}:{number}: `{token}` does not exist")
+            # A command such as `python3 scripts/progress.py` has a space, so the loop above skips it.
+            for script in re.findall(r"`python3 (scripts/[\w.-]+\.py)[^`]*`", line):
+                if not (ROOT / script).exists():
+                    errors.append(f"{guide}:{number}: `{script}` does not exist")
 
 
 def check_versions(errors: list[str]) -> None:

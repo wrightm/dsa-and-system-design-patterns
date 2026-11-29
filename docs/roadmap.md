@@ -40,7 +40,7 @@ Two lists run side by side, one hour a day each.
 
 The ten full chapters are rate limiter, consistent hashing, key-value store, unique ID generator, URL shortener, search autocomplete, news feed, message queue, gaming leaderboard and payment system. A mini project is one process, in memory, and reuses the structures from stage A; it needs no cloud account.
 
-In stage A a topic waits until practice has finished its chapter. While it waits, the learning hour takes a second problem, so the two lists reach the end of the course together.
+In stage A a topic waits until practice has finished its chapter. While it waits, the learning hour goes on the article in hand or on a second problem, so the two lists reach the end of the course at about the same time.
 
 Starting on 30 November 2026 and never missing a day, the first pass of problems and stage A would end in March 2027, stage B in June 2027 and stage C in December 2027. Those dates are a ceiling on speed, not a forecast; the forecast is whatever `scripts/progress.py` prints.
 
