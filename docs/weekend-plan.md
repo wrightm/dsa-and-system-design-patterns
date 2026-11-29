@@ -43,7 +43,7 @@ One rule covers both, agreed with Michael on 2026-11-28:
 
 Decided by Michael on 2026-11-29.
 
-- **A review is an item of its own**, about one in four from the first build on, so it has two hours and is not squeezed out.
+- **A review is an item of its own**, so it has two hours and is not squeezed out. Stages 1 and 2 hold seven, about one item in five from the first build on. Michael agreed to one in four; the list is short of that by two or three reviews, and he has still to say whether to add them.
 - **He reviews inside topics he has built.** After stage 1 that is HNSW, rank fusion and hybrid scoring, and text chunking; each build adds to it. A pull request on a topic he has not built is left alone, or becomes the reason for the next Build item. If it merges first, he can still review it locally as practice.
 - **Notes before a comment.** Each review gets a file in `search/notes/reviews/` that says what the change does, what it could break (index format, performance, concurrency, the public API), which topic it draws on, and what he ran.
 - **He writes the comment.** Claude can question him on the change and check his reading against the code. Claude writes none of what is posted.
