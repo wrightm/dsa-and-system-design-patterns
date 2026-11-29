@@ -55,6 +55,7 @@ fi
 
 template="ARTICLE.md"
 [ "$module" = "library-studies" ] && template="LIBRARY-STUDY.md"
+[ "$module" = "challenges" ] && template="CHALLENGE.md"
 
 mkdir -p "$main_dir" "$test_dir"
 

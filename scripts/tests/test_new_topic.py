@@ -146,6 +146,14 @@ class NewTopicTest(unittest.TestCase):
         self.assertEqual(article, template.replace("{{TITLE}}", "java.util.HashMap"))
         self.assertNotEqual(template, (REPO / "templates" / "ARTICLE.md").read_text())
 
+    def test_a_challenge_uses_its_own_template(self):
+        self.run_script("challenges", "pair-sum-sorted", "Pair Sum - Sorted")
+        article = (self.root / "challenges/src/main/java/learn/challenges/pairsumsorted/README.md").read_text()
+        template = (REPO / "templates" / "CHALLENGE.md").read_text()
+        self.assertEqual(article, template.replace("{{TITLE}}", "Pair Sum - Sorted"))
+        self.assertIn("{{TITLE}}", template)
+        self.assertNotEqual(template, (REPO / "templates" / "ARTICLE.md").read_text())
+
     def test_it_works_from_any_folder(self):
         with tempfile.TemporaryDirectory() as elsewhere:
             result = self.run_script("search", "bm25", cwd=Path(elsewhere))
