@@ -35,12 +35,14 @@ Two lists run side by side, one hour a day each.
 | Stage | What an hour is | Items |
 |---|---|---|
 | A | The data structure or algorithm behind each coding chapter, built here and written up | 60 |
-| B | Object-oriented design: each design attempted before its chapter is read, implemented in `oo-design/`, compared with the book; then the pattern it leaned on in `design-patterns/` | 57 |
-| C | System design: each design worked cold in 45 minutes and compared with the chapter; then its key component built here | 103 |
+| B | Object-oriented design: each design attempted before its chapter is read, implemented in `oo-design/`, compared with the book; then the pattern it leaned on in `design-patterns/`, and the same problem found in a real library | 68 |
+| C | System design, in two tiers. Ten chapters in full: design cold, compare with the chapter, a mini project, the same part read in an open-source system, and the cloud services that would fill each box. Fifteen lighter: design cold, compare, and the key component built here | 123 |
+
+The ten full chapters are rate limiter, consistent hashing, key-value store, unique ID generator, URL shortener, search autocomplete, news feed, message queue, gaming leaderboard and payment system. A mini project is one process, in memory, and reuses the structures from stage A; it needs no cloud account.
 
 In stage A a topic waits until practice has finished its chapter. While it waits, the learning hour takes a second problem, so the two lists reach the end of the course together.
 
-Starting on 30 November 2026 and never missing a day, the first pass of problems and stage A would end in March 2027, stage B in June 2027 and stage C in late October 2027. Those dates are a ceiling on speed, not a forecast; the forecast is whatever `scripts/progress.py` prints.
+Starting on 30 November 2026 and never missing a day, the first pass of problems and stage A would end in March 2027, stage B in June 2027 and stage C in December 2027. Those dates are a ceiling on speed, not a forecast; the forecast is whatever `scripts/progress.py` prints.
 
 Learning stage A covers, in course order: dynamic array, open-addressing hash set, linked list, LRU cache, cycle detection, ring buffer and deque, binary search, stacks and queues, binary heap, sweep line, prefix sums and the Fenwick tree, tree traversal, balanced search tree, trie, graph traversal, topological sort, union-find, shortest paths, backtracking, dynamic programming, greedy algorithms, merge sort and quicksort, quickselect, bit set, and exact integer arithmetic.
 
