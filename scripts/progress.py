@@ -107,7 +107,12 @@ def report(texts: dict[str, str], today: date) -> list[str]:
     return out
 
 
-if __name__ == "__main__":
-    today = date.fromisoformat(sys.argv[1]) if len(sys.argv) > 1 else date.today()
+def main(argv: list[str]) -> int:
+    today = date.fromisoformat(argv[1]) if len(argv) > 1 else date.today()
     texts = {name: (DOCS / name).read_text(encoding="utf-8") for name in PLANS}
     print("\n".join(report(texts, today)))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

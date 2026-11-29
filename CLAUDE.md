@@ -65,12 +65,19 @@ The site's tests are a gate, not a report. These hold for every change under `si
 - Test output stays clean: no warnings, no stray logging, no React `act` notices.
 - A change is not done until `pnpm verify` passes. Report the real numbers from that run (tests passed, coverage, mutants killed out of the total, smoke tests passed and pages covered), never a summary from memory.
 
+## Testing the scripts
+
+- Every script in `scripts/` has a test file in `scripts/tests/`, and `test_gates.py` fails when one is missing. Write the test first.
+- From the repo root: `pipx run coverage==7.17.5 run -m unittest discover -s scripts/tests`, then `pipx run coverage==7.17.5 report`. The report fails below 100% of lines and branches for the Python scripts (`.coveragerc`). CI runs both in `java build`.
+- Coverage is not measured for `new-topic.sh`. Its tests take every branch by hand, so a new branch in it needs a new test. Say so when reporting; do not call it measured.
+- No `# pragma: no cover` in a script without telling Michael, naming the line and the reason.
+
 ## Keeping the guides accurate
 
 `README.md`, `CONTRIBUTING.md`, `CLAUDE.md` and each module's `README.md` are part of every change, not a follow-up.
 
 - Before opening or updating a pull request, read the diff and ask of each guide: does anything it says about these files, commands, gates, versions or settings still hold? Fix it in the same pull request and say what you updated in the description.
-- `python3 scripts/check-docs.py` checks what a script can: module and article tables, catalogue index, `pnpm` commands, the `pnpm verify` steps, named paths and pinned versions. It runs in CI beside `scripts/check-links.py`. Run both before pushing.
+- `python3 scripts/check-docs.py` checks what a script can: module and article tables, catalogue index, `pnpm` commands, the `pnpm verify` steps, named paths, pinned versions and the gates the workflows run. It runs in CI beside `scripts/check-links.py`. Run both before pushing.
 - When you add something a guide describes that the script could check but does not, add the check to `scripts/check-docs.py` in the same pull request.
 - The script cannot read prose. A passing check is not evidence the guides are accurate; reading them against the diff is.
 
