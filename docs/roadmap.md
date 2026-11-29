@@ -42,7 +42,7 @@ The ten full chapters are rate limiter, consistent hashing, key-value store, uni
 
 In stage A a topic waits until practice has finished its chapter. While it waits, the learning hour goes on the article in hand or on a second problem, so the two lists reach the end of the course at about the same time.
 
-Starting on 30 November 2026 and never missing a day, the first pass of problems and stage A would end in March 2027, stage B in June 2027 and stage C in December 2027. Those dates are a ceiling on speed, not a forecast; the forecast is whatever `scripts/progress.py` prints.
+Counting from 30 November 2026 and never missing a day, the first pass of problems and stage A would end in March 2027, stage B in June 2027 and stage C in December 2027. Those dates are a ceiling on speed, not a forecast; the forecast is whatever `scripts/progress.py` prints.
 
 Learning stage A covers, in course order: dynamic array, open-addressing hash set, linked list, LRU cache, cycle detection, ring buffer and deque, binary search, stacks and queues, binary heap, sweep line, prefix sums and the Fenwick tree, tree traversal, balanced search tree, trie, graph traversal, topological sort, union-find, shortest paths, backtracking, dynamic programming, greedy algorithms, merge sort and quicksort, quickselect, bit set, and exact integer arithmetic.
 
@@ -83,8 +83,12 @@ Not on a schedule. The two courses (Machine learning system design interview, 11
 
 ## Still to decide
 
-1. Whether the weekend notes stay in `search/notes/` or move, to be settled as each project is covered.
-2. Whether the weekday start date of 30 November 2026 stands.
-3. Whether every weekday topic ends with an article, and whether the "real library" sitting in object-oriented design stays.
+1. Whether the "real thing" sitting in object-oriented design stays: the item in each design that finds the same modelling problem in a real library.
+
+Decided on 2026-11-29:
+
+- Weekend notes live in `search/notes/`, one file per project.
+- The weekdays have started. Michael began the coding patterns course on its own site before 30 November 2026; an item is ticked here once its solution is in `challenges/`.
+- Every weekday topic ends with an article by default, with coding examples that support the article and his own learning. The rule above still holds: if the learning list falls behind practice, a topic can stop after its tests.
 
 Decided on 2026-11-28: Michael is free to contribute to open source, so employer policy is no longer open; the questions about the platform's licence, name, language and decision records went with the platform.
