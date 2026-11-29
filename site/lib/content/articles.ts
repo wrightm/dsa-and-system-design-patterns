@@ -20,6 +20,16 @@ export const MODULES: Record<string, Module> = {
     description: "Algorithms and the problem-solving patterns coding challenges keep returning to.",
     catalogue: "algorithms.md",
   },
+  "machine-learning": {
+    title: "Machine learning",
+    description: "Machine learning and AI algorithms built from scratch, with no framework.",
+    catalogue: "machine-learning.md",
+  },
+  search: {
+    title: "Search",
+    description: "How search engines work: small versions of the parts of Lucene, OpenSearch and others, built to understand them.",
+    catalogue: "search.md",
+  },
   concurrency: {
     title: "Concurrency",
     description: "Threads, the Java Memory Model, locks, lock-free code and executors.",

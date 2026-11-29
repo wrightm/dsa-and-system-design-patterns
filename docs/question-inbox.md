@@ -47,3 +47,41 @@ Three parts. `scripts/check-docs.py` runs in CI and fails when a guide disagrees
 ### 2026-11-28: SMOKE_ORIGIN: https://wrightm.github.io is not the right site, which is not part of this repo and an old site
 
 The value is right, though it reads as wrong. `wrightm.github.io` is the host GitHub Pages gives every repository of the account: the root of it is the old personal site (a separate repository), and this repo is served under `/dsa-and-system-design-patterns/` on the same host. `SMOKE_ORIGIN` holds the origin only, and `playwright.config.ts` appends the base path from `lib/site-path.ts`, so the tests open `https://wrightm.github.io/dsa-and-system-design-patterns/`. Checked: the root's title is "Michael Wright" and the base path's is "DSA and system design patterns in Java", and the 48 tests that passed look for this site's pages, which the old site does not have. A comment beside the variable in `site.yml` now says so.
+
+### 2026-11-28: where does wrightm.github.io live on github and how do I change this site?
+
+In a separate repository, `wrightm/wrightm.github.io`. A repository with that exact name is the account's "user site" and is served at the root of the host. Its source is a create-react-app project on the `dev` branch; Pages serves the `master` branch, which holds only the built output, and `npm run deploy` builds and pushes to it with the `gh-pages` package. Nothing deploys automatically, and the toolchain dates from about 2017.
+
+### 2026-11-28: (screenshot of the old site's "404 - Not Found" at /dsa-and-system-design-patterns/)
+
+Wrong turn worth keeping: the new site was deployed correctly, yet the browser showed the old site's 404. The old site installs a service worker at the root of the host, and that worker answers every page navigation under the host with its own cached `index.html`, so the old React app loaded and did not recognise the path. Only browsers that had visited the old site were affected, which is why `curl` and Playwright (a fresh browser) saw the new site. Unregistering the worker in DevTools fixed it for that browser. The lasting fix is in the other repository: replace `service-worker.js` with one that unregisters itself. Not done yet; Michael plans to rewrite that site.
+
+### 2026-11-28: So how does this work and how did we get a micro frontend
+
+It is not a micro frontend. GitHub Pages gives an account one host; the repository named `<user>.github.io` is served at `/` and every other repository with Pages on is served at `/<repo>/`. GitHub routes by the first path segment, and each repository builds and deploys alone. A micro frontend has a shell composing separately built pieces into one application; here there is no shell, and a link between the two is a full page load. What the two do share is the origin (scheme and host), so service workers, `localStorage`, cookies and caches are common to both. A custom domain for this repository would give it an origin of its own.
+
+### 2026-11-28: with the design system and OO design I would like to code a little mini project and cover the main algorithmic points, libraries and open source systems, cloud etc that we can dive into or link to existing first principles I have already went over what do you think of that idea and how could it work?
+
+Claude's answer: a good idea, because an interview design is only convincing when its hard part has been built once, and it fits how this repo already works (start from the version that fails, read real source). The risk is size: one hour a day cannot carry 25 full projects. Proposed shape, the same for every chapter, in five or six sittings:
+
+1. Work the design cold in 45 minutes.
+2. Read the chapter, compare, and name the one or two hard parts.
+3. Mini project (two sittings): a single-process slice in `system-design/` or `oo-design/` that runs the hard part end to end, starting from the version that fails. It imports the structures already built in the earlier stage (heap, trie, hash ring) instead of rebuilding them, and the article links back to their articles.
+4. The real thing: read how one open-source system solves the same part at a pinned tag (for example Redis for rate limiting, Kafka for the log, Cassandra for the hash ring), and note which library a team would actually use.
+5. Cloud: a short table of the managed services that fill each box of the design, checked against their documentation. No cloud account and no spend; where running a real dependency teaches something, use a container in a nested subproject.
+
+Limits suggested: the mini project is one process and in memory unless the chapter is about storage or the network; full treatment for about ten chapters and the lighter four-sitting version for the rest. Michael's choice, the same day: "two tiers with your shortlist, update the plan". In `docs/weekday-plan.md` the full chapters are rate limiter, consistent hashing, key-value store, unique ID generator, URL shortener, search autocomplete, news feed, message queue, gaming leaderboard and payment system.
+
+## Weekend plan: search and open source
+
+### 2026-11-28: (on building his own engine to learn from first principles) yes I think that would be great just to learn through first principles but perhaps we can achieve that through the weekday plan?
+
+Context: Michael's answers the same day on what the weekend is for. In his words: "understanding search deeply with contribution and becoming a recognised Lucene and OpenSearch contributor"; "visible merged pull requests matter more as long as I am learning the idea would be I am building things for production and the topics I learn as I build"; projects are "Lucene and OpenSearch and plugins for OpenSearch", with Tantivy, Vespa and a vector library to be researched "to understand the value of contributing there"; areas are "All of it but I would say vectors and hybrid and distributed search if I had to choose with AI search (ai summary, ai mode), personalisation, learning to rank"; time is "4 hours during the weekend".
+
+Claude's answer: yes, in part. The search structures that are small enough for an hour a day (inverted index, posting-list compression, BM25, WAND, HNSW, product quantisation, rank fusion) fit the weekday learning list as topics with articles, and the weekend then reads the production version of each in Lucene. What does not fit a weekday hour is anything that needs a cluster or a large dataset; that stays at the weekend, done inside OpenSearch itself, not in a platform of his own. Where the search topics go in the weekday order is still open, because every one added pushes the interview stages back.
+
+### 2026-11-28: (on where the search first-principles topics go) I think the search topics still come into the weekends when I need them. As an example I am new to search, Lucene, OpenSearch and need a crash course to understand the architecture topics at a high level and then more deeply as I tackle a problem.
+
+Wrong turn worth keeping: Claude had proposed moving the small search structures (inverted index, BM25, HNSW, product quantisation) into the weekday learning list. Michael turned that down: "lets start again but lets not touch weekdays", and the topics stay at the weekend, learned when a problem needs them. He also restated the aim: "This overall goal is to be a search world class expert and be a lead maintainer on Lucene and OpenSearch and build my own plugins."
+
+What came of it: `docs/weekend-plan.md` was rewritten the same day. It opens with a crash course (stage 0: what a search engine does, how Lucene stores an index and answers a query, vectors in Lucene, OpenSearch's cluster and the path of a request, plugins, how both projects are run), then each later item pairs a topic with the issue that needs it. His other answers that day: one rule for AI help on both projects (he writes everything that goes upstream; Claude explains, finds issues and reviews locally), "yes I am free to contribute", the 37-month platform plan is dropped, and FAISS is taken through `k-NN` with Tantivy and Vespa as reading only.

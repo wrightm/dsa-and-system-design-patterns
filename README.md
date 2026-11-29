@@ -3,7 +3,7 @@
 [![build](https://github.com/wrightm/dsa-and-system-design-patterns/actions/workflows/ci.yml/badge.svg)](https://github.com/wrightm/dsa-and-system-design-patterns/actions/workflows/ci.yml)
 [![site](https://github.com/wrightm/dsa-and-system-design-patterns/actions/workflows/site.yml/badge.svg)](https://github.com/wrightm/dsa-and-system-design-patterns/actions/workflows/site.yml)
 
-Data structures, algorithms, design patterns and distributed system patterns, each one built from scratch in Java, tested, and written up as an article.
+Data structures, algorithms, machine learning, search, design patterns and distributed system patterns, each one built from scratch in Java, tested, and written up as an article.
 
 **Read the articles:** <https://wrightm.github.io/dsa-and-system-design-patterns/>
 
@@ -56,6 +56,8 @@ data-structures/src/test/java/learn/ds/hashmap/
 |---|---|---|
 | [`data-structures`](data-structures/) | `learn.ds` | Structures built from scratch |
 | [`algorithms`](algorithms/) | `learn.algo` | Algorithms and problem-solving patterns |
+| [`machine-learning`](machine-learning/) | `learn.ml` | Machine learning and AI algorithms built from scratch |
+| [`search`](search/) | `learn.search` | Search engine internals: small, simplified versions of parts of Lucene, OpenSearch and others |
 | [`concurrency`](concurrency/) | `learn.concurrency` | Threads, locks, lock-free code, executors |
 | [`oo-design`](oo-design/) | `learn.ood` | Principles and low-level design case studies |
 | [`design-patterns`](design-patterns/) | `learn.patterns` | GoF, architectural, enterprise and DDD patterns |
@@ -68,7 +70,7 @@ data-structures/src/test/java/learn/ds/hashmap/
 | [`benchmarks`](benchmarks/) | `learn.bench` | JMH benchmarks behind performance claims |
 | [`trace`](trace/) | `learn.trace` | Records the steps an implementation takes, for the animations |
 
-Other folders: [`topics/`](topics/README.md) is the catalogue, [`templates/`](templates/) holds the article templates, [`site/`](site/) builds the website (a Next.js static export; [CONTRIBUTING.md](CONTRIBUTING.md#preview-the-site-locally) shows how to preview it), and [`blog/linkedin/`](blog/linkedin/) keeps the post that announces each article.
+Other folders: [`topics/`](topics/README.md) is the catalogue, [`templates/`](templates/) holds the article templates, [`site/`](site/) builds the website (a Next.js static export; [CONTRIBUTING.md](CONTRIBUTING.md#preview-the-site-locally) shows how to preview it), [`blog/linkedin/`](blog/linkedin/) keeps the post that announces each article, and [`docs/roadmap.md`](docs/roadmap.md) is the plan, with [`docs/weekday-plan.md`](docs/weekday-plan.md) and [`docs/weekend-plan.md`](docs/weekend-plan.md) listing what gets worked on next, in order. `python3 scripts/progress.py` reports how far through it the work is.
 
 ## Start a new topic
 
