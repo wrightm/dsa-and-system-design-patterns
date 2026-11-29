@@ -57,13 +57,13 @@ The earlier plan, a search platform of his own built over 37 months, was dropped
 | Stage | Focus | Items | Passed when |
 |---|---|---|---|
 | 0 | Crash course and set-up: both systems built, run and mapped at a high level | 12 | He can draw the path of a document and of a query through both |
-| 1 | First merges: small, well-specified changes in Lucene and `neural-search`, each after a small build of the topic it turns on (HNSW, rank fusion, a text chunker) | 15 | Three pull requests merged, at least one in each project |
-| 2 | Vectors: quantisation, `k-NN`, and FAISS through `k-NN`, on the HNSW built in stage 1 | 15 | A merged change that needed a benchmark to justify it |
+| 1 | First merges: small, well-specified changes in Lucene and `neural-search`, each after a small build of the topic it turns on (HNSW, rank fusion, a text chunker), with three reviews | 17 | Three pull requests merged, at least one in each project |
+| 2 | Vectors: quantisation, `k-NN`, and FAISS through `k-NN`, on the HNSW built in stage 1. Builds of scalar and product quantisation, segments and filtered search, with four reviews | 23 | A merged change that needed a benchmark to justify it |
 | 3 | Hybrid and distributed search; a first OpenSearch core change; his first plugin | later | His plugin runs on a released OpenSearch, and one core change is merged |
 | 4 | AI search, learning to rank, personalisation | later | Set when stage 3 ends |
 | 5 | Towards maintainer: owning an area, reviewing, release testing | later | Not his to decide: committers and maintainers are invited |
 
-At two items a weekend with none missed, stages 0 to 2 take twenty-one weekends. That is a ceiling on speed, not a forecast.
+At two items a weekend with none missed, stages 0 to 2 take twenty-six weekends. That is a ceiling on speed, not a forecast.
 
 Both projects have rules on AI assistance, so one rule holds for all upstream work: Michael writes the code, the pull request description and every reply; Claude never writes anything that is posted upstream. The detail, and the rest of the research behind this plan, is in [weekend-plan.md](weekend-plan.md).
 
