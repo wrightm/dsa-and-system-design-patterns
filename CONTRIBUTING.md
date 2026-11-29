@@ -53,7 +53,7 @@ Every change reaches `main` through a pull request; `main` does not accept direc
 | `mutation` | `.github/workflows/site.yml` | every mutant of the site's code |
 | `traces` | `.github/workflows/site.yml` | the Gradle checks, so a stale animation cannot deploy |
 
-After a merge the site workflow deploys to GitHub Pages and then runs the smoke tests again against the live site (the `smoke-live` job). The merged branch is deleted automatically. Dependabot opens a grouped pull request each week for GitHub Actions, Gradle and the site's packages; actions are pinned to commit hashes, with the version in a comment beside each.
+After a merge the site workflow deploys to GitHub Pages and then runs the smoke tests again against the live site (the `smoke-live` job). The merged branch is deleted automatically. Dependabot opens a grouped pull request each week for GitHub Actions, Gradle and the site's packages; actions are pinned to commit hashes, with the version in a comment beside each. `pnpm.overrides` in `site/package.json` raises a package that arrives only through another package to a patched version when its parent has not yet done so; drop an override once the parent catches up, and check with `pnpm audit` from `site/`.
 
 ## Testing the scripts
 
