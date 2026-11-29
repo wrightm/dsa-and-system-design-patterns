@@ -26,7 +26,7 @@ WALK_SKIP = {".git", ".gradle", "build", "node_modules", ".stryker-tmp", ".next"
 GENERATED = ("out/", "site/out", "reports/", ".stryker-tmp", "site/.stryker-tmp")
 PATH_LIKE = re.compile(r"^[\w.@-]+(/[\w.@-]+)*/?$")
 FILE_SUFFIXES = (".md", ".py", ".sh", ".ts", ".tsx", ".mjs", ".kts", ".toml", ".yml", ".json", ".java")
-PNPM_BUILT_IN = {"install", "exec", "add", "remove", "update", "run", "dlx"}
+PNPM_BUILT_IN = {"install", "exec", "add", "remove", "update", "run", "dlx", "audit", "why"}
 
 
 def read(relative: str) -> str:

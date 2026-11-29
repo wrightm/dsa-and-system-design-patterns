@@ -210,7 +210,7 @@ class CheckDocsTest(TempRepoTest):
     def test_a_pnpm_command_that_is_not_a_script_is_reported(self):
         first = self.append(
             "SECURITY.md",
-            "Run `pnpm stills`.\n```\npnpm lint && pnpm test:coverage && pnpm fmt\n  pnpm exec playwright test\n```\nThe pnpm version and pnpm install are prose.\n",
+            "Run `pnpm stills`.\n```\npnpm lint && pnpm test:coverage && pnpm fmt\n  pnpm exec playwright test\n```\nThe pnpm version and pnpm install are prose.\nBuilt in: `pnpm audit`, `pnpm why qs`.\n",
         )
         self.assertEqual(
             self.errors(docs.check_pnpm_commands),
