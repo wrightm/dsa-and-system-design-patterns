@@ -14,24 +14,23 @@ Problem and chapter titles were read from the course pages on 2026-11-28. The se
 
 ## Where this meets the weekend plan
 
-The weekend plan is search and nothing else. Some of what it needs is built here on weekdays, and some of what weekdays cover is seen again in real search engines at the weekend. Build each thing once, in the plan named first, and link to it from the other.
+The weekend plan is search and nothing else: Lucene, OpenSearch and plugins. Weekdays build the general data structures; at the weekend the same structures turn up inside a production search engine. When that happens, link the two.
 
-| Built here on weekdays | Where the weekend plan uses it |
+| Built here on weekdays | Where it turns up at the weekend |
 |---|---|
-| Binary heap, quickselect (learning A8, A17) | Top-k collection of search results; WAND and Block-Max WAND |
+| Binary heap, quickselect (learning A8, A17) | Top-k collection of search results; the candidate queues in HNSW |
 | Binary search and its invariants (A6) | Skipping through sorted posting lists |
-| Bit set (A18) | Filters and deleted-document sets in a segment |
-| Trie (A12) | Term dictionaries; compare with Lucene's finite-state transducer |
-| Search autocomplete mini project (C) | Lucene's suggesters, read at the weekend, are its real-system sitting |
-| Balanced search tree (A11) | The B-tree store and the memtable |
-| Merge sort (A17) | Merging segments and sorted runs in compaction |
-| Hash set and bloom filter (A2, C: web crawler) | Skipping segments that cannot hold a key |
-| Skip list (C: gaming leaderboard) | Memtable; skip data in posting lists |
-| Inverted index (C: email service) | Weekend phase 1 builds the real one; the weekday item reuses it and writes the interview-level summary |
-| Consistent hashing, quorums (C) | Weekend phase 3a, replication and sharding |
-| Append-only log (C: message queue) | The write-ahead log in weekend phase 1 |
+| Bit set (A18) | Live documents and filters in a Lucene segment; filtered vector search |
+| Trie (A12) | Lucene's term dictionary and suggesters, which use a finite-state transducer |
+| Graph traversal (A13) | HNSW is a search over a layered graph |
+| Merge sort (A17) | Merging segments |
+| Skip list (C: gaming leaderboard) | Skip data in posting lists |
+| Inverted index (C: email service) | The weekend crash course reads Lucene's; the weekday item writes the interview-level summary |
+| Consistent hashing, quorums (C) | Compare with how OpenSearch routes documents to shards and replicates them |
+| Append-only log (C: message queue) | The translog, and pull-based ingestion |
+| Search autocomplete mini project (C) | Lucene's suggesters are its real-system sitting |
 
-When a weekday item reaches something the weekend has already built, the weekday hour is spent on the article and the interview framing, not on building it again.
+When a weekday item reaches something the weekend has already studied, the weekday hour links to those notes and spends its time on the interview framing.
 
 ## Practice, first pass: coding patterns
 

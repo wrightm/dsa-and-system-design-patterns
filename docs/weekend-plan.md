@@ -1,84 +1,140 @@
 # Weekend plan
 
-Drafted by Claude on 2026-11-28 from Michael's answers. A draft until he confirms it. The overview is in [roadmap.md](roadmap.md).
+Drafted by Claude on 2026-11-28 from Michael's answers and from research done the same day. The overview is in [roadmap.md](roadmap.md).
 
-Saturday and Sunday, search and nothing else: learning the open-source search projects, contributing to them, and building the search platform that makes the learning stick. The work lives in its own repository; what is written up is published on this site. Monday to Friday have their own plan, [weekday-plan.md](weekday-plan.md).
+Saturday and Sunday, four hours in all, search and nothing else. Monday to Friday have their own plan, [weekday-plan.md](weekday-plan.md).
 
-- **One ordered list (`P`) and no dates.** One item is about half a weekend. A missed weekend is just a missed weekend.
-- Michael writes the core; Claude does scaffolding, harnesses, tests and review.
-- **Marking an item done:** tick it and add the date, like `- [x] P001 ... (done 2026-11-30)`. `python3 scripts/progress.py` reads those dates and reports the pace and where it leads.
-- Machine learning and generative AI are read here, a chapter at a time, only when an item needs them.
+## The aim
+
+In Michael's words: "to be a search world class expert and be a lead maintainer on Lucene and OpenSearch and build my own plugins."
+
+The plan works upstream first. The main output is merged pull requests in Apache Lucene and OpenSearch, and later plugins of his own. Learning is in service of that: a crash course to get the architecture at a high level, then each topic studied in depth when a problem needs it.
+
+Areas, in his order: vectors and hybrid search, distributed search, then AI search, personalisation and learning to rank.
+
+## How the list works
+
+- **One ordered list (`P`) and no dates.** One item is about two hours, so a weekend takes two. A missed weekend is just a missed weekend.
+- **Marking an item done:** tick it and add the date, like `- [x] P001 ... (done 2026-12-05)`. `python3 scripts/progress.py` reads those dates and reports the pace and where it leads.
+- **Three kinds of item.** *Study* ends with notes in his own words. *Contribute* ends with a pull request opened, or a review or benchmark posted. *Build* is a small piece written from scratch in this repo, only where it helps him understand code he is about to change.
+- **Issues go stale.** Every issue number below was open with no pull request against it on 28 November 2026. Before starting one, check it is still open and unclaimed, and comment on it before writing code. If it has gone, take another from the same area and edit the item.
+- Stages 0 to 2 are itemised. Each later stage is itemised when the one before it ends.
+
+## Rules for working upstream
+
+These come from the projects' own policies, read on 28 November 2026. Re-read them before the first pull request to each project.
+
+| | Apache Lucene | OpenSearch |
+|---|---|---|
+| AI policy | [AI_POLICY.md](https://github.com/apache/lucene/blob/main/AI_POLICY.md): AI is allowed as a coding tool; he must explain every change in his own words; AI must not write comments to maintainers; pull requests made by autonomous agents are closed | [AI usage policy](https://github.com/opensearch-project/.github/blob/main/CONTRIBUTING.md#ai-usage-policy): substantial AI use must be disclosed with the tool named; he must understand the change and answer questions on it |
+| Sign-off | None; a CHANGES entry may be asked for | `Signed-off-by` with his real name on every commit (DCO) |
+| Where | Pull requests against `main` of [apache/lucene](https://github.com/apache/lucene); needs JDK 25 | One repository per plugin under [opensearch-project](https://github.com/opensearch-project); core needs JDK 21 or later |
+| Evidence | Performance changes come with [luceneutil](https://github.com/mikemccand/luceneutil) numbers | `k-NN` and `neural-search` fail a pull request with no CHANGELOG entry |
+
+One rule covers both, agreed with Michael on 2026-11-28:
+
+- **Michael writes everything that goes upstream:** the code, the tests, the pull request description, and every comment and reply.
+- **Claude explains code, helps find and size issues, and reviews his work locally.** Claude never writes text that is posted upstream and never opens a pull request.
+- If Claude's help with a change was substantial, he says so in the pull request, naming the tool, wherever the project asks for it.
 
 ## Where this meets the weekday plan
 
-Weekdays build the general data structures; weekends use them inside a search engine. Before building something here, check whether the weekday plan has it, and reuse it.
+Weekdays build the general data structures in this repo. At the weekend the same structures turn up inside a production search engine. Before a *Build* item, check whether the weekday plan has already built the structure, and reuse it.
 
 | Weekend work | What the weekday plan gives it |
 |---|---|
-| Top-k collection, WAND, Block-Max WAND | Binary heap and quickselect (weekday learning A8, A17) |
-| Posting lists, skipping, compression | Binary search (A6), bit set (A18) |
-| Term dictionary | Trie (A12) |
-| Memtable, B-tree store | Balanced search tree (A11); skip list (weekday stage C) |
-| Compaction, segment merging | Merge sort (A17) |
-| Bloom filters on segments | Hash set (A2); bloom filter (weekday stage C) |
-| Phase 3a, replication and sharding | Consistent hashing and quorums (weekday stage C) |
+| Top-k collection; candidate queues in HNSW | Binary heap and quickselect (weekday learning A8, A17) |
+| Posting lists and skipping | Binary search (A6); skip list (weekday stage C) |
+| Live documents, filters, filtered vector search | Bit set (A18) |
+| Term dictionary, suggesters | Trie (A12) |
+| HNSW graph search | Graph traversal (A13) |
+| Segment merging | Merge sort (A17) |
+| Shards, replicas, routing | Consistent hashing and quorums (weekday stage C) |
+| Translog, pull-based ingestion | Append-only log (weekday stage C) |
 
-If a weekend item needs a structure the weekday plan has not reached, build it here, write the article here, and tick nothing on the weekday list: the weekday item then reuses it. In the other direction, weekday system design chapters on search (autocomplete, email search, the web crawler) are a chance to explain weekend work at interview level.
+Search topics are not added to the weekday lists. If a weekend item needs a structure the weekdays have not reached, study it here and tick nothing on the weekday list: the weekday item later links to these notes. In the other direction, the weekday system design chapters on search (autocomplete, email search, the web crawler) are a chance to explain weekend work at interview level.
 
-## Phase 0: harnesses, data, blog
+## Stage 0: crash course and set-up
 
-- [ ] P001 Settle the open decisions: employer policy, licence, repository name and visibility, language for phases 0 and 1, the working agreement.
-- [ ] P002 Create the monorepo with its top-level layout, CI, the plan file and `decisions/`. Create the GitHub project with phase 0 broken into issues.
-- [ ] P003 Read DDIA chapter 1. Write half a page of notes on which trade-offs the platform will have to make.
-- [ ] P004 Load generator, closed loop: N workers each sending a request and waiting, against a stub server.
-- [ ] P005 Latency recording in the harness: a histogram reporting p50, p99 and p999.
-- [ ] P006 Open-loop mode: requests sent at a fixed arrival rate whether or not replies have come back.
-- [ ] P007 Read DDIA chapter 2.
-- [ ] P008 Overload experiment: run closed and open loop against a deliberately slow server. Run each twice and check p99 agrees within a few percent.
-- [ ] P009 Write decision record 001, load model: closed or open loop.
-- [ ] P010 Install Pyserini and run its MS MARCO passage BM25 baseline (about 8 GB of RAM, 15 GB of disk). Record the score.
-- [ ] P011 Read the BEIR reference models paper. Download two BEIR datasets and record size and download time.
-- [ ] P012 Relevance harness: load queries and judgements, compute recall and nDCG at 10.
-- [ ] P013 Reproduce the toolkit's BM25 score with your harness from its run file. Write decision record 002, test collection.
-- [ ] P014 Clone Lucene, build it and run its tests, following the contributing guide.
-- [ ] P015 Set up luceneutil and complete one local benchmark run. No pull request yet.
-- [ ] P016 Publish on this site: the project introduction and decision records 001 and 002 (Claude wires the new section). Set up the RSS feed and email list.
-- [ ] P017 Phase 0 retrospective. Tick the phase 0 checklist. Approve or edit the LinkedIn introduction draft. Break phase 1 into issues.
+High level only. The point is a map of both systems, good enough to know where an issue lives. Passed when he can draw, from memory, the path of a document into an index and the path of a query back out, in Lucene and in an OpenSearch cluster.
 
-## Phase 1: storage and lexical search
+- [ ] P001 Set up Lucene: JDK 25, fork and clone `apache/lucene`, run `./gradlew check`, then one test class on its own. Subscribe to the `dev@lucene.apache.org` list.
+- [ ] P002 Study: what a search engine does, end to end. Document, analysis, inverted index, query, scoring, top k. Index a folder of text files with Lucene's demo module and search it. One page of notes.
+- [ ] P003 Study: how Lucene stores an index. The index writer, segments, flush, commit, merge, readers and codecs. Open the index from P002 in Luke and name what each file holds.
+- [ ] P004 Study: how Lucene answers a query. From a query to a scorer to a collector, and where BM25 comes in. Step through one term query in the debugger.
+- [ ] P005 Study: vectors in Lucene. Index ten thousand vectors, run a nearest-neighbour query, and find where the HNSW graph and the quantised vectors live on disk.
+- [ ] P006 Set up OpenSearch: fork and clone `opensearch-project/OpenSearch`, `./gradlew assemble`, `./gradlew run`, then index and search some documents over REST.
+- [ ] P007 Study: OpenSearch's architecture. Cluster, nodes, index, shards and replicas; how a shard is a Lucene index; cluster state, translog, refresh and flush.
+- [ ] P008 Study: the path of one search request. Coordinating node, query phase, fetch phase, reduce. Follow one request through the code with the debugger or logs.
+- [ ] P009 Study: plugins. Install `k-NN` and `neural-search` on the local cluster, run a vector query and a hybrid query through a search pipeline, and note which plugin does what.
+- [ ] P010 Study: how the two projects are run. Lucene: the Apache way, committers, the project management committee, the dev list, releases. OpenSearch: the steering committee, maintainers per repository, the contribution ladder, the release train. Re-read both AI policies and both contributing guides.
+- [ ] P011 Set up luceneutil and its vector benchmark (`knnPerfTest.py`). Run it twice and check the two results agree within a few percent.
+- [ ] P012 Write up the crash course as an article on this site: one map of Lucene and one of OpenSearch, with the two paths drawn. Run `python3 scripts/progress.py`.
 
-- [ ] P018 Read the FoundationDB summary's simulation section and start DDIA chapter 4.
-- [ ] P019 The simulation layer first: interfaces for clock, disk and network, driven by one seeded scheduler.
-- [ ] P020 Write-ahead log: a versioned record format, append and sync through the disk interface.
-- [ ] P021 Recovery by replaying the log. A simulated kill during writes, replayed from its seed.
-- [ ] P022 Memtable (a skip list) with put, get and delete markers.
-- [ ] P023 Flush the memtable to a sorted file with a block index.
-- [ ] P024 Read path across the memtable and sorted files, newest first, with a bloom filter per file.
-- [ ] P025 Read the LSM-tree paper and the first week of Mini-LSM. Note where your design differs.
-- [ ] P026 Leveled compaction.
-- [ ] P027 Tiered compaction behind the same interface.
-- [ ] P028 Measure write, read and space amplification for both compaction strategies.
-- [ ] P029 Write decision record 003, compaction: leveled or tiered.
-- [ ] P030 A B-tree store behind the same interface as the LSM engine (an existing library is allowed here).
-- [ ] P031 Measure write throughput, read latency and space for both. Write decision record 004, storage structure.
-- [ ] P032 Read DDIA chapter 5.
-- [ ] P033 Change the log and segment formats and still read the old files.
-- [ ] P034 The phase 1 crash test: kill during writes, no acknowledged data lost, replay exact from the seed.
-- [ ] P035 Read DDIA chapter 3. Analyser and an in-memory inverted index in the engine.
-- [ ] P036 Write the index as an immutable segment with variable-byte posting lists.
-- [ ] P037 BM25 scoring by scoring every matching document.
-- [ ] P038 Check your ranking against the phase 0 baseline with the relevance harness.
-- [ ] P039 PForDelta-style and bitmap posting compression behind the same interface.
-- [ ] P040 Measure index size and decode speed. Write decision record 005, posting compression.
-- [ ] P041 Read the Block-Max WAND paper and the paper on how it reached Lucene.
-- [ ] P042 WAND top-k evaluation.
-- [ ] P043 Block-Max WAND.
-- [ ] P044 Measure query latency at k of 10 and 1,000 for all three. Write decision record 006, top-k evaluation.
-- [ ] P045 Phrase queries and filter queries.
-- [ ] P046 A small query language parsed and compiled to an execution plan.
-- [ ] P047 Find and prepare your first Lucene pull request: a test, a documentation fix or a luceneutil task.
-- [ ] P048 Open the pull request. Note the date for a friendly reminder if there is no reply.
-- [ ] P049 Tick the phase 1 checklist and write the phase 1 retrospective.
-- [ ] P050 Checkpoint: run `python3 scripts/progress.py`, compare both plans, and break phase 2 into issues.
+## Stage 1: first merges
 
-Later phases are itemised when the phase before them ends; their themes are in [roadmap.md](roadmap.md).
+Small, well-specified changes, to learn each project's process. Passed when three pull requests are merged, at least one in each project.
+
+- [ ] P013 Study for Lucene [#17081](https://github.com/apache/lucene/issues/17081): how HNSW graphs are merged when segments merge, and what `M` controls. Comment on the issue.
+- [ ] P014 Contribute: the regression test #17081 asks for, HNSW merges across segments with different `M`. Open the pull request.
+- [ ] P015 Study and contribute, one of: Lucene [#16793](https://github.com/apache/lucene/issues/16793), a flaky late-interaction test diagnosed as a one-ulp difference; or [#14769](https://github.com/apache/lucene/issues/14769), documenting what reciprocal rank fusion does with tied scores.
+- [ ] P016 Contribute: finish and open the pull request from P015. Answer review on P014.
+- [ ] P017 Set up `neural-search`: build it, run its tests, set up commit sign-off. Study: how a hybrid query runs and where scores are normalised and combined.
+- [ ] P018 Contribute: neural-search [#2060](https://github.com/opensearch-project/neural-search/issues/2060), the text chunker splits surrogate pairs.
+- [ ] P019 Contribute, one of: neural-search [#2063](https://github.com/opensearch-project/neural-search/issues/2063), CJK tokenisers in `fixed_token_length`; or [#979](https://github.com/opensearch-project/neural-search/issues/979), decoupling `HybridQueryBuilderTests` from k-NN types.
+- [ ] P020 Contribute: review one open vector pull request in Lucene and one in `neural-search`. Read the change, run it, and comment in his own words. From here on, one review a weekend is a standing habit alongside the items.
+- [ ] P021 Answer review on every open pull request until three are merged. Repeat this item if needed.
+- [ ] P022 Write up: what the first merged change in each project taught, as an article. Run `python3 scripts/progress.py`.
+
+## Stage 2: vectors
+
+His first area. Each topic is studied when the issue needs it. Passed when a change is merged that needed a benchmark to justify it.
+
+- [ ] P023 Study: HNSW in depth. The paper, then Lucene's implementation under `org.apache.lucene.util.hnsw`: how a search walks the layers, and how a node is inserted.
+- [ ] P024 Build: a minimal HNSW in this repo, in memory, insert and search only, measured for recall against a brute-force scan. It reuses the weekday heap if that exists.
+- [ ] P025 Study for Lucene [#15869](https://github.com/apache/lucene/issues/15869), short-circuiting HNSW for similarity-based vector queries: read the nearest-neighbour path it mirrors. Comment on the issue with the approach.
+- [ ] P026 Contribute: #15869, with luceneutil numbers before and after.
+- [ ] P027 Study: scalar quantisation. What is lost, what is re-scored, and how Lucene's quantised vector formats store it.
+- [ ] P028 Study and contribute, one of: Lucene [#16850](https://github.com/apache/lucene/issues/16850), avoiding the separate integrity read of `.vec` on merge; or [#16903](https://github.com/apache/lucene/issues/16903), random reads in asymmetric-quantisation merges.
+- [ ] P029 Contribute: finish P028 with benchmark evidence and open the pull request.
+- [ ] P030 Contribute: one open `KnnGraphTester` issue in luceneutil ([#644](https://github.com/mikemccand/luceneutil/issues/644), [#645](https://github.com/mikemccand/luceneutil/issues/645), [#625](https://github.com/mikemccand/luceneutil/issues/625) or [#609](https://github.com/mikemccand/luceneutil/issues/609)).
+- [ ] P031 Contribute: run the benchmark against someone else's open vector pull request in Lucene and post the numbers on it.
+- [ ] P032 Set up `k-NN`: build the Java and native parts, run it on the local cluster. Study: how a vector field is mapped to an engine (`faiss` or `lucene`) and where native memory is held.
+- [ ] P033 Contribute: k-NN [#3599](https://github.com/opensearch-project/k-NN/issues/3599), model search exposes the internal index.
+- [ ] P034 Contribute: k-NN [#3636](https://github.com/opensearch-project/k-NN/issues/3636), derived source returns a placeholder for a parent-path `_source` include.
+- [ ] P035 Study: product quantisation and inverted-file indexes, read in FAISS. Build FAISS from source and run its tests.
+- [ ] P036 Contribute: k-NN [#3566](https://github.com/opensearch-project/k-NN/issues/3566), measuring whether fp16 encode and decode can be skipped in FAISS. Benchmark work that leads into FAISS itself.
+- [ ] P037 Contribute: a first FAISS change that the k-NN work turned up. It needs Meta's contributor licence agreement.
+- [ ] P038 Study: filtered vector search. Then pick one separable part of Lucene [#16586](https://github.com/apache/lucene/issues/16586) and comment with a proposal.
+- [ ] P039 Write up the stage: one article on what he changed and measured. Run `python3 scripts/progress.py`, and itemise stage 3.
+
+## Later stages, in outline
+
+| Stage | Focus | Passed when |
+|---|---|---|
+| 3. Hybrid and distributed search | Hybrid and rerank pipelines in `neural-search`. In OpenSearch core: replication, the remote store, how a search fans out. A first core pull request. His first plugin, started from the [plugin template](https://github.com/opensearch-project/opensearch-plugin-template-java). | His plugin runs on a released OpenSearch, and one core change is merged |
+| 4. AI search, ranking, personalisation | Agentic search and summaries (`neural-search`, `ml-commons`), learning to rank (`opensearch-learning-to-rank-base`), relevance tooling (`search-relevance`), behaviour data (`user-behavior-insights`) | Set when stage 3 ends |
+| 5. Towards maintainer | Owning an area: design proposals, reviewing as much as writing, testing release candidates, answering on the lists and forums | See below |
+
+Machine learning and generative AI courses are read here a chapter at a time, when a stage needs them: embeddings and retrieval evaluation in stage 2, learning to rank and language models in stage 4.
+
+## What "maintainer" means in each project
+
+Neither title can be applied for, so the plan tracks what he controls: pull requests merged, reviews given, benchmarks posted, and how long he has kept it up.
+
+- **Lucene.** Committers are invited by the project management committee. No written Lucene-specific criteria were found. The Apache guidance counts design, documentation, testing, reviewing, list participation and release-candidate testing as well as code. Two committers were welcomed in November 2026, one after sustained work on one vector feature.
+- **OpenSearch.** The [contribution ladder](https://github.com/opensearch-project/technical-steering/blob/main/policies/CONTRIBUTION_LADDER.md) goes from the public to member (sponsored by one maintainer) to maintainer. A maintainer is nominated by an existing one and needs three votes in favour and no veto over a week. Maintainers are per repository, so a small repository such as `neural-search` or the learning-to-rank plugin is the realistic first place.
+
+Expect years, not months, at four hours a weekend.
+
+## Other projects
+
+From the research on 2026-11-28. Outside-contributor shares were estimates.
+
+| Project | Decision | Why |
+|---|---|---|
+| FAISS | Contribute, through `k-NN` (stage 2) | It is OpenSearch's default vector engine, so a change counts in both |
+| JVector, through `opensearch-jvector` | Optional, after stage 2 | Java, on-disk graph indexes, a small plugin |
+| Vespa | Read only | Strong on tensor ranking and real-time updates; almost all merges are from staff |
+| DiskANN, Lance | Read only | Good reading; neither feeds Lucene or OpenSearch |
+| Tantivy, hnswlib, USearch, cuVS | Leave | Repeats Lucene, near-dormant, low signal, and needs a GPU, in that order |
