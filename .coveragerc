@@ -1,0 +1,11 @@
+# Coverage of the Python scripts in scripts/, measured by their tests in scripts/tests/.
+# Run from the repo root; the commands are in CONTRIBUTING.md under "Testing the scripts".
+[run]
+source = scripts
+omit = scripts/tests/*
+branch = True
+
+[report]
+fail_under = 100
+show_missing = True
+skip_covered = False

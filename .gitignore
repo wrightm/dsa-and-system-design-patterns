@@ -21,6 +21,8 @@ bin/
 site/.generated/
 site/.venv/
 __pycache__/
+# Written by the tests of the scripts when they run under coverage.
+.coverage
 site/node_modules/
 site/.next/
 site/out/

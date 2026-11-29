@@ -59,8 +59,16 @@ template="ARTICLE.md"
 mkdir -p "$main_dir" "$test_dir"
 
 fill() {
-    # Titles may contain characters that are special to sed, so substitute with awk.
-    awk -v title="$title" '{ gsub(/\{\{TITLE\}\}/, title); print }' "$1"
+    # The title is copied as it is: awk's gsub would read & and \ in it as special, and so would sed.
+    TITLE="$title" awk '{
+        line = $0
+        out = ""
+        while ((at = index(line, "{{TITLE}}")) > 0) {
+            out = out substr(line, 1, at - 1) ENVIRON["TITLE"]
+            line = substr(line, at + 9)
+        }
+        print out line
+    }' "$1"
 }
 
 fill "$root/templates/$template" > "$main_dir/README.md"

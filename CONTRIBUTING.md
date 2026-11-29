@@ -48,12 +48,27 @@ Every change reaches `main` through a pull request; `main` does not accept direc
 
 | Check | Workflow | What it runs |
 |---|---|---|
-| `java build` | `.github/workflows/ci.yml` | `./gradlew build`, then the link and document checks |
+| `java build` | `.github/workflows/ci.yml` | `./gradlew build`, then the link and document checks and the tests of the scripts |
 | `site build` | `.github/workflows/site.yml` | collect, type check, unit tests with coverage, build, smoke tests |
 | `mutation` | `.github/workflows/site.yml` | every mutant of the site's code |
 | `traces` | `.github/workflows/site.yml` | the Gradle checks, so a stale animation cannot deploy |
 
 After a merge the site workflow deploys to GitHub Pages and then runs the smoke tests again against the live site (the `smoke-live` job). The merged branch is deleted automatically. Dependabot opens a grouped pull request each week for GitHub Actions, Gradle and the site's packages; actions are pinned to commit hashes, with the version in a comment beside each.
+
+## Testing the scripts
+
+Every script in `scripts/` has a test file in `scripts/tests/`, named after it: `check-docs.py` is tested by `test_check_docs.py`. The tests use only the standard library. From the repo root:
+
+```
+pipx run coverage==7.17.5 run -m unittest discover -s scripts/tests
+pipx run coverage==7.17.5 report
+```
+
+The first command runs the tests; `python3 -m unittest discover -s scripts/tests` does the same without measuring anything. The second prints the coverage and fails below 100% of the lines and branches of the Python scripts (the settings are in `.coveragerc`). CI runs both in the `java build` check.
+
+- A new script needs a test file: `test_gates.py` fails without one.
+- Coverage is not measured for `new-topic.sh`, because nothing measures shell here. Its tests run a copy of it in a throwaway repo and are written to take every branch: each module, each refusal, the default title and the library-study template. When you add a branch to it, add the test that takes it.
+- Change a script test-first: write the test, watch it fail for the reason you expect, then change the script.
 
 ## Keeping the guides accurate
 
@@ -65,7 +80,8 @@ After a merge the site workflow deploys to GitHub Pages and then runs the smoke 
 - a `pnpm` command that is not a script in `site/package.json`;
 - the table of `pnpm verify` steps differing from the script;
 - a file or folder named in backticks that does not exist;
-- a Java or pnpm version that differs from the one the build pins.
+- a Java, pnpm or coverage version that differs from the one the build pins;
+- a gate (the link check, the document check, the tests of the scripts) that no workflow runs.
 
 The script checks facts, not prose. Whether an explanation still reads true is for the author and the reviewer, and the pull request template asks.
 

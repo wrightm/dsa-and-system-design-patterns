@@ -128,7 +128,8 @@ def check_verify_steps(errors: list[str]) -> None:
     claude = re.search(r"which runs (.*?) in that order", read("CLAUDE.md"), re.DOTALL)
     named = re.findall(r"`(pnpm [^`]+)`", claude.group(1)) if claude else []
     expected = [step for step in actual if not step.startswith("pnpm exec")]
-    if [step for step in named if step in actual] != expected:
+    # CLAUDE.md gives the Playwright step in words, so `pnpm exec` steps are left out of both sides.
+    if [step for step in named if step in expected] != expected:
         errors.append(f"CLAUDE.md: the steps of `pnpm verify` are given as {named} but site/package.json runs {actual}")
 
 
@@ -175,10 +176,15 @@ def check_paths(errors: list[str]) -> None:
                     errors.append(f"{guide}:{number}: `{script}` does not exist")
 
 
+def workflows() -> str:
+    return "".join(path.read_text(encoding="utf-8") for path in sorted((ROOT / ".github" / "workflows").glob("*.yml")))
+
+
 def check_versions(errors: list[str]) -> None:
-    """The Java and pnpm versions the guides give are the ones the build uses."""
+    """The Java, pnpm and coverage versions the guides give are the ones the build uses."""
     java = re.search(r'^java = "(\d+)"', read("gradle/libs.versions.toml"), re.MULTILINE)
     pnpm = re.match(r"pnpm@(\d+)\.", json.loads(read("site/package.json"))["packageManager"])
+    coverage = re.search(r"\bcoverage==([\d.]+\d)", workflows())
     for guide in GUIDES:
         for number, line in lines_of(guide):
             for stated in re.findall(r"\b(?:Java|JDK) (\d{2})\b(?! up)", line):
@@ -187,13 +193,16 @@ def check_versions(errors: list[str]) -> None:
             for stated in re.findall(r"\bpnpm (\d+)\b", line):
                 if pnpm and stated != pnpm.group(1):
                     errors.append(f"{guide}:{number}: says pnpm {stated}, but site/package.json pins pnpm {pnpm.group(1)}")
+            for stated in re.findall(r"\bcoverage==([\d.]+\d)", line):
+                if coverage and stated != coverage.group(1):
+                    errors.append(f"{guide}:{number}: says coverage=={stated}, but the workflow runs coverage=={coverage.group(1)}")
 
 
 def check_workflow_jobs(errors: list[str]) -> None:
     """Every script the guides list as a gate is run by a workflow, so the guides and CI agree."""
-    workflows = "".join(path.read_text(encoding="utf-8") for path in sorted((ROOT / ".github" / "workflows").glob("*.yml")))
-    for script in ("scripts/check-links.py", "scripts/check-docs.py"):
-        if script not in workflows:
+    run = workflows()
+    for script in ("scripts/check-links.py", "scripts/check-docs.py", "scripts/tests"):
+        if script not in run:
             errors.append(f".github/workflows: no workflow runs {script}")
         if script not in read("CONTRIBUTING.md"):
             errors.append(f"CONTRIBUTING.md: does not mention {script}")
