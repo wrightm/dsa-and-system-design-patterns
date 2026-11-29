@@ -85,3 +85,15 @@ Claude's answer: yes, in part. The search structures that are small enough for a
 Wrong turn worth keeping: Claude had proposed moving the small search structures (inverted index, BM25, HNSW, product quantisation) into the weekday learning list. Michael turned that down: "lets start again but lets not touch weekdays", and the topics stay at the weekend, learned when a problem needs them. He also restated the aim: "This overall goal is to be a search world class expert and be a lead maintainer on Lucene and OpenSearch and build my own plugins."
 
 What came of it: `docs/weekend-plan.md` was rewritten the same day. It opens with a crash course (stage 0: what a search engine does, how Lucene stores an index and answers a query, vectors in Lucene, OpenSearch's cluster and the path of a request, plugins, how both projects are run), then each later item pairs a topic with the issue that needs it. His other answers that day: one rule for AI help on both projects (he writes everything that goes upstream; Claude explains, finds issues and reviews locally), "yes I am free to contribute", the 37-month platform plan is dropped, and FAISS is taken through `k-NN` with Tantivy and Vespa as reading only.
+
+### 2026-11-29: for stage 1 what are the search topics we should have deep knowledge about to support these items should we review code, build a small example from scratch and write an article?
+
+Claude's answer, not yet decided by Michael. Five topics sit under the stage 1 items:
+
+- HNSW and what `M` controls, and how graphs are merged when segments merge (P013, P014).
+- Reciprocal rank fusion and tied scores, or late-interaction scoring and floating-point rounding, depending on which issue he takes (P015, P016).
+- How a hybrid query runs: score normalisation and combination, and search pipelines (P017).
+- Text in Java: code points, UTF-16 and surrogate pairs, and how a chunker splits (P018).
+- Analysis and tokenisers, including CJK (P019, if he takes #2063).
+
+Recommendation: read the real code for all five, which the Study items already ask for. Build from scratch only where the build is small and is the idea the issue turns on: HNSW (move P023 and P024 ahead of P013), rank fusion with score normalisation (one new item), and a chunker that respects code points (one new item). One article per build, not per topic read. That takes stage 1 from 10 items to about 14 and puts the first pull request about two weekends later.
