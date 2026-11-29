@@ -97,3 +97,9 @@ Claude's answer, not yet decided by Michael. Five topics sit under the stage 1 i
 - Analysis and tokenisers, including CJK (P019, if he takes #2063).
 
 Recommendation: read the real code for all five, which the Study items already ask for. Build from scratch only where the build is small and is the idea the issue turns on: HNSW (move P023 and P024 ahead of P013), rank fusion with score normalisation (one new item), and a chunker that respects code points (one new item). One article per build, not per topic read. That takes stage 1 from 10 items to about 14 and puts the first pull request about two weekends later.
+
+Michael, the same day: "yes change the plan that way". The plan was changed with 15 items in stage 1, not 14: the HNSW article is an item of its own, and the two smaller builds carry their articles. Stage 2 drops to 15, so stages 0 to 2 are 42 items.
+
+### 2026-11-29: (on reviewing upstream pull requests) also like to disucss when we review code. We will need to understand the PR and the implications and also the area of expertise it draws from. We need to have deep knowledge which I think requires small build and article on topic and build
+
+Recorded in the weekend plan as the rule "Depth before a change or a review". How it works for reviews is still under discussion. Claude's proposal, not yet decided by Michael: the build and article are per topic, not per pull request, because a build and an article take a weekend and a review is meant to happen every weekend. So he reviews inside topics he has already built; a pull request on a topic he has not built is either left, or becomes the reason for the next Build item. Each review gets local notes first (what it changes, the topic it draws on, what it could break, what he ran), and he writes the comment himself.
