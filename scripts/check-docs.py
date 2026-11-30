@@ -208,6 +208,34 @@ def check_workflow_jobs(errors: list[str]) -> None:
             errors.append(f"CONTRIBUTING.md: does not mention {script}")
 
 
+def check_weekend_plan(errors: list[str]) -> None:
+    """The roadmap's item counts and weekend total match the weekend plan, which keeps one review in four."""
+    stages: dict[int, list[str]] = {}
+    stage = None
+    for line in read("docs/weekend-plan.md").split("\n"):
+        heading = re.match(r"## (?:Stage (\d+):)?", line)
+        item = re.match(r"- \[[ x]\] P\d{3} (.*)", line)
+        if heading:
+            stage = heading.group(1)
+        elif item and stage:
+            stages.setdefault(int(stage), []).append(item.group(1))
+    roadmap = read("docs/roadmap.md")
+    stated = {int(number): count for number, count in re.findall(r"^\| (\d+) \| .* \| (\d+) \| ", roadmap, re.MULTILINE)}
+    for number in sorted(set(stages) | set(stated)):
+        listed = len(stages.get(number, []))
+        if stated.get(number) != str(listed):
+            errors.append(f"docs/roadmap.md: stage {number} is given {stated.get(number, 'no')} items, but docs/weekend-plan.md lists {listed}")
+    items = [item for number in sorted(stages) for item in stages[number]]
+    weekends = (len(items) + 1) // 2
+    if not re.search(rf"\btake {weekends} weekends\b", roadmap):
+        errors.append(f"docs/roadmap.md: should say the itemised stages take {weekends} weekends at two items each")
+    builds = [position for position, item in enumerate(items) if item.startswith("Build:")]
+    counted = items[builds[0] :] if builds else []
+    reviews = sum(1 for item in counted if item.startswith("Review:"))
+    if reviews * 4 < len(counted):
+        errors.append(f"docs/weekend-plan.md: {reviews} of the {len(counted)} items from the first Build item on are Review items, fewer than one in four")
+
+
 CHECKS = [
     check_module_table,
     check_published_table,
@@ -217,6 +245,7 @@ CHECKS = [
     check_paths,
     check_versions,
     check_workflow_jobs,
+    check_weekend_plan,
 ]
 
 

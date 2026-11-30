@@ -71,6 +71,41 @@ WORKFLOW = """steps:
   - run: pipx run coverage==7.17.5 run -m unittest discover -s scripts/tests
 """
 
+PLAN = """# Weekend plan
+
+## How the list works
+
+- **Marking an item done:** tick it, like `- [x] P001 ... (done 2026-12-05)`.
+- [ ] P000 Not in a stage, so not counted.
+
+## Stage 0: set-up
+
+- [x] P001 Study: the write path. (done 2026-12-05)
+- [ ] P002 Review: read only, before any build.
+
+## Stage 1: first merges
+
+- [ ] P003 Build: a small HNSW.
+- [ ] P004 Contribute: a test.
+- [ ] P005 Study: merging.
+- [ ] P006 Review: one open pull request.
+
+## Later stages, in outline
+
+- [ ] P008 Not itemised yet.
+"""
+
+ROADMAP = """# Roadmap
+
+| Stage | Focus | Items | Passed when |
+|---|---|---|---|
+| 0 | Set-up | 2 | He can draw it |
+| 1 | First merges | 4 | Three merged |
+| 2 | Vectors | later | Set later |
+
+At two items a weekend with none missed, stages 0 to 1 take 3 weekends.
+"""
+
 ARTICLE = "---\ntitle: Hash map\nstatus: published\nseries: 1\n---\n\n# Hash map\n"
 
 
@@ -94,6 +129,8 @@ class CheckDocsTest(TempRepoTest):
         self.write("topics/search.md", "# Search\n")
         self.write("data-structures/README.md", "# Data structures\n")
         self.write("data-structures/src/main/java/learn/ds/hashmap/README.md", ARTICLE)
+        self.write("docs/weekend-plan.md", PLAN)
+        self.write("docs/roadmap.md", ROADMAP)
         self.write("search/README.md", "---\ntitle: Search\nstatus: draft\n---\n")
 
     def errors(self, check) -> list[str]:
@@ -260,12 +297,12 @@ class CheckDocsTest(TempRepoTest):
     # Paths named in the guides
 
     def test_a_path_that_does_not_exist_is_reported(self):
-        first = self.append("SECURITY.md", "See `docs/missing.md` and `docs/` and `NOTES.md` and `lib/gone.ts`.\n")
+        first = self.append("SECURITY.md", "See `docs/missing.md` and `drafts/` and `NOTES.md` and `lib/gone.ts`.\n")
         self.assertEqual(
             self.errors(docs.check_paths),
             [
                 f"SECURITY.md:{first}: `docs/missing.md` does not exist",
-                f"SECURITY.md:{first}: `docs/` does not exist",
+                f"SECURITY.md:{first}: `drafts/` does not exist",
                 f"SECURITY.md:{first}: `NOTES.md` does not exist",
                 f"SECURITY.md:{first}: `lib/gone.ts` does not exist",
             ],
@@ -373,6 +410,75 @@ class CheckDocsTest(TempRepoTest):
             self.errors(docs.check_workflow_jobs),
             ["CONTRIBUTING.md: does not mention scripts/check-links.py"],
         )
+
+    # The weekend plan
+
+    def test_a_stage_count_that_differs_from_the_plan_is_reported(self):
+        self.edit("docs/roadmap.md", "| First merges | 4 |", "| First merges | 6 |")
+        self.assertEqual(
+            self.errors(docs.check_weekend_plan),
+            ["docs/roadmap.md: stage 1 is given 6 items, but docs/weekend-plan.md lists 4"],
+        )
+
+    def test_a_ticked_item_is_counted(self):
+        self.edit("docs/weekend-plan.md", "- [x] P001 Study: the write path. (done 2026-12-05)\n", "")
+        self.assertEqual(
+            self.errors(docs.check_weekend_plan),
+            ["docs/roadmap.md: stage 0 is given 2 items, but docs/weekend-plan.md lists 1"],
+        )
+
+    def test_a_stage_the_roadmap_does_not_count_is_reported(self):
+        self.edit("docs/roadmap.md", "| Vectors | later |", "| Vectors | 3 |")
+        self.edit("docs/roadmap.md", "| First merges | 4 |", "| First merges | later |")
+        self.assertEqual(
+            self.errors(docs.check_weekend_plan),
+            [
+                "docs/roadmap.md: stage 1 is given no items, but docs/weekend-plan.md lists 4",
+                "docs/roadmap.md: stage 2 is given 3 items, but docs/weekend-plan.md lists 0",
+            ],
+        )
+
+    def test_stages_are_reported_in_number_order_past_nine(self):
+        self.append("docs/weekend-plan.md", "\n## Stage 10: last\n\n- [ ] P009 Review: one more.\n")
+        self.assertEqual(
+            self.errors(docs.check_weekend_plan)[0],
+            "docs/roadmap.md: stage 10 is given no items, but docs/weekend-plan.md lists 1",
+        )
+
+    def test_a_weekend_total_that_differs_from_the_plan_is_reported(self):
+        self.edit("docs/roadmap.md", "take 3 weekends", "take 13 weekends")
+        self.assertEqual(
+            self.errors(docs.check_weekend_plan),
+            ["docs/roadmap.md: should say the itemised stages take 3 weekends at two items each"],
+        )
+
+    def test_a_roadmap_without_the_weekend_total_is_reported(self):
+        self.edit("docs/roadmap.md", "take 3 weekends", "take a while")
+        self.assertEqual(
+            self.errors(docs.check_weekend_plan),
+            ["docs/roadmap.md: should say the itemised stages take 3 weekends at two items each"],
+        )
+
+    def test_fewer_than_one_review_in_four_from_the_first_build_on_is_reported(self):
+        self.edit("docs/weekend-plan.md", "- [ ] P004 Contribute: a test.\n", "- [ ] P004 Contribute: a test.\n- [ ] P104 Contribute: another.\n")
+        self.edit("docs/roadmap.md", "| First merges | 4 |", "| First merges | 5 |")
+        self.edit("docs/roadmap.md", "take 3 weekends", "take 4 weekends")
+        self.assertEqual(
+            self.errors(docs.check_weekend_plan),
+            ["docs/weekend-plan.md: 1 of the 5 items from the first Build item on are Review items, fewer than one in four"],
+        )
+
+    def test_a_review_before_the_first_build_does_not_count_towards_the_ratio(self):
+        self.edit("docs/weekend-plan.md", "- [ ] P006 Review: one open pull request.\n", "- [ ] P006 Study: more.\n")
+        self.assertEqual(
+            self.errors(docs.check_weekend_plan),
+            ["docs/weekend-plan.md: 0 of the 4 items from the first Build item on are Review items, fewer than one in four"],
+        )
+
+    def test_a_plan_with_no_build_item_has_no_ratio_to_keep(self):
+        self.edit("docs/weekend-plan.md", "Build: a small HNSW.", "Study: HNSW.")
+        self.edit("docs/weekend-plan.md", "- [ ] P006 Review: one open pull request.\n", "- [ ] P006 Study: more.\n")
+        self.assertEqual(self.errors(docs.check_weekend_plan), [])
 
 
 class CheckDocsScriptTest(unittest.TestCase):
