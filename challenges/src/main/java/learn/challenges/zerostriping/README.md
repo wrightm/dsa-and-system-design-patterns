@@ -30,7 +30,9 @@ A cell becomes zero if its row or its column had a zero to begin with, so the qu
 
 ## Solution
 
-**The approach that fails first.** Zero each row and column the moment a zero is found. The zeros just written are then read as if they were there from the start, and they spread until most of the grid is zero. Marks have to be collected before anything is written.
+**The approaches that fail first.** Record where every zero is, then for each one walk its row and its column writing zeros. Correct, but a grid full of zeros has m × n of them and each costs m + n writes: O(m × n × (m + n)).
+
+The shortcut that is wrong: zero each row and column the moment a zero is found. The zeros just written are then read as if they were there from the start, and they spread until most of the grid is zero. Marks have to be collected before anything is written.
 
 **Two sets.** First pass: for each zero, add its row to one set and its column to another. Second pass: set a cell to zero if its row or its column is in a set. O(m × n) time, O(m + n) extra space.
 
@@ -41,7 +43,9 @@ A cell becomes zero if its row or its column had a zero to begin with, so the qu
 3. For every other cell, set it to zero if the first cell of its row or of its column is zero.
 4. Last, zero the first row if its boolean is set, and the same for the first column.
 
-**Why that order.** The marks live in the first row and column, so those two are the last to be written. Zeroing them earlier would turn every mark on.
+**Why it is safe to write marks there.** A row or column that holds a zero ends up all zero, so nothing in it needs keeping, its first cell included.
+
+**Why that order.** The marks live in the first row and column, so those two are the last to be written. Zeroing them earlier would turn every mark on. The two booleans exist because, once marks are written, a zero in the first row could be one that was there from the start or a mark, and nothing in the grid says which.
 
 **Cost.** O(m × n) time for both versions. O(1) extra space for the in-place one.
 

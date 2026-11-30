@@ -35,7 +35,9 @@ You get an array of integers. Rearrange it in place so that every zero is at the
 
 **What stays true.** Everything before `left` is non-zero and in its original order. Everything from `left` up to `right` is zero. The swap moves a non-zero value to the front of the run of zeros and sends one zero to the back of it, so both halves of the claim survive.
 
-When `left` and `right` are on the same index the swap does nothing, which is fine; it happens until the first zero is met.
+When `left` and `right` are on the same index the swap does nothing; it happens until the first zero is met. The course skips the swap in that case with a check that the two indexes differ. That saves a pointless write and changes nothing else.
+
+**Why look for non-zero values, not zeros.** The copy-to-a-new-array version already has the idea in it: it only ever places non-zero values, and the zeros are whatever is left over. The in-place version keeps that and drops the second array.
 
 **Cost.** O(n) time, O(1) extra space.
 
@@ -59,4 +61,4 @@ When `left` and `right` are on the same index the swap does nothing, which is fi
 
 ## Topics used
 
-Two pointers (same direction: a reader and a writer). No topic article yet.
+Two pointers (same direction: a reader and a writer; the course calls this unidirectional traversal). No topic article yet.

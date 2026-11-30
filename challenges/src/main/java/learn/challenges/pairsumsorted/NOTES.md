@@ -17,6 +17,8 @@ Claude cannot use his Chrome session here: no browser tools are connected. The t
 
 Not in the session he asked in: the Claude in Chrome tools were not connected, so Claude had no way to reach his browser. Two ways round it. He can connect the extension (run `/chrome` in Claude Code with Chrome open and the extension installed) and Claude then reads the lesson pages in his logged-in session. Or he saves each lesson page from Chrome into a folder outside the repo and Claude reads the files. Either way the saved pages and screenshots stay out of this public repo; only the rewritten page goes in.
 
+Follow-up, same day: he ran `/chrome`. The first try failed with "Browser extension is not connected", although the tools had loaded on Claude's side; the extension itself had to be connected in Chrome. On the second try it worked. Claude opened the five login-only lessons (Shift Zeros to the End, Next Lexicographical Sequence, Pair Sum - Unsorted, Verify Sudoku Board, Zero Striping) in a tab of its own, read the text, closed the tab and saved nothing. All five drafts already used the course's approach; what each gained from its lesson is listed in that problem's notes. No screenshots were taken, so the course's diagrams were not seen.
+
 ## Loose ends
 
 - Michael's solution is not in the repo yet; the placeholder test is still disabled.

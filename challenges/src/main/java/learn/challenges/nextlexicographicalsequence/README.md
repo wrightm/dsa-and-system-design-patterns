@@ -30,13 +30,15 @@ The smallest possible increase means changing as little as possible, as far to t
 
 **Three steps, all from the right.**
 
-1. **Find the pivot.** Walk left from the end while each letter is at least as large as the one after it. That stretch is in descending order, so it is already the largest arrangement of its own letters and cannot be raised. The letter just before it is the pivot: the rightmost letter that is smaller than its right-hand neighbour.
-2. **No pivot.** If the walk reaches the start, the whole string is descending. Reverse it and return.
-3. **Swap, then reverse.** In the descending stretch, find the rightmost letter that is larger than the pivot; it is the smallest letter there that still beats it. Swap the two. The stretch is still descending, so reverse it to make it ascending, the smallest it can be.
+1. **Find the pivot.** Walk left from the end while each letter is at least as large as the one after it. That stretch never rises from left to right, so it is already the largest arrangement of its own letters and cannot be raised. The letter just before it is the pivot: the rightmost letter that is smaller than its right-hand neighbour.
+2. **No pivot.** If the walk reaches the start, the whole string is non-increasing. Reverse it and return.
+3. **Swap, then reverse.** In that stretch, find the rightmost letter that is larger than the pivot; it is the smallest letter there that still beats it. Swap the two. The stretch is still non-increasing, so reverse it to make it non-decreasing, the smallest it can be.
 
 For `"abdc"`: the pivot is `b`; the rightmost larger letter is `c`; after the swap it is `"acdb"`; reversing `"db"` gives `"acbd"`.
 
-**Why "rightmost" in step 3.** With repeated letters, taking the rightmost of the equal candidates keeps the stretch descending after the swap, so a plain reverse is enough.
+**Why "rightmost" in step 3.** With repeated letters, taking the rightmost of the equal candidates keeps the stretch non-increasing after the swap, so a plain reverse is enough.
+
+**"Non-increasing", not "decreasing".** Neighbouring letters can be equal, as in `"abcc"`, whose largest arrangement is `"ccba"`. "Decreasing" would say each letter is strictly smaller than the one before, which is false there, and it is the equal letters that decide whether the comparisons are `>=` or `>`. The course makes the same point about saying it precisely in an interview.
 
 **Cost.** O(n) time: each step is one pass at most. O(n) extra space in Java, because a `String` cannot be changed in place and the work is done on a `char[]`.
 
@@ -60,4 +62,4 @@ For `"abdc"`: the pivot is `b`; the rightmost larger letter is `c`; after the sw
 
 ## Topics used
 
-Two pointers (the swap, and the inward reverse). No topic article yet.
+Two pointers (the course calls this staged traversal: one pointer finds the pivot, then a second is placed relative to it; the reverse is an inward pair). No topic article yet.

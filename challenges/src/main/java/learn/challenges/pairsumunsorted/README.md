@@ -28,14 +28,16 @@ It is [Pair Sum - Sorted](../pairsumsorted/README.md) without the order, and the
 
 **The approaches that fail first.** Checking every pair is O(n²). Sorting and using two pointers finds the values in O(n log n) but the indexes are now those of the sorted array, so it needs extra work to map back.
 
-**One pass with a map.** Keep a map from value to the index where it was seen. For each index `i` with value `x`:
+**Two passes with a map.** Call `target - x` the complement of `x`: knowing one value of the pair fixes the other. First pass: put every value and its index in a map. Second pass: for each index `i`, look up the complement and return both indexes if it is there at an index other than `i`. That check is needed because the map already holds `i` itself. With `[3, 3]` and a target of `6` the map holds only the later `3`, at index 1, and index 0 still finds it.
+
+**One pass with a map.** Filling the map and searching it can be the same loop. Keep a map from value to the index where it was seen. For each index `i` with value `x`:
 
 - if the map holds `target - x`, return that index and `i`;
 - otherwise put `x → i` in the map.
 
 Return an empty array if the loop ends.
 
-**Why look before putting.** The map only ever holds earlier indexes, so a value can never be paired with itself. `[3, 3]` with a target of `6` still works: the second `3` finds the first.
+**Why look before putting.** The map only ever holds earlier indexes, so a value can never be paired with itself and the "other than `i`" check from the two-pass version disappears. `[3, 3]` with a target of `6` still works: the second `3` finds the first.
 
 **What stays true.** At index `i` the map holds every value before `i`. If a valid pair exists, it is found when the loop reaches its later index.
 

@@ -26,7 +26,7 @@ Every rule is "no repeats within a group", and "have I seen this before?" is wha
 
 ## Solution
 
-**The approach that works but repeats itself.** Check each row, then each column, then each box, as three separate sweeps. Correct, but three passes and three near-copies of the same loop.
+**The approaches that fail first.** To find a repeat in one row, take each digit and search the rest of the row for it: n² comparisons for a row of n. A set of the digits seen so far turns each search into one lookup. Then, with sets, check each row, then each column, then each box, as three separate sweeps. Correct, but three passes and three near-copies of the same loop.
 
 **One pass, three families of sets.** Keep nine sets for rows, nine for columns and nine for boxes. For each cell `(r, c)` holding a digit `d` other than 0:
 
@@ -35,7 +35,7 @@ Every rule is "no repeats within a group", and "have I seen this before?" is wha
 
 Return `true` at the end.
 
-**Which box.** Integer division does it: the box is at `(r / 3, c / 3)`, so rows 0 to 2 share a box row, 3 to 5 the next, and so on. As a single number that is `(r / 3) * 3 + c / 3`.
+**Which box.** Integer division does it: the box is at `(r / 3, c / 3)`, so rows 0 to 2 share a box row, 3 to 5 the next, and so on. The course keeps the box sets in a 3 by 3 array indexed that way. As a single number for a flat array of nine, it is `(r / 3) * 3 + c / 3`.
 
 **Skip the zeros.** Empty cells repeat freely. Forgetting that makes almost every board invalid.
 
