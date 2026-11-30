@@ -6,6 +6,7 @@ Small, simplified versions of the parts of a search engine, each compared with t
 
 - [ ] **What a search engine does, end to end** (document, analysis, index, query, score, top k)
 - [ ] **Analysis: tokenisers, lower-casing, stemming, stop words** — wild: Lucene analysis
+- [ ] **Text chunking by code point** (UTF-16, surrogate pairs) — wild: OpenSearch neural-search
 - [ ] **Relevance measures: precision, recall, MRR, nDCG**
 - [ ] **Test collections and how retrieval is evaluated** — wild: MS MARCO, BEIR
 

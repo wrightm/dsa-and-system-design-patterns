@@ -57,13 +57,13 @@ The earlier plan, a search platform of his own built over 37 months, was dropped
 | Stage | Focus | Items | Passed when |
 |---|---|---|---|
 | 0 | Crash course and set-up: both systems built, run and mapped at a high level | 12 | He can draw the path of a document and of a query through both |
-| 1 | First merges: small, well-specified changes in Lucene and `neural-search` | 10 | Three pull requests merged, at least one in each project |
-| 2 | Vectors: HNSW, quantisation, `k-NN`, and FAISS through `k-NN` | 17 | A merged change that needed a benchmark to justify it |
+| 1 | First merges: small, well-specified changes in Lucene and `neural-search`, each after a small build of the topic it turns on (HNSW, rank fusion, a text chunker) or marked read only, with three reviews | 17 | Three pull requests merged, at least one in each project |
+| 2 | Vectors: quantisation, `k-NN`, and FAISS through `k-NN`, on the HNSW built in stage 1. Builds of scalar and product quantisation, segments and filtered search, with four reviews | 25 | A merged change that needed a benchmark to justify it |
 | 3 | Hybrid and distributed search; a first OpenSearch core change; his first plugin | later | His plugin runs on a released OpenSearch, and one core change is merged |
 | 4 | AI search, learning to rank, personalisation | later | Set when stage 3 ends |
 | 5 | Towards maintainer: owning an area, reviewing, release testing | later | Not his to decide: committers and maintainers are invited |
 
-At two items a weekend with none missed, stages 0 to 2 take about twenty weekends. That is a ceiling on speed, not a forecast.
+At two items a weekend with none missed, stages 0 to 2 take twenty-seven weekends. That is a ceiling on speed, not a forecast.
 
 Both projects have rules on AI assistance, so one rule holds for all upstream work: Michael writes the code, the pull request description and every reply; Claude never writes anything that is posted upstream. The detail, and the rest of the research behind this plan, is in [weekend-plan.md](weekend-plan.md).
 
@@ -79,7 +79,7 @@ Not on a schedule. The two courses (Machine learning system design interview, 11
 ## Checkpoints
 
 - At the end of each weekday stage and each weekend stage: run `python3 scripts/progress.py`, note the pace, and decide whether anything in the next stage should be cut.
-- If the weekdays fall behind, drop articles, not problems: the daily coding problem is the last thing to go. If the weekends fall behind, drop the Build and write-up items before the Contribute ones.
+- If the weekdays fall behind, drop articles, not problems: the daily coding problem is the last thing to go. If the weekends fall behind, drop a whole change: the Contribute item together with the Study, Build and Article under it. Never keep a Contribute or Review item and drop the build it rests on. The stage write-ups go first, then Reviews, then changes.
 
 ## Still to decide
 
@@ -87,7 +87,7 @@ Not on a schedule. The two courses (Machine learning system design interview, 11
 
 Decided on 2026-11-29:
 
-- Weekend notes live in `search/notes/`, one file per project.
+- Weekend notes live in `search/notes/`, one file per project, with one file per pull request reviewed in `search/notes/reviews/`.
 - The weekdays have started. Michael began the coding patterns course on its own site before 30 November 2026; an item is ticked here once its solution is in `challenges/`.
 - Every weekday topic ends with an article by default, with coding examples that support the article and his own learning. The rule above still holds: if the learning list falls behind practice, a topic can stop after its tests.
 

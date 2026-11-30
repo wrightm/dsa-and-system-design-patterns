@@ -85,3 +85,35 @@ Claude's answer: yes, in part. The search structures that are small enough for a
 Wrong turn worth keeping: Claude had proposed moving the small search structures (inverted index, BM25, HNSW, product quantisation) into the weekday learning list. Michael turned that down: "lets start again but lets not touch weekdays", and the topics stay at the weekend, learned when a problem needs them. He also restated the aim: "This overall goal is to be a search world class expert and be a lead maintainer on Lucene and OpenSearch and build my own plugins."
 
 What came of it: `docs/weekend-plan.md` was rewritten the same day. It opens with a crash course (stage 0: what a search engine does, how Lucene stores an index and answers a query, vectors in Lucene, OpenSearch's cluster and the path of a request, plugins, how both projects are run), then each later item pairs a topic with the issue that needs it. His other answers that day: one rule for AI help on both projects (he writes everything that goes upstream; Claude explains, finds issues and reviews locally), "yes I am free to contribute", the 37-month platform plan is dropped, and FAISS is taken through `k-NN` with Tantivy and Vespa as reading only.
+
+### 2026-11-29: for stage 1 what are the search topics we should have deep knowledge about to support these items should we review code, build a small example from scratch and write an article?
+
+Claude's answer; Michael's decision follows it. The item numbers in this entry are the ones in use when he asked, before the plan was renumbered the same day. Five topics sit under the stage 1 items:
+
+- HNSW and what `M` controls, and how graphs are merged when segments merge (P013, P014).
+- Reciprocal rank fusion and tied scores, or late-interaction scoring and floating-point rounding, depending on which issue he takes (P015, P016).
+- How a hybrid query runs: score normalisation and combination, and search pipelines (P017).
+- Text in Java: code points, UTF-16 and surrogate pairs, and how a chunker splits (P018).
+- Analysis and tokenisers, including CJK (P019, if he takes #2063).
+
+Recommendation: read the real code for all five, which the Study items already ask for. Build from scratch only where the build is small and is the idea the issue turns on: HNSW (move P023 and P024 ahead of P013), rank fusion with score normalisation (one new item), and a chunker that respects code points (one new item). One article per build, not per topic read. That takes stage 1 from 10 items to about 14 and puts the first pull request about two weekends later.
+
+Michael, the same day: "yes change the plan that way". The plan was changed with 15 items in stage 1, not 14: the HNSW article is an item of its own, and the two smaller builds carry their articles. Stage 2 drops to 15, so stages 0 to 2 are 42 items.
+
+### 2026-11-29: (on reviewing upstream pull requests) also like to disucss when we review code. We will need to understand the PR and the implications and also the area of expertise it draws from. We need to have deep knowledge which I think requires small build and article on topic and build
+
+Recorded in the weekend plan as the rule "Depth before a change or a review". How it works for reviews is still under discussion. Claude's proposal, not yet decided by Michael: the build and article are per topic, not per pull request, because a build and an article take a weekend and a review is meant to happen every weekend. So he reviews inside topics he has already built; a pull request on a topic he has not built is either left, or becomes the reason for the next Build item. Each review gets local notes first (what it changes, the topic it draws on, what it could break, what he ran), and he writes the comment himself.
+
+Michael, the same day, on reviewing inside built topics and on making a review a counted item, about one in four: "yes to both and rework stage 2 the same way". Both are now in the weekend plan under "Reviewing". Stage 2 was reworked with builds of scalar quantisation, segments with a merge, k-means with product quantisation, and filtered vector search; the items left as read only say why. After a code review of the change the same day, stage 1 is 17 items with three reviews, stage 2 is 25 with four, and stages 0 to 2 are 54 items, twenty-seven weekends with none missed. That is about one review in six from the first build on, short of the one in four he agreed; still open.
+
+### 2026-11-29: what does "Reaching one review in four means adding two or three more review items..." mean? Does this mean 1 in four of my tasks are PR reviews?
+
+Claude's wording was unclear. Yes: "one in four" means that of every four weekend items, one is a review of someone else's open pull request, so about one review every two weekends. The list as written has seven reviews in stages 1 and 2. Claude first called that one in five and said two or three more would reach one in four; both figures were wrong. It is seven in the 41 items from the first build on, about one in six, and a strict one in four needs five more, because each review added also lengthens the list. Not yet decided by Michael.
+
+### 2026-11-29: To become a Lucene and Opensearch maintainer what does it take and before that what is each of the types of members and also how many does each project have also I am guessing we will cover this more in stage search when reviewing both projects
+
+Read on 2026-11-29. Yes, P010 in stage 0 covers this from the projects' own pages.
+
+Lucene (Apache): user, contributor, committer (write access; invited by the project management committee after sustained work), PMC member (a committer elected to the committee, which votes on releases and new committers), and the PMC chair. There is no role called maintainer; committer is the equivalent. The [who we are](https://lucene.apache.org/whoweare.html) page lists about 102 committers, about 66 of them also on the committee; the count was made by a tool reading the page and is approximate. No Lucene-specific written criteria were found.
+
+OpenSearch: public (anyone), member (sustained activity plus one maintainer as sponsor; gives triage rights), maintainer (per repository; nominated by an existing maintainer, at least three votes in favour and no veto over a week), emeritus. Sources: the [contribution ladder](https://github.com/opensearch-project/technical-steering/blob/main/policies/CONTRIBUTION_LADDER.md) and [RESPONSIBILITIES.md](https://github.com/opensearch-project/technical-steering/blob/main/policies/RESPONSIBILITIES.md). Current maintainers counted from each `MAINTAINERS.md`: OpenSearch core 38, `neural-search` 17, `k-NN` 11.
