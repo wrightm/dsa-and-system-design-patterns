@@ -12,7 +12,7 @@ prerequisites: []
 
 **Source:** ByteByteGo, Coding Interview Patterns, chapter "Two Pointers". Plan item W001 in [the weekday plan](../../../../../../../docs/weekday-plan.md).
 
-**Solved:** 2026-11-17, on the course's site. The date is assigned, not recorded: Michael set the first nine problems at one a weekday up to 27 November 2026.
+**Solved:** 2026-11-18, on the course's site. The date is the accepted run in the course's Submissions tab. An earlier accepted run there is dated 22 August 2026.
 
 ## The problem, in my own words
 

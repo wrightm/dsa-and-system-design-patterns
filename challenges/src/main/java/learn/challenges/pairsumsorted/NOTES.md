@@ -32,6 +32,8 @@ Only partly, and Claude said so: what went wrong in his head is his to say. What
 
 The read also gave the real dates. The Submissions tab shows the nine problems accepted on 18, 19, 20, 21, 22, 23, 24, 27 and 28 November 2026, not the assigned 17 to 27 November that the pages' "Solved" lines and the weekday plan carry. Left as they are until Michael says which to keep.
 
+Follow-up, same day: "switch to the dates the submissions tab shows". The nine "Solved" lines and the ticks on W001 to W009 now carry the recorded dates. For this problem that is 18 November 2026; the page also mentions the earlier accepted run of 22 August 2026.
+
 ## Loose ends
 
 - Michael's solution was brought in on 2026-11-29 as `PairSumSorted.java`, as he wrote it on the course's site, and `PairSumSortedTest` replaced the placeholder. What the build changed is in the Pair Sum - Sorted notes.

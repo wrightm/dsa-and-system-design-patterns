@@ -12,7 +12,7 @@ prerequisites: []
 
 **Source:** ByteByteGo, Coding Interview Patterns, chapter "Hash Maps And Sets". Plan item W007 in [the weekday plan](../../../../../../../docs/weekday-plan.md).
 
-**Solved:** 2026-11-25, on the course's site. The date is assigned, not recorded: Michael set the first nine problems at one a weekday up to 27 November 2026.
+**Solved:** 2026-11-24, on the course's site. The date is the accepted run in the course's Submissions tab.
 
 ## The problem, in my own words
 
