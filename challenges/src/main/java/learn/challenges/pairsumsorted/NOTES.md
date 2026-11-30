@@ -19,6 +19,12 @@ Not in the session he asked in: the Claude in Chrome tools were not connected, s
 
 Follow-up, same day: he ran `/chrome`. The first try failed with "Browser extension is not connected", although the tools had loaded on Claude's side; the extension itself had to be connected in Chrome. On the second try it worked. Claude opened the five login-only lessons (Shift Zeros to the End, Next Lexicographical Sequence, Pair Sum - Unsorted, Verify Sudoku Board, Zero Striping) in a tab of its own, read the text, closed the tab and saved nothing. All five drafts already used the course's approach; what each gained from its lesson is listed in that problem's notes. No screenshots were taken, so the course's diagrams were not seen.
 
+### 2026-11-29: did you also get my code examples too?
+
+Not on the first pass: Claude had read the five lesson pages only, and the code on those is the course's reference solution, not his. His own code is in the editor on each exercise page (`/exercises/coding-patterns/<chapter>/<problem>`), saved by the site, with a Submissions tab beside the question. Claude then read all nine, in Java. Reading the editor's text through a script did not work, because the browser tool blanks any line that looks like `name = value`, which is most assignments. What worked was making the editor fill the window with a small font and taking one screenshot per problem (two for the two longest). Nothing was saved and nothing is in the repo yet: the code has only been read. Bringing it in means choosing a class and method shape that fits this build, so that waits for him.
+
+Two things the read turned up. The Submissions tab for this problem shows accepted runs on 18 November 2026 and one on 22 August 2026, with failed runs between; the page's "Solved" line gives the assigned date of 17 November. And the Shift Zeros to the End editor has a two-pointer method whose loop never runs (see that problem's notes).
+
 ## Loose ends
 
 - Michael's solution is not in the repo yet; the placeholder test is still disabled.
