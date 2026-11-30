@@ -13,6 +13,10 @@ What resolved it. Link to code, a test, or a source file if that is what made it
 
 Claude cannot use his Chrome session here: no browser tools are connected. The three pages he linked (the chapter introduction, the lesson and the exercise) are readable without a login, so Claude read those. The page in this folder was then drafted by Claude from that reading, in new wording with a new example and a new list of test cases. It is a draft for Michael to correct, not his own words yet. "What went wrong first" is left empty because only he knows.
 
+### 2026-11-29: can you not use my chrome active session to take screenshots or download the html to turn it into content?
+
+Not in the session he asked in: the Claude in Chrome tools were not connected, so Claude had no way to reach his browser. Two ways round it. He can connect the extension (run `/chrome` in Claude Code with Chrome open and the extension installed) and Claude then reads the lesson pages in his logged-in session. Or he saves each lesson page from Chrome into a folder outside the repo and Claude reads the files. Either way the saved pages and screenshots stay out of this public repo; only the rewritten page goes in.
+
 ## Loose ends
 
 - Michael's solution is not in the repo yet; the placeholder test is still disabled.
