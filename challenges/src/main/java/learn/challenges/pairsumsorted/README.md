@@ -65,4 +65,4 @@ Stop when the pointers meet. A value cannot be paired with itself, so the loop r
 
 ## Topics used
 
-<!-- Link each topic article this leans on, and add this challenge to that article's "Seen in" line. -->
+Two pointers (inward). No topic article yet.

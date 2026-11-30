@@ -16,15 +16,51 @@ prerequisites: []
 
 ## The problem, in my own words
 
-<!-- State it yourself, with one small example. Do not paste the source's text. -->
+You get a grid of integers with `m` rows and `n` columns. For every cell that holds a zero, set its whole row and its whole column to zero. Change the grid in place.
+
+```
+1 2 3        1 0 3
+4 0 6   ->   0 0 0
+7 8 9        7 0 9
+```
 
 ## The signal
 
-<!-- What in the problem pointed at the technique. One or two lines. -->
+A cell becomes zero if its row or its column had a zero to begin with, so the question for each cell is two membership tests: "is my row marked?" and "is my column marked?". That is two sets. The harder follow-up, doing it with no extra space, comes from noticing the grid already has a spare row and column to hold the marks.
 
 ## Solution
 
-<!-- The approach and the invariant it keeps, then time and space. Link the class and its tests. -->
+**The approach that fails first.** Zero each row and column the moment a zero is found. The zeros just written are then read as if they were there from the start, and they spread until most of the grid is zero. Marks have to be collected before anything is written.
+
+**Two sets.** First pass: for each zero, add its row to one set and its column to another. Second pass: set a cell to zero if its row or its column is in a set. O(m × n) time, O(m + n) extra space.
+
+**In place, with the first row and column as the marks.**
+
+1. Note in two booleans whether the first row holds a zero and whether the first column does. They are about to be overwritten with marks, so this has to come first.
+2. For every other cell that is zero, set the first cell of its row and the first cell of its column to zero.
+3. For every other cell, set it to zero if the first cell of its row or of its column is zero.
+4. Last, zero the first row if its boolean is set, and the same for the first column.
+
+**Why that order.** The marks live in the first row and column, so those two are the last to be written. Zeroing them earlier would turn every mark on.
+
+**Cost.** O(m × n) time for both versions. O(1) extra space for the in-place one.
+
+**Cases the tests should cover.**
+
+| Case | Why |
+|---|---|
+| no zeros | unchanged |
+| one cell, zero and non-zero | the smallest grid |
+| a single row, a single column | the first row or column is the whole grid |
+| one zero in the middle | a cross |
+| a zero in the first row only | the first row clears, the first column does not |
+| a zero in the first column only | the mirror of that |
+| a zero at the top-left corner | both booleans set |
+| two zeros sharing a row | no double counting |
+| all zeros | unchanged |
+| a grid that is not square | rows and columns are not mixed up |
+
+<!-- Link the class and its tests here once the solution is in the repo. -->
 
 ## What went wrong first
 
@@ -32,4 +68,4 @@ prerequisites: []
 
 ## Topics used
 
-<!-- Link each topic article this leans on, and add this challenge to that article's "Seen in" line. -->
+Hash sets for the first version; none for the in-place one. Solution not in the repo yet, so the hash map article is not linked.

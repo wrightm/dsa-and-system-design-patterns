@@ -16,15 +16,42 @@ prerequisites: []
 
 ## The problem, in my own words
 
-<!-- State it yourself, with one small example. Do not paste the source's text. -->
+You get an array of integers. Rearrange it in place so that every zero is at the end and the other values keep the order they had. Nothing is returned; the array itself changes.
+
+`[4, 0, 0, 7, 1, 0]` becomes `[4, 7, 1, 0, 0, 0]`.
 
 ## The signal
 
-<!-- What in the problem pointed at the technique. One or two lines. -->
+"In place" rules out building a second array, and "keep the order" rules out swapping zeros with whatever is at the far end. What is left is one pointer that reads and one that marks where the next kept value goes: two pointers moving the same way.
 
 ## Solution
 
-<!-- The approach and the invariant it keeps, then time and space. Link the class and its tests. -->
+**The approach that fails first.** Copy the non-zero values into a new array, pad with zeros and copy back. Right answer, but O(n) extra space when the problem asks for none. Swapping each zero with the last non-zero value is in place but scrambles the order.
+
+**Two pointers, same direction.** `left` is the index where the next non-zero value belongs. `right` walks the array from the start:
+
+- if the value at `right` is not zero, swap it with the value at `left`, then move `left` up one;
+- either way, move `right` up one.
+
+**What stays true.** Everything before `left` is non-zero and in its original order. Everything from `left` up to `right` is zero. The swap moves a non-zero value to the front of the run of zeros and sends one zero to the back of it, so both halves of the claim survive.
+
+When `left` and `right` are on the same index the swap does nothing, which is fine; it happens until the first zero is met.
+
+**Cost.** O(n) time, O(1) extra space.
+
+**Cases the tests should cover.**
+
+| Case | Why |
+|---|---|
+| empty, one zero, one non-zero | nothing to move |
+| no zeros | the array must come back unchanged |
+| all zeros | `left` never moves |
+| zeros already at the end | unchanged |
+| zeros at the start | every value has to cross them |
+| zeros scattered, with repeated non-zero values | order is kept, checked against the expected array |
+| negative values | only zero is special |
+
+<!-- Link the class and its tests here once the solution is in the repo. -->
 
 ## What went wrong first
 
@@ -32,4 +59,4 @@ prerequisites: []
 
 ## Topics used
 
-<!-- Link each topic article this leans on, and add this challenge to that article's "Seen in" line. -->
+Two pointers (same direction: a reader and a writer). No topic article yet.

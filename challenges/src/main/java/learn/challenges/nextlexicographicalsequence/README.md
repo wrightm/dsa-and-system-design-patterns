@@ -16,15 +16,43 @@ prerequisites: []
 
 ## The problem, in my own words
 
-<!-- State it yourself, with one small example. Do not paste the source's text. -->
+You get a string of lower-case letters, at least one. Rearrange its letters into the next string in dictionary order: the smallest arrangement that is still larger than the one given. If the string is already the largest arrangement, wrap round and return the smallest, which is the letters in ascending order.
+
+`"abdc"` becomes `"acbd"`. `"cba"` is already the largest, so it becomes `"abc"`.
 
 ## The signal
 
-<!-- What in the problem pointed at the technique. One or two lines. -->
+The smallest possible increase means changing as little as possible, as far to the right as possible. So the work starts from the right-hand end: find the first place, reading leftwards, where a change can make the string larger, and keep everything to its left as it is.
 
 ## Solution
 
-<!-- The approach and the invariant it keeps, then time and space. Link the class and its tests. -->
+**The approach that fails first.** Generate every arrangement, sort them and take the one after the input. That is n! arrangements.
+
+**Three steps, all from the right.**
+
+1. **Find the pivot.** Walk left from the end while each letter is at least as large as the one after it. That stretch is in descending order, so it is already the largest arrangement of its own letters and cannot be raised. The letter just before it is the pivot: the rightmost letter that is smaller than its right-hand neighbour.
+2. **No pivot.** If the walk reaches the start, the whole string is descending. Reverse it and return.
+3. **Swap, then reverse.** In the descending stretch, find the rightmost letter that is larger than the pivot; it is the smallest letter there that still beats it. Swap the two. The stretch is still descending, so reverse it to make it ascending, the smallest it can be.
+
+For `"abdc"`: the pivot is `b`; the rightmost larger letter is `c`; after the swap it is `"acdb"`; reversing `"db"` gives `"acbd"`.
+
+**Why "rightmost" in step 3.** With repeated letters, taking the rightmost of the equal candidates keeps the stretch descending after the swap, so a plain reverse is enough.
+
+**Cost.** O(n) time: each step is one pass at most. O(n) extra space in Java, because a `String` cannot be changed in place and the work is done on a `char[]`.
+
+**Cases the tests should cover.**
+
+| Case | Why |
+|---|---|
+| one letter | it is its own next |
+| two letters ascending, descending | the smallest step and the smallest wrap |
+| all the same letter | no pivot; the result equals the input |
+| fully descending | wraps to ascending |
+| fully ascending | only the last two swap |
+| pivot in the middle | all three steps run |
+| repeated letters around the pivot | "at least as large" and "rightmost larger" both matter |
+
+<!-- Link the class and its tests here once the solution is in the repo. -->
 
 ## What went wrong first
 
@@ -32,4 +60,4 @@ prerequisites: []
 
 ## Topics used
 
-<!-- Link each topic article this leans on, and add this challenge to that article's "Seen in" line. -->
+Two pointers (the swap, and the inward reverse). No topic article yet.

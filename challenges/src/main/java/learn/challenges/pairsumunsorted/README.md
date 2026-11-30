@@ -16,15 +16,44 @@ prerequisites: []
 
 ## The problem, in my own words
 
-<!-- State it yourself, with one small example. Do not paste the source's text. -->
+You get an array of integers in no particular order, and a target. Return the indexes of two different positions whose values add up to the target, in either order. If there is no such pair, return an empty array.
+
+With `[5, -2, 9, 4]` and a target of `7`, the answer is `[1, 2]`, because `-2 + 9 = 7`.
 
 ## The signal
 
-<!-- What in the problem pointed at the technique. One or two lines. -->
+It is [Pair Sum - Sorted](../pairsumsorted/README.md) without the order, and the answer is indexes, so sorting would lose what has to be returned. For each value the question becomes "have I already seen `target - value`, and where?", which is a lookup by value: a hash map from value to index.
 
 ## Solution
 
-<!-- The approach and the invariant it keeps, then time and space. Link the class and its tests. -->
+**The approaches that fail first.** Checking every pair is O(n²). Sorting and using two pointers finds the values in O(n log n) but the indexes are now those of the sorted array, so it needs extra work to map back.
+
+**One pass with a map.** Keep a map from value to the index where it was seen. For each index `i` with value `x`:
+
+- if the map holds `target - x`, return that index and `i`;
+- otherwise put `x → i` in the map.
+
+Return an empty array if the loop ends.
+
+**Why look before putting.** The map only ever holds earlier indexes, so a value can never be paired with itself. `[3, 3]` with a target of `6` still works: the second `3` finds the first.
+
+**What stays true.** At index `i` the map holds every value before `i`. If a valid pair exists, it is found when the loop reaches its later index.
+
+**Cost.** O(n) time on average, O(n) extra space for the map. That is the trade against the sorted version, which needed no extra space.
+
+**Cases the tests should cover.**
+
+| Case | Why |
+|---|---|
+| empty, one value | nothing to pair |
+| two values that match, and that do not | the smallest hit and miss |
+| the target is twice a value that appears once | must not pair an index with itself |
+| the target is twice a value that appears twice | two equal values at different indexes are a pair |
+| negative values, a target of zero | signs must not matter |
+| the pair is the first and last index | the lookup reaches back the whole way |
+| several valid pairs | the test checks the sum and that the indexes differ, not fixed indexes |
+
+<!-- Link the class and its tests here once the solution is in the repo. -->
 
 ## What went wrong first
 
@@ -32,4 +61,4 @@ prerequisites: []
 
 ## Topics used
 
-<!-- Link each topic article this leans on, and add this challenge to that article's "Seen in" line. -->
+Hash maps. Solution not in the repo yet, so the hash map article is not linked.

@@ -16,15 +16,41 @@ prerequisites: []
 
 ## The problem, in my own words
 
-<!-- State it yourself, with one small example. Do not paste the source's text. -->
+You get an array of heights, none negative. Picture each as a vertical line standing at its index. Choose two lines; with the floor between them they make a container. Return the most water any such container can hold: the distance between the two lines times the height of the shorter one.
+
+With `[1, 5, 2, 6, 3]` the answer is `10`: the lines at indexes 1 and 3 are 2 apart and the shorter is 5.
 
 ## The signal
 
-<!-- What in the problem pointed at the technique. One or two lines. -->
+The answer depends on a pair of positions, and one part of it (the width) is largest when the pair is at the two ends and only shrinks from there. So start at the ends and ask which pointer could possibly be worth moving.
 
 ## Solution
 
-<!-- The approach and the invariant it keeps, then time and space. Link the class and its tests. -->
+**The approach that fails first.** Work out the water for every pair and keep the largest. O(n²).
+
+**Two pointers, moving inward.** Start with `left` at the first line and `right` at the last, the widest container there is. Record its water, then move:
+
+- the shorter line limits the water. Keeping it and moving the taller one inward gives a narrower container with a limit no higher, so it cannot do better. Move the shorter one;
+- if the two are equal, moving only one leaves the other as the same limit on a narrower container, so nothing is lost by moving both.
+
+Stop when the pointers meet, and return the largest value seen.
+
+**What stays true.** The best container not yet measured has both its lines between `left` and `right`. Each move drops a line whose best possible partner has already been measured.
+
+**Cost.** O(n) time, O(1) extra space.
+
+**Cases the tests should cover.**
+
+| Case | Why |
+|---|---|
+| empty, one line | no container: 0 |
+| lines with a zero at each end | width without height holds nothing |
+| all the same height | the equal case; the answer is the two ends |
+| strictly rising, strictly falling | only one pointer ever moves |
+| the best pair is in the middle, not at the ends | width alone does not win |
+| two lines | the smallest real container |
+
+<!-- Link the class and its tests here once the solution is in the repo. -->
 
 ## What went wrong first
 
@@ -32,4 +58,4 @@ prerequisites: []
 
 ## Topics used
 
-<!-- Link each topic article this leans on, and add this challenge to that article's "Seen in" line. -->
+Two pointers (inward). No topic article yet.
