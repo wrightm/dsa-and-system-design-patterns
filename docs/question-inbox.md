@@ -88,7 +88,7 @@ What came of it: `docs/weekend-plan.md` was rewritten the same day. It opens wit
 
 ### 2026-11-29: for stage 1 what are the search topics we should have deep knowledge about to support these items should we review code, build a small example from scratch and write an article?
 
-Claude's answer, not yet decided by Michael. Five topics sit under the stage 1 items:
+Claude's answer; Michael's decision follows it. The item numbers in this entry are the ones in use when he asked, before the plan was renumbered the same day. Five topics sit under the stage 1 items:
 
 - HNSW and what `M` controls, and how graphs are merged when segments merge (P013, P014).
 - Reciprocal rank fusion and tied scores, or late-interaction scoring and floating-point rounding, depending on which issue he takes (P015, P016).
@@ -104,11 +104,11 @@ Michael, the same day: "yes change the plan that way". The plan was changed with
 
 Recorded in the weekend plan as the rule "Depth before a change or a review". How it works for reviews is still under discussion. Claude's proposal, not yet decided by Michael: the build and article are per topic, not per pull request, because a build and an article take a weekend and a review is meant to happen every weekend. So he reviews inside topics he has already built; a pull request on a topic he has not built is either left, or becomes the reason for the next Build item. Each review gets local notes first (what it changes, the topic it draws on, what it could break, what he ran), and he writes the comment himself.
 
-Michael, the same day, on reviewing inside built topics and on making a review a counted item, about one in four: "yes to both and rework stage 2 the same way". Both are now in the weekend plan under "Reviewing". Stage 2 was reworked with builds of scalar quantisation, segments with a merge, k-means with product quantisation, and filtered vector search; the items left as read only say why. Stage 1 is 17 items with three reviews, stage 2 is 23 with four (about one in five from the first build on, short of the one in four he agreed; still open), and stages 0 to 2 are 52 items, twenty-six weekends with none missed.
+Michael, the same day, on reviewing inside built topics and on making a review a counted item, about one in four: "yes to both and rework stage 2 the same way". Both are now in the weekend plan under "Reviewing". Stage 2 was reworked with builds of scalar quantisation, segments with a merge, k-means with product quantisation, and filtered vector search; the items left as read only say why. After a code review of the change the same day, stage 1 is 17 items with three reviews, stage 2 is 25 with four, and stages 0 to 2 are 54 items, twenty-seven weekends with none missed. That is about one review in six from the first build on, short of the one in four he agreed; still open.
 
 ### 2026-11-29: what does "Reaching one review in four means adding two or three more review items..." mean? Does this mean 1 in four of my tasks are PR reviews?
 
-Claude's wording was unclear. Yes: "one in four" means that of every four weekend items, one is a review of someone else's open pull request, so about one review every two weekends. The list as written has seven reviews in stages 1 and 2, which is nearer one in five; getting to one in four means adding two or three more review items. Not yet decided by Michael.
+Claude's wording was unclear. Yes: "one in four" means that of every four weekend items, one is a review of someone else's open pull request, so about one review every two weekends. The list as written has seven reviews in stages 1 and 2. Claude first called that one in five and said two or three more would reach one in four; both figures were wrong. It is seven in the 41 items from the first build on, about one in six, and a strict one in four needs five more, because each review added also lengthens the list. Not yet decided by Michael.
 
 ### 2026-11-29: To become a Lucene and Opensearch maintainer what does it take and before that what is each of the types of members and also how many does each project have also I am guessing we will cover this more in stage search when reviewing both projects
 

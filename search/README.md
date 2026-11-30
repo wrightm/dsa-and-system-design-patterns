@@ -8,6 +8,6 @@ Each topic is one package holding its code, its article (`README.md`) and its qu
 
 ## Weekend notes
 
-This module also holds the notes from the weekend plan, [docs/weekend-plan.md](../docs/weekend-plan.md), in [`notes/`](notes/README.md): one file per project studied. A note is a working record in Michael's own words, not an article. When part of one is worth publishing, it becomes a topic here with code and tests.
+This module also holds the notes from the weekend plan, [docs/weekend-plan.md](../docs/weekend-plan.md), in [`notes/`](notes/README.md): one file per project studied, and one per pull request reviewed. A note is a working record in Michael's own words, not an article. When part of one is worth publishing, it becomes a topic here with code and tests.
 
 Nothing in this module is copied from the projects it studies. A simplified version is written from an understanding of the idea, and the article links to the original source.

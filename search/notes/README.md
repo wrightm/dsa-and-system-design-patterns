@@ -4,4 +4,4 @@ Working notes from the weekend plan, [docs/weekend-plan.md](../../docs/weekend-p
 
 Michael decided on 2026-11-29 that the notes stay here.
 
-Review notes go in `reviews/`, one file per pull request reviewed, written before the comment is posted. The rules are in the weekend plan under "Reviewing".
+Review notes go in [`reviews/`](reviews/README.md), one file per pull request reviewed, written before the comment is posted. The rules are in the weekend plan under "Reviewing".
