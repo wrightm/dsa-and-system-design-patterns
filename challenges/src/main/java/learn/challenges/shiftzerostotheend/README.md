@@ -53,7 +53,7 @@ When `left` and `right` are on the same index the swap does nothing; it happens 
 | zeros scattered, with repeated non-zero values | order is kept, checked against the expected array |
 | negative values | only zero is special |
 
-<!-- Link the class and its tests here once the solution is in the repo. -->
+**Code.** [`ShiftZerosToTheEnd`](ShiftZerosToTheEnd.java), with tests in [`ShiftZerosToTheEndTest`](../../../../../test/java/learn/challenges/shiftzerostotheend/ShiftZerosToTheEndTest.java). The class is Michael's code from the course's editor, with the course's method names. What runs is the copy version: `shiftZerosToTheEnd` calls `shiftZerosToTheEndNaive`, which uses O(n) extra space. The two-pointer method, `shiftNonZerosToTheStart`, is in the class but the call to it is commented out and its loop never runs, because both pointers start at 0 and the condition is `left < right`. The tests pass through the copy version and will check the two-pointer one as soon as it is the method called.
 
 ## What went wrong first
 

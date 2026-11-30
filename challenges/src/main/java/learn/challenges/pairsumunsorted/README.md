@@ -55,7 +55,7 @@ Return an empty array if the loop ends.
 | the pair is the first and last index | the lookup reaches back the whole way |
 | several valid pairs | the test checks the sum and that the indexes differ, not fixed indexes |
 
-<!-- Link the class and its tests here once the solution is in the repo. -->
+**Code.** [`PairSumUnsorted`](PairSumUnsorted.java), with tests in [`PairSumUnsortedTest`](../../../../../test/java/learn/challenges/pairsumunsorted/PairSumUnsortedTest.java). The class is Michael's code from the course's editor, with the course's method names. `pair_sum_unsorted` calls `hashMapReturn`, the one-pass map version. The brute force and a sort-the-indexes version (`sortFirst`) are kept as private methods that nothing calls.
 
 ## What went wrong first
 
@@ -63,4 +63,4 @@ Return an empty array if the loop ends.
 
 ## Topics used
 
-Hash maps. Solution not in the repo yet, so the hash map article is not linked.
+Hash maps: [Hash map](../../../../../../../data-structures/src/main/java/learn/ds/hashmap/README.md).

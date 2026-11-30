@@ -56,7 +56,7 @@ Fix one value `a` and what is left is "find two values that add up to `-a`", whi
 | one `a` with two different pairs | the search must not stop at the first hit |
 | all positive, all negative | nothing found; the first also takes the early exit |
 
-<!-- Link the class and its tests here once the solution is in the repo. -->
+**Code.** [`TripletSum`](TripletSum.java), with tests in [`TripletSumTest`](../../../../../test/java/learn/challenges/tripletsum/TripletSumTest.java). The class is Michael's code from the course's editor, with the course's method names. It differs from the description above in one place: it does not move `left` past copies after a hit. It collects the pairs for each `a` and drops a repeat by asking the result list whether it already holds that triplet. That is correct, but each check walks the list, so it costs more than stepping over the copies. It also sorts the list it is given, which a test records.
 
 ## What went wrong first
 

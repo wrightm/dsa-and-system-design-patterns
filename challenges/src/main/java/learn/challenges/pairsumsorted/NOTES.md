@@ -24,10 +24,11 @@ Follow-up, same day: he ran `/chrome`. The first try failed with "Browser extens
 Not on the first pass: Claude had read the five lesson pages only, and the code on those is the course's reference solution, not his. His own code is in the editor on each exercise page (`/exercises/coding-patterns/<chapter>/<problem>`), saved by the site, with a Submissions tab beside the question. Claude then read all nine, in Java. Reading the editor's text through a script did not work, because the browser tool blanks any line that looks like `name = value`, which is most assignments. What worked was making the editor fill the window with a small font and taking one screenshot per problem (two for the two longest). Nothing was saved and nothing is in the repo yet: the code has only been read. Bringing it in means choosing a class and method shape that fits this build, so that waits for him.
 
 Two things the read turned up. The Submissions tab for this problem shows accepted runs on 18 November 2026 and one on 22 August 2026, with failed runs between; the page's "Solved" line gives the assigned date of 17 November. And the Shift Zeros to the End editor has a two-pointer method whose loop never runs (see that problem's notes).
+Follow-up, same day: asked how to bring the code in, he chose to keep it as he wrote it: the course's signatures (`ArrayList<Integer>`, `pair_sum_sorted`) and the brute-force methods, with only the package and class name changed. Two things the build changed beyond that, in all nine classes. Spotless reformatted the code to Google style (two-space indent, spaces after `for` and `if`) and removed the unused imports. And `VerifySudokuBoard` got one `@SuppressWarnings({"rawtypes", "unchecked"})` on its method, because `new HashSet[3][3]` is a warning and warnings fail the build. No logic was touched. Unused private methods are not a compiler warning, so the brute-force methods stayed. Claude wrote the tests from each page's table of cases.
 
 ## Loose ends
 
-- Michael's solution is not in the repo yet; the placeholder test is still disabled.
+- Michael's solution was brought in on 2026-11-29 as `PairSumSorted.java`, as he wrote it on the course's site, and `PairSumSortedTest` replaced the placeholder. What the build changed is in the Pair Sum - Sorted notes.
 - Michael to read Claude's draft of the page and put it in his own words.
 - No two-pointers topic article exists yet to link under "Topics used".
 

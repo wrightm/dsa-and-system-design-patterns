@@ -64,7 +64,7 @@ The shortcut that is wrong: zero each row and column the moment a zero is found.
 | all zeros | unchanged |
 | a grid that is not square | rows and columns are not mixed up |
 
-<!-- Link the class and its tests here once the solution is in the repo. -->
+**Code.** [`ZeroStriping`](ZeroStriping.java), with tests in [`ZeroStripingTest`](../../../../../test/java/learn/challenges/zerostriping/ZeroStripingTest.java). The class is Michael's code from the course's editor, with the course's method names. This is the extra-space version, with a list of booleans for the rows and one for the columns in place of hash sets: O(m + n) extra space. The in-place version described above is not written yet.
 
 ## What went wrong first
 
@@ -72,4 +72,4 @@ The shortcut that is wrong: zero each row and column the moment a zero is found.
 
 ## Topics used
 
-Hash sets for the first version; none for the in-place one. Solution not in the repo yet, so the hash map article is not linked.
+Hash sets for the first version as described; none for the in-place one. The code in the repo uses lists of booleans, not hash sets, so the hash map article is not linked.

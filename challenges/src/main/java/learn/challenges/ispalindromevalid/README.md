@@ -58,7 +58,7 @@ In an interview, ask before leaning on a library check such as `Character.isLett
 | a sentence with punctuation that is a palindrome, and one that is not | realistic input |
 | punctuation at both ends | skipping happens before the first compare |
 
-<!-- Link the class and its tests here once the solution is in the repo. -->
+**Code.** [`IsPalindromeValid`](IsPalindromeValid.java), with tests in [`IsPalindromeValidTest`](../../../../../test/java/learn/challenges/ispalindromevalid/IsPalindromeValidTest.java). The class is Michael's code from the course's editor, with the course's method names. It compares characters as they are, so `A` and `a` are different letters. A test records that.
 
 ## What went wrong first
 

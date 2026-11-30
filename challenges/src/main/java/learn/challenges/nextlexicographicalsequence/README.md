@@ -54,7 +54,7 @@ For `"abdc"`: the pivot is `b`; the rightmost larger letter is `c`; after the sw
 | pivot in the middle | all three steps run |
 | repeated letters around the pivot | "at least as large" and "rightmost larger" both matter |
 
-<!-- Link the class and its tests here once the solution is in the repo. -->
+**Code.** [`NextLexicographicalSequence`](NextLexicographicalSequence.java), with tests in [`NextLexicographicalSequenceTest`](../../../../../test/java/learn/challenges/nextlexicographicalsequence/NextLexicographicalSequenceTest.java). The class is Michael's code from the course's editor, with the course's method names. It follows the steps above: find the pivot, swap it with the rightmost larger letter, reverse what follows.
 
 ## What went wrong first
 

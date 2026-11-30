@@ -50,7 +50,7 @@ Stop when the pointers meet, and return the largest value seen.
 | the best pair is in the middle, not at the ends | width alone does not win |
 | two lines | the smallest real container |
 
-<!-- Link the class and its tests here once the solution is in the repo. -->
+**Code.** [`LargestContainer`](LargestContainer.java), with tests in [`LargestContainerTest`](../../../../../test/java/learn/challenges/largestcontainer/LargestContainerTest.java). The class is Michael's code from the course's editor, with the course's method names. `largest_container` calls `innerPointers`. The brute force is kept as a private method that nothing calls.
 
 ## What went wrong first
 

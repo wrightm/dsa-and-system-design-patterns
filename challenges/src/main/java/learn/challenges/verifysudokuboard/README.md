@@ -53,7 +53,7 @@ Return `true` at the end.
 | the same digit in neighbouring boxes, different row and column | valid: box edges are in the right place |
 | a valid partial board | the usual case |
 
-<!-- Link the class and its tests here once the solution is in the repo. -->
+**Code.** [`VerifySudokuBoard`](VerifySudokuBoard.java), with tests in [`VerifySudokuBoardTest`](../../../../../test/java/learn/challenges/verifysudokuboard/VerifySudokuBoardTest.java). The class is Michael's code from the course's editor, with the course's method names. One pass with a set per row, a set per column and a 3×3 array of sets for the boxes.
 
 ## What went wrong first
 
@@ -61,4 +61,4 @@ Return `true` at the end.
 
 ## Topics used
 
-Hash sets. Solution not in the repo yet, so the hash map article is not linked.
+Hash sets, which are hash maps with no values: [Hash map](../../../../../../../data-structures/src/main/java/learn/ds/hashmap/README.md).

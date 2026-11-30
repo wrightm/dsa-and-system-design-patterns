@@ -57,7 +57,7 @@ Stop when the pointers meet. A value cannot be paired with itself, so the loop r
 | all negative | still sorted, still works |
 | the pair is the two middle values | both pointers have to move |
 
-<!-- Link the class and its tests here once the solution is in the repo. -->
+**Code.** [`PairSumSorted`](PairSumSorted.java), with tests in [`PairSumSortedTest`](../../../../../test/java/learn/challenges/pairsumsorted/PairSumSortedTest.java). The class is Michael's code from the course's editor, with the course's method names. `pair_sum_sorted` calls `inwardTwoPointer`. The brute force is kept beside it as `bruteForce`, and the tests run every case against all three methods.
 
 ## What went wrong first
 
