@@ -38,18 +38,18 @@ One new problem a day, each solved in `challenges/` with a line on why the patte
 
 ### A1. Two Pointers
 
-- [ ] W001 Problem: Pair Sum - Sorted (Easy)
-- [ ] W002 Problem: Triplet Sum (Medium)
-- [ ] W003 Problem: Is Palindrome Valid (Easy)
-- [ ] W004 Problem: Largest Container (Medium)
-- [ ] W005 Problem: Shift Zeros to the End (Easy)
-- [ ] W006 Problem: Next Lexicographical Sequence (Medium)
+- [x] W001 Problem: Pair Sum - Sorted (Easy) (done 2026-11-18)
+- [x] W002 Problem: Triplet Sum (Medium) (done 2026-11-19)
+- [x] W003 Problem: Is Palindrome Valid (Easy) (done 2026-11-20)
+- [x] W004 Problem: Largest Container (Medium) (done 2026-11-21)
+- [x] W005 Problem: Shift Zeros to the End (Easy) (done 2026-11-22)
+- [x] W006 Problem: Next Lexicographical Sequence (Medium) (done 2026-11-23)
 
 ### A2. Hash Maps And Sets
 
-- [ ] W007 Problem: Pair Sum - Unsorted (Easy)
-- [ ] W008 Problem: Verify Sudoku Board (Medium)
-- [ ] W009 Problem: Zero Striping (Medium)
+- [x] W007 Problem: Pair Sum - Unsorted (Easy) (done 2026-11-24)
+- [x] W008 Problem: Verify Sudoku Board (Medium) (done 2026-11-27)
+- [x] W009 Problem: Zero Striping (Medium) (done 2026-11-28)
 - [ ] W010 Problem: Longest Chain of Consecutive Numbers (Medium)
 - [ ] W011 Problem: Geometric Sequence Triplets (Medium)
 
