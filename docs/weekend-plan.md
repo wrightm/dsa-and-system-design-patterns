@@ -48,8 +48,7 @@ Decided by Michael on 2026-11-29.
 - **He reviews inside topics he has built.** After stage 1 that is HNSW, rank fusion and hybrid scoring, and text chunking; each build adds to it. A pull request on a topic he has not built is left alone, or becomes the reason for the next Build item. If it merges first, he can still review it locally as practice.
 - **Notes before a comment.** Each review gets a file in `search/notes/reviews/` that says what the change does, what it could break (index format, performance, concurrency, the public API), which topic it draws on, and what he ran.
 - **He writes the comment.** Claude can question him on the change and check his reading against the code. Claude writes none of what is posted.
-
-How often: one item in four, agreed by Michael on 2026-11-29. Stages 1 and 2 hold 12 reviews in the 46 items from the first build on.
+- **One item in four**, agreed by Michael on 2026-11-29: of the items from the first Build item on, at least one in four is a Review. That holds whenever the list changes: an item added, repeated or swapped is checked against it, and each later stage is itemised with its reviews. `python3 scripts/check-docs.py` fails when the list falls short.
 
 ## Where this meets the weekday plan
 
@@ -92,10 +91,10 @@ Small, well-specified changes, to learn each project's process. Each one is prec
 - [ ] P013 Study: HNSW in depth. The paper, then Lucene's implementation under `org.apache.lucene.util.hnsw`: how a search walks the layers, and how a node is inserted.
 - [ ] P014 Build: a minimal HNSW in `search/`, in memory, insert and search only, measured for recall against a brute-force scan. It reuses the weekday heap if that exists.
 - [ ] P015 Article: HNSW. Record a search or an insert from his implementation for the animation. Read Claude's article draft against his notes, correct it, and publish if the gates pass.
-- [ ] P016 Review: one open pull request in Lucene that touches HNSW, read against his own build before he opens a pull request of his own. Notes first, in `search/notes/reviews/`, then his own comment.
+- [ ] P016 Review: one open pull request in Lucene on HNSW search (the graph walk, the candidate queue, early exit), read against his own build before he opens a pull request of his own. Notes first, in `search/notes/reviews/`, then his own comment.
 - [ ] P017 Study for Lucene [#17081](https://github.com/apache/lucene/issues/17081): how HNSW graphs are merged when segments merge, and what `M` controls. Comment on the issue. Merging is read only: it is Lucene's own, and his HNSW from P014 gives him `M` and the graph.
 - [ ] P018 Contribute: the regression test #17081 asks for, HNSW merges across segments with different `M`. Open the pull request.
-- [ ] P019 Review: a second open pull request in Lucene that touches HNSW, on merging if one is open. Notes first, in `search/notes/reviews/`, then his own comment.
+- [ ] P019 Review: one open pull request in Lucene on building the HNSW graph (insertion, choosing neighbours, `M` and `beamWidth`). A pull request on merging graphs waits until he has built a merge in stage 2. Notes first, in `search/notes/reviews/`, then his own comment.
 - [ ] P020 Build: rank fusion in `search/`. Reciprocal rank fusion, and score normalisation (min-max, L2) with combination (arithmetic, geometric and harmonic mean), with tests for tied scores and for a result missing from one list. Read Claude's article draft against his notes, correct it, and publish if the gates pass. It serves P021 if he takes #14769, and P023 either way. One topic and one article for two catalogue entries: reciprocal rank fusion, and score normalisation and combination.
 - [ ] P021 Study and contribute, one of: Lucene [#16793](https://github.com/apache/lucene/issues/16793), a flaky late-interaction test diagnosed as a one-ulp difference; or [#14769](https://github.com/apache/lucene/issues/14769), documenting what reciprocal rank fusion does with tied scores. The #16793 option is read only: the fix is a tolerance in a test, and late interaction is not built here.
 - [ ] P022 Contribute: finish and open the pull request from P021. Answer review on P018.
@@ -125,10 +124,10 @@ His first area. Each topic is read in the real code, built small in `search/` an
 - [ ] P041 Review: one open pull request in Lucene on merging segments or vector files. Notes first, in `search/notes/reviews/`, then his own comment.
 - [ ] P042 Contribute: one open `KnnGraphTester` issue in luceneutil ([#644](https://github.com/mikemccand/luceneutil/issues/644), [#645](https://github.com/mikemccand/luceneutil/issues/645), [#625](https://github.com/mikemccand/luceneutil/issues/625) or [#609](https://github.com/mikemccand/luceneutil/issues/609)). Read only: the tool measures recall, which his HNSW build in P014 already does.
 - [ ] P043 Set up `k-NN`: build the Java and native parts, run it on the local cluster. Study: how a vector field is mapped to an engine (`faiss` or `lucene`) and where native memory is held.
-- [ ] P044 Review: one open pull request in `k-NN` on the Lucene engine or on HNSW. Notes first, in `search/notes/reviews/`, then his own comment.
+- [ ] P044 Review: one open pull request in `k-NN` on the `lucene` engine, where the HNSW is the one he has built. The `faiss` engine waits until he has read FAISS. Notes first, in `search/notes/reviews/`, then his own comment.
 - [ ] P045 Contribute: k-NN [#3599](https://github.com/opensearch-project/k-NN/issues/3599), model search exposes the internal index. Read only: plugin plumbing with no structure of its own to build.
 - [ ] P046 Contribute: k-NN [#3636](https://github.com/opensearch-project/k-NN/issues/3636), derived source returns a placeholder for a parent-path `_source` include. Read only, for the same reason.
-- [ ] P047 Review: one open pull request in `k-NN` on quantisation. Notes first, in `search/notes/reviews/`, then his own comment.
+- [ ] P047 Review: one open pull request in `k-NN` on scalar quantisation, which he has built. Product and binary quantisation are left alone here. Notes first, in `search/notes/reviews/`, then his own comment.
 - [ ] P048 Study: product quantisation and inverted-file indexes, read in FAISS. Build FAISS from source and run its tests.
 - [ ] P049 Build: k-means and product quantisation in `search/`. Train codebooks, encode, search with distance tables, and measure recall against exact search. One topic for two catalogue entries: k-means, and product quantisation.
 - [ ] P050 Article: product quantisation. Record an encode from his implementation for the animation. Read Claude's article draft against his notes, correct it, and publish if the gates pass.
@@ -140,7 +139,7 @@ His first area. Each topic is read in the real code, built small in `search/` an
 - [ ] P056 Build: filtered vector search in `search/`, on his HNSW with a bit set of allowed documents. Compare filtering during the walk with filtering afterwards, for recall and for nodes visited. It reuses the weekday bit set if that exists. Read Claude's article draft against his notes, correct it, and publish if the gates pass.
 - [ ] P057 Contribute: pick one separable part of Lucene #16586 and comment on it with a proposal.
 - [ ] P058 Review: one open pull request on filtered vector search, in Lucene or `k-NN`. Notes first, in `search/notes/reviews/`, then his own comment.
-- [ ] P059 Write up the stage: one article on what he changed and measured. Run `python3 scripts/progress.py`, and itemise stage 3.
+- [ ] P059 Write up the stage: one article on what he changed and measured. Run `python3 scripts/progress.py`, and itemise stage 3, with one review in four.
 
 ## Later stages, in outline
 

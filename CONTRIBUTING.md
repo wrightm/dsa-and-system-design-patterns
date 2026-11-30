@@ -81,7 +81,8 @@ The first command runs the tests; `python3 -m unittest discover -s scripts/tests
 - the table of `pnpm verify` steps differing from the script;
 - a file or folder named in backticks that does not exist;
 - a Java, pnpm or coverage version that differs from the one the build pins;
-- a gate (the link check, the document check, the tests of the scripts) that no workflow runs.
+- a gate (the link check, the document check, the tests of the scripts) that no workflow runs;
+- a stage's item count or the weekend total in `docs/roadmap.md` differing from `docs/weekend-plan.md`, or fewer than one Review item in four from the first Build item on.
 
 The script checks facts, not prose. Whether an explanation still reads true is for the author and the reviewer, and the pull request template asks.
 
