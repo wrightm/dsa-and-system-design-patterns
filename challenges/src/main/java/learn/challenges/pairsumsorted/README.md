@@ -61,7 +61,17 @@ Stop when the pointers meet. A value cannot be paired with itself, so the loop r
 
 ## What went wrong first
 
-<!-- The wrong turn, the missed edge case, or "nothing" if it went straight through. -->
+The loop condition, and it took seven failed runs on 18 November 2026 to find.
+
+The two-pointer loop was first written as `while(i != j)`. On most input that behaves like `i < j`, because the pointers move one step at a time and must meet. On an empty array it does not: `j` starts at `-1`, `i` at `0`, the two are not equal, and the first `nums.get(0)` throws.
+
+The next five runs changed only that one line: `i <= j`, then `i != j && j < 1`, `i != j || j < 1`, `i != j || j > 0`, and back to `i != j`. None of them is the invariant. `i <= j` gets past the empty array but lets a value pair with itself. The seventh run kept `i != j` and added a guard for the empty array in front, with a typo (`num` for `nums`) that did not compile. Fixing the typo was the first accepted run that day.
+
+The last accepted run dropped the guard and wrote `while(i < j)`, which is the condition the page above gives: it is false for an empty array, false for one value, and never lets the pointers cross.
+
+The lesson is to write the condition from what must stay true ("two different positions, `i` to the left of `j`") and not from where the pointers are expected to end up.
+
+This section was written by Claude on 2026-11-29 from the course's Submissions tab, which keeps the code of every run. The site does not show which case failed, so where a reason is given it is read from the code, not recorded. Michael to correct.
 
 ## Topics used
 

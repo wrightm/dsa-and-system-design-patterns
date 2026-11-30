@@ -58,7 +58,9 @@ For `"abdc"`: the pivot is `b`; the rightmost larger letter is `c`; after the sw
 
 ## What went wrong first
 
-<!-- The wrong turn, the missed edge case, or "nothing" if it went straight through. -->
+Nothing that the record shows: the Submissions tab has one run, accepted, on 23 November 2026. Anything that went wrong before the first submit is not recorded.
+
+This section was written by Claude on 2026-11-29 from the course's Submissions tab, which keeps the code of every run. The site does not show which case failed, so where a reason is given it is read from the code, not recorded. Michael to correct.
 
 ## Topics used
 

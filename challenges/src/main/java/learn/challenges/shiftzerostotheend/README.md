@@ -57,7 +57,9 @@ When `left` and `right` are on the same index the swap does nothing; it happens 
 
 ## What went wrong first
 
-<!-- The wrong turn, the missed edge case, or "nothing" if it went straight through. -->
+Nothing failed on the site: the Submissions tab has two runs of the same code, both accepted, on 22 November 2026. What went wrong is in the code itself. The accepted version is the copy version, with O(n) extra space. The two-pointer method was written but never ran: both pointers start at 0 and the loop is `while(left < right)`, so it stops before it starts, and the call to it is commented out. The condition wants to be about `right` reaching the end of the array.
+
+This section was written by Claude on 2026-11-29 from the course's Submissions tab, which keeps the code of every run. The site does not show which case failed, so where a reason is given it is read from the code, not recorded. Michael to correct.
 
 ## Topics used
 

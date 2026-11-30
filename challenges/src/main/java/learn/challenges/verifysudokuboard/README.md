@@ -57,7 +57,13 @@ Return `true` at the end.
 
 ## What went wrong first
 
-<!-- The wrong turn, the missed edge case, or "nothing" if it went straight through. -->
+Two failed runs on 27 November 2026, then accepted. Neither failed version skipped empty cells. An empty cell is a 0, so the second 0 in any row was reported as a repeat and almost every board came back invalid.
+
+The first failed version also built the column sets as it went (`if the list is shorter than j + 1, add one`). The second run replaced that with nine row sets and nine column sets made up front, which is tidier but was not the bug, and it failed again. The third run added `if (matrixValue == 0) continue;` and passed.
+
+The first fix went to the part of the code that looked untidy, not to the part that was wrong.
+
+This section was written by Claude on 2026-11-29 from the course's Submissions tab, which keeps the code of every run. The site does not show which case failed, so where a reason is given it is read from the code, not recorded. Michael to correct.
 
 ## Topics used
 

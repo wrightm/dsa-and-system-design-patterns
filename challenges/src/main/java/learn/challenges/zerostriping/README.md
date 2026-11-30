@@ -68,7 +68,9 @@ The shortcut that is wrong: zero each row and column the moment a zero is found.
 
 ## What went wrong first
 
-<!-- The wrong turn, the missed edge case, or "nothing" if it went straight through. -->
+One failed run on 28 November 2026, then accepted. The loop that sets up the column flags was guarded with `matrix.size() > 1` where it needed `> 0`. A matrix with exactly one row got no column flags at all, and the passes that follow then set or read a flag that was not there. Changing the 1 to a 0 was the whole fix.
+
+This section was written by Claude on 2026-11-29 from the course's Submissions tab, which keeps the code of every run. The site does not show which case failed, so where a reason is given it is read from the code, not recorded. Michael to correct.
 
 ## Topics used
 

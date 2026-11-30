@@ -60,7 +60,13 @@ Fix one value `a` and what is left is "find two values that add up to `-a`", whi
 
 ## What went wrong first
 
-<!-- The wrong turn, the missed edge case, or "nothing" if it went straight through. -->
+One failed run on 19 November 2026, then accepted.
+
+The failed version found every pair for each `a` and added them all to the result. With repeated values that returns the same triplet more than once. Take `[0, 0, 0, 0]`: with the first 0 as `a`, the pointers find the pair `(0, 0)`, `left` moves up one, and they find `(0, 0)` again. The skip for equal values of `a` was already there; nothing handled equal values of `b`.
+
+The fix that was accepted asks the result list whether it already holds the triplet before adding it. The page above describes the cheaper fix, moving `left` past every copy of the value it was on.
+
+This section was written by Claude on 2026-11-29 from the course's Submissions tab, which keeps the code of every run. The site does not show which case failed, so where a reason is given it is read from the code, not recorded. Michael to correct.
 
 ## Topics used
 

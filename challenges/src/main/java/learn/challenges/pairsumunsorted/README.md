@@ -59,7 +59,19 @@ Return an empty array if the loop ends.
 
 ## What went wrong first
 
-<!-- The wrong turn, the missed edge case, or "nothing" if it went straight through. -->
+Seven failed runs out of ten on 24 November 2026, in two groups.
+
+**Sorting first.** The first version sorted the array and ran two pointers, keeping a map from value to original index so the answer could be given in the original positions. A map holds one index per value, so two equal values share an index: `[3, 3]` with a target of 6 comes back as the same index twice. The second run only changed the order of the two indexes and failed the same way. The third sorted a list of indexes by the values they point at, which keeps every position, and was accepted.
+
+**The hash map.** Four more failures before the one-pass version worked:
+
+- two passes, the first storing each value's index and the second looking up the complement. Nothing stopped a value from finding itself: `[3, 5]` with a target of 6 pairs index 0 with index 0;
+- two attempts to patch that with an extra test in the `if`. The second was `y != x`, which stops a value pairing with itself but also throws away the real answer for `[3, 3]`;
+- one pass, checking before storing, which is the right shape, but storing the complement as the key (`put(y, i)`) and then looking the complement up. The key has to be the value just seen: `put(x, i)`. That one-word change was the accepted run.
+
+Checking the map before adding the current value is what makes the self-pairing problem go away without a special case: the current index is not in the map yet.
+
+This section was written by Claude on 2026-11-29 from the course's Submissions tab, which keeps the code of every run. The site does not show which case failed, so where a reason is given it is read from the code, not recorded. Michael to correct.
 
 ## Topics used
 
