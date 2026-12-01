@@ -19,7 +19,19 @@ Follow-up, same day: "I love this explanation can you add it to the readme or no
 
 Follow-up, same day: he pasted his third version, with the look-left check in front of the walk. It is correct: all eleven cases pass for all four methods.
 
+### 2026-11-30: any other further optimisation for this example?
+
+Asked after the left-edge version was in. Not in big-O terms: every number has to be read at least once, so O(n) time is the floor, and the left-edge version is there (expected, because it rests on hashing). What is left is smaller:
+
+- loop over the set, not the array, so repeated values cannot bring back the quadratic case (already a loose end);
+- stop early: once the best chain is longer than half the distinct values, no other chain can beat it;
+- the `size < 2` guard can go if the best starts at 0, because the loop already handles empty and single-value input;
+- constant factors: a `HashSet<Integer>` boxes every value and chases pointers, so for mid-sized input a sort of a primitive `int[]` may be faster in practice in spite of O(n log n). This is a claim to measure with JMH, not a result;
+- a different problem, not a faster one: if the numbers arrive one at a time and the answer is wanted after each, keep a map from each chain's two ends to its length and join chains as numbers land (or use union-find).
+
 ## Loose ends
+
+- The claim that sorting an `int[]` can beat the hash set in practice is not measured. A JMH run would settle it.
 
 - The page's problem, signal and solution sections are Claude's draft of 2026-11-30, in new wording with a new example. Michael to read it and put it in his own words.
 - The lookup counts in the page's cost table (about 500,000 against about 2,000 for the values 1 to 1,000) are worked out by hand, not measured. A test that counts lookups would back them.
