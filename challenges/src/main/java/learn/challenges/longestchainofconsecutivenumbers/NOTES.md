@@ -29,7 +29,11 @@ Asked after the left-edge version was in. Not in big-O terms: every number has t
 - constant factors: a `HashSet<Integer>` boxes every value and chases pointers, so for mid-sized input a sort of a primitive `int[]` may be faster in practice in spite of O(n log n). This is a claim to measure with JMH, not a result;
 - a different problem, not a faster one: if the numbers arrive one at a time and the answer is wanted after each, keep a map from each chain's two ends to its length and join chains as numbers land (or use union-find).
 
+Follow-up, same day: "add these optimisations to the readme with visualisations". Claude added "What is left to gain" to the page: the early stop (a number line with the count of values left), dropping the guard, what the hash set costs in memory beside a sorted `int[]`, and the one-at-a-time version with its map of chain ends. Looping over the set was already pictured under "Repeated values". The page does not claim the sort is faster, only that it has not been ruled out, because nothing has been measured.
+
 ## Loose ends
+
+- "What is left to gain" on the page describes changes that are not in the class, so no test backs them: the early stop, dropping the guard, and the one-at-a-time version. Michael to write the ones he wants.
 
 - The claim that sorting an `int[]` can beat the hash set in practice is not measured. A JMH run would settle it.
 

@@ -142,6 +142,64 @@ looping over the array:           looping over the set:
 
 With many copies of one chain's first value, the left-hand loop is back to O(n²). Loop over the set's values and each edge is met once.
 
+### What is left to gain
+
+Nothing in big-O terms. Every number has to be read at least once, so O(n) is the floor, and version 4 is on it. What remains is smaller. None of it is in the class yet, so no test here backs it.
+
+**Stop early.** Once the best chain is longer than half the distinct values, the search is over: the numbers outside that chain are too few to build a longer one.
+
+```
+9 distinct values, best chain so far: 5
+
+value:    1  2  3  4  5  6  7  8  9  10  11
+present:  ■  ■  ■  ■  ■  ·  ·  ■  ■  ■   ■
+          └──── 5 ─────┘        └─ only 4 left ─┘
+
+5 is more than 4, so stop.
+```
+
+When one chain holds most of the values, this skips the look-left checks for the rest of the set. It saves nothing when the chains are all short.
+
+**Start the best at 0 and drop the guard.** The loop already gives the right answer for the two small cases, so the `size < 2` check in front of it is not needed:
+
+```
+[]       no values, the loop never runs        best stays 0
+[42]     41 is absent, walk finds no 43        best becomes 1
+```
+
+Shorter, not faster.
+
+**Know what the set costs.** O(n) is the expected time: it rests on each lookup taking O(1) on average, which is what a hash set promises. The set also pays for that in memory. A hash set of `Integer` keeps each value in an object of its own, reached by following references, where a sorted `int[]` is one block read in a straight line:
+
+```
+HashSet<Integer>                      int[] after sorting
+
+table:  [ • ][   ][ • ][ • ][   ]     [ 1 | 2 | 3 | 4 | 7 | 8 | 9 ]
+          │         │    │              ──────────────────────────▶
+          ▼         ▼    ▼              one block, read left to right
+        node      node  node
+          │         │    │
+          ▼         ▼    ▼
+       Integer  Integer Integer
+          8        1       4     ...
+```
+
+So version 2, the sort, is not out of the running just because O(n log n) is the larger bound. Which one is faster, and at what size, is a question for a benchmark. None has been run here.
+
+**A different problem: the numbers arrive one at a time.** If the answer is wanted after every new number, rebuilding the set and searching again costs O(n) each time. Keep a map from the two ends of every chain to that chain's length instead. A new number can only do three things: stand alone, extend one chain, or join two.
+
+```
+before:    1  2  3  ·  5  6
+           ■  ■  ■     ■  ■
+ends:      1 ↔ 3 (length 3)     5 ↔ 6 (length 2)
+
+add 4:     1  2  3  4  5  6
+           ■  ■  ■  ■  ■  ■
+ends:      1 ↔ 6 (length 6)
+```
+
+Only the two outer ends, 1 and 6, are rewritten: 3 + 1 + 2 = 6. Each new number costs O(1) expected, however long the chains have grown.
+
 **Cases the tests should cover.**
 
 | Case | Why |
