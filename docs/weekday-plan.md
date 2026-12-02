@@ -50,7 +50,7 @@ One new problem a day, each solved in `challenges/` with a line on why the patte
 - [x] W007 Problem: Pair Sum - Unsorted (Easy) (done 2026-11-24)
 - [x] W008 Problem: Verify Sudoku Board (Medium) (done 2026-11-27)
 - [x] W009 Problem: Zero Striping (Medium) (done 2026-11-28)
-- [ ] W010 Problem: Longest Chain of Consecutive Numbers (Medium)
+- [x] W010 Problem: Longest Chain of Consecutive Numbers (Medium) (done 2026-11-30)
 - [ ] W011 Problem: Geometric Sequence Triplets (Medium)
 
 ### A3. Linked Lists
