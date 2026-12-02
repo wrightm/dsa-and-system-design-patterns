@@ -51,7 +51,7 @@ One new problem a day, each solved in `challenges/` with a line on why the patte
 - [x] W008 Problem: Verify Sudoku Board (Medium) (done 2026-11-27)
 - [x] W009 Problem: Zero Striping (Medium) (done 2026-11-28)
 - [x] W010 Problem: Longest Chain of Consecutive Numbers (Medium) (done 2026-11-30)
-- [ ] W011 Problem: Geometric Sequence Triplets (Medium)
+- [x] W011 Problem: Geometric Sequence Triplets (Medium) (done 2026-12-01)
 
 ### A3. Linked Lists
 
