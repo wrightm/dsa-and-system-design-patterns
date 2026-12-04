@@ -27,6 +27,22 @@ Measured on 2026-12-03, on this machine (macOS, aarch64, Temurin 25.0.5, the too
 
 The number is for that machine, that JVM and warmed-up code. It is not a constant: the frame size changes when the JIT compiles the method, and the default stack size differs by platform.
 
+### 2026-12-03: can you talk about the jvm memory model and what the stack and heap are and wants the difference and how does it map to the os and hardware
+
+A follow-up to the `StackOverflowError` question. ("wants the difference" read as "what's the difference".) A naming point first: "Java Memory Model" is the name of the rules for what threads see of each other's writes; what he is asking about is the JVM's run-time memory areas.
+
+What Claude explained, using the loop version of this problem as the example:
+
+- The areas: one heap shared by all threads, where every object and array lives and which the garbage collector manages; one stack per thread, holding a frame per call in progress; and, outside both, class metadata and the compiled code.
+- The difference, as a table: who owns it (all threads, one thread), what it holds (objects, frames with locals and references), how space is freed (the collector finds what is unreachable, the frame is popped on return), lifetime (until unreachable, until the method returns), the limit and its error (`-Xmx` and `OutOfMemoryError`, `-Xss` and `StackOverflowError`).
+- The example: in the loop, `prev`, `current` and `next` are three references in one frame on the stack; the nodes they point at are on the heap. A variable never holds an object, only a primitive or a reference to one.
+- The OS: the JVM is one ordinary process. The heap is a range of virtual addresses the JVM asks the OS for at start-up and fills in as needed. Each Java platform thread is an OS thread, and its stack is a block of memory the OS gives that thread, with protected pages at the end; running into them is how the overflow is detected.
+- The hardware: virtual addresses are translated to physical memory a page at a time; the stack is a small, constantly reused region that stays in the CPU's cache, while objects on the heap can be anywhere, so following `next` from node to node can miss the cache at every step. That is the link to the dynamic array topic (L004): an array is one block, a linked list is scattered.
+
+Read from this machine on 2026-12-03 (macOS, aarch64, 16 GB, Temurin 25.0.5, `-XX:+PrintFlagsFinal`): page size 16,384 bytes; `MaxHeapSize` 4 GB (a quarter of the memory); `InitialHeapSize` 256 MB; `ThreadStackSize` 2048 (KB); G1 is the collector; `UseTLAB` true; `StackYellowPages` 2 and `StackRedPages` 1.
+
+Whether this resolved it is not recorded yet.
+
 ## Loose ends
 
 - The page's problem, signal and solution sections are Claude's draft of 2026-12-03, in new wording with an example of its own (`3 → 8 → 5 → 2`). Michael to read it and put it in his own words.
@@ -41,3 +57,5 @@ The number is for that machine, that JVM and warmed-up code. It is not a constan
 - "The list is left half reversed after a `StackOverflowError`" is reasoning from the code, not a test.
 - The 82,376 figure came from a throwaway program, not from a test or a JMH run in this repo, so it stays out of the page unless it is turned into one. Dividing 2 MB by it gives about 25 bytes a frame, which is a division, not a measurement of the frame.
 - Not read: the JVM specification's wording on when `StackOverflowError` is thrown (section 2.5.2, from Claude's memory). Check before quoting.
+- The JVM memory answer of 2026-12-03 is from Claude's memory apart from the flag values listed with it. Not checked against a source: that the heap is reserved up front and committed as needed; that an overflow is detected by touching a protected page and turned into `StackOverflowError`; that a thread gets its own allocation buffer (TLAB) so allocating is usually moving a pointer; that the JIT can keep an object that never escapes a method off the heap; that virtual threads keep their frames on the heap while not running. Check each before any of it goes in an article.
+- "Following `next` can miss the cache at every step" is a claim to measure with JMH (L004 has the array side of it), not a result.
