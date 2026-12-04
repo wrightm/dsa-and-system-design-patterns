@@ -306,120 +306,121 @@ Each topic follows the practice chapter of the same number.
 
 ### A1. After Two Pointers
 
-- [ ] L001 Topic: Dynamic array (1 of 3). Scaffold with `scripts/new-topic.sh`. Write the version that fails: an array that grows by one slot per append, with a test counting the copies.
-- [ ] L002 Topic: Dynamic array (2 of 3). Doubling growth, insert and remove with shifting, bounds checks. Unit and property tests against `ArrayList`.
-- [ ] L003 Topic: Dynamic array (3 of 3). Record the append-with-resize scenario for the animation. Read `ArrayList.grow` at a pinned JDK tag. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
+- [x] L001 Topic: Dynamic array (1 of 4). Scaffold with `scripts/new-topic.sh`. Write the version that fails: an array that grows by one slot per append, with a test counting the copies. It is generic, so it meets the array Java will not let you create (`new E[n]`) and the unchecked cast. (done 2026-12-03)
+- [ ] L002 Topic: Dynamic array (2 of 4). Doubling growth, with a test that the copies for n appends stay under 2n (the amortised argument, in your own words in `NOTES.md`). Insert and remove with shifting, clearing the freed slot. Bounds checks. Unit and property tests against `ArrayList`.
+- [ ] L003 Topic: Dynamic array (3 of 4). Shrinking: first at half full, with a test that counts the copies when append and remove alternate at the boundary, then at a quarter. Record the append-with-resize scenario for the animation. Read `ArrayList.grow` at a pinned JDK tag and note why it grows by half, not by doubling.
+- [ ] L004 Topic: Dynamic array (4 of 4). What the generic version costs: write a primitive `int` version of your array, and run JMH on append and on a sum over the elements, both against your generic version and `ArrayList<Integer>`, with the results in `NOTES.md`. Check each claim about a primitive-collections library at a pinned version before it is quoted. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
 
 ### A2. After Hash Maps And Sets
 
-- [ ] L004 Topic: Open-addressing hash set (1 of 3). Reread the published hash map article first. Write the version that fails: linear probing where remove just empties the slot, with a test that loses a key.
-- [ ] L005 Topic: Open-addressing hash set (2 of 3). Tombstones, load factor, resize. Property tests against `HashSet`.
-- [ ] L006 Topic: Open-addressing hash set (3 of 3). JMH run against the chained hash map already published. Record a probe-sequence scenario. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
+- [ ] L005 Topic: Open-addressing hash set (1 of 3). Reread the published hash map article first. Write the version that fails: linear probing where remove just empties the slot, with a test that loses a key.
+- [ ] L006 Topic: Open-addressing hash set (2 of 3). Tombstones, load factor, resize. Property tests against `HashSet`.
+- [ ] L007 Topic: Open-addressing hash set (3 of 3). JMH run against the chained hash map already published. Record a probe-sequence scenario. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
 
 ### A3. After Linked Lists
 
-- [ ] L007 Topic: Linked list (1 of 2). Write the version that fails: a queue on an array that shifts every element on each remove from the front, with a test counting the moves. Then a singly linked list with a tail pointer.
-- [ ] L008 Topic: Linked list (2 of 2). Doubly linked list with a sentinel node: insert, remove and iterate, with tests against `LinkedList`. Read `LinkedList.unlink` at a pinned JDK tag. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
-- [ ] L009 Topic: LRU cache (1 of 2). Write the version that fails: recency kept in a plain list, so every `get` scans it. Then the hash map plus doubly linked list version, constant time, with tests.
-- [ ] L010 Topic: LRU cache (2 of 2). Read `LinkedHashMap` access order at a pinned JDK tag. Record an eviction scenario. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
+- [ ] L008 Topic: Linked list (1 of 2). Write the version that fails: a queue on an array that shifts every element on each remove from the front, with a test counting the moves. Then a singly linked list with a tail pointer.
+- [ ] L009 Topic: Linked list (2 of 2). Doubly linked list with a sentinel node: insert, remove and iterate, with tests against `LinkedList`. Read `LinkedList.unlink` at a pinned JDK tag. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
+- [ ] L010 Topic: LRU cache (1 of 2). Write the version that fails: recency kept in a plain list, so every `get` scans it. Then the hash map plus doubly linked list version, constant time, with tests.
+- [ ] L011 Topic: LRU cache (2 of 2). Read `LinkedHashMap` access order at a pinned JDK tag. Record an eviction scenario. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
 
 ### A4. After Fast And Slow Pointers
 
-- [ ] L011 Topic: Cycle detection (1 of 2). Write the version that fails: a visited set that costs memory per node. Then Floyd's tortoise and hare, with tests, and the proof of where the pointers meet written in your own words in `NOTES.md`.
-- [ ] L012 Topic: Cycle detection (2 of 2). Find the start of the cycle. Record a scenario of the two pointers. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
+- [ ] L012 Topic: Cycle detection (1 of 2). Write the version that fails: a visited set that costs memory per node. Then Floyd's tortoise and hare, with tests, and the proof of where the pointers meet written in your own words in `NOTES.md`.
+- [ ] L013 Topic: Cycle detection (2 of 2). Find the start of the cycle. Record a scenario of the two pointers. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
 
 ### A5. After Sliding Window
 
-- [ ] L013 Topic: Ring buffer and deque (1 of 2). Write the version that fails: a window kept in a list that is copied on every slide. Then a fixed ring buffer with head and tail indices, with tests.
-- [ ] L014 Topic: Ring buffer and deque (2 of 2). Growable ring-buffer deque. Property tests against `ArrayDeque`; read `ArrayDeque` at a pinned JDK tag. Record a wrap-around scenario. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
+- [ ] L014 Topic: Ring buffer and deque (1 of 2). Write the version that fails: a window kept in a list that is copied on every slide. Then a fixed ring buffer with head and tail indices, with tests.
+- [ ] L015 Topic: Ring buffer and deque (2 of 2). Growable ring-buffer deque. Property tests against `ArrayDeque`; read `ArrayDeque` at a pinned JDK tag. Record a wrap-around scenario. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
 
 ### A6. After Binary Search
 
-- [ ] L015 Topic: Binary search and its invariants (1 of 3). Write the versions that fail: the midpoint that overflows and the loop that never ends, each pinned by a test.
-- [ ] L016 Topic: Binary search and its invariants (2 of 3). Lower bound, upper bound and search-on-the-answer, each with its invariant written down. Property tests against a linear scan.
-- [ ] L017 Topic: Binary search and its invariants (3 of 3). Read `Arrays.binarySearch` at a pinned JDK tag. Record a scenario. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
+- [ ] L016 Topic: Binary search and its invariants (1 of 3). Write the versions that fail: the midpoint that overflows and the loop that never ends, each pinned by a test.
+- [ ] L017 Topic: Binary search and its invariants (2 of 3). Lower bound, upper bound and search-on-the-answer, each with its invariant written down. Property tests against a linear scan.
+- [ ] L018 Topic: Binary search and its invariants (3 of 3). Read `Arrays.binarySearch` at a pinned JDK tag. Record a scenario. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
 
 ### A7. After Stacks
 
-- [ ] L018 Topic: Stack, queue and the monotonic stack (1 of 3). Array-backed stack and a queue from two stacks, with the amortised cost shown by a test that counts moves.
-- [ ] L019 Topic: Stack, queue and the monotonic stack (2 of 3). Write the version that fails: next-greater-element with two nested loops. Then the monotonic stack, and the monotonic deque for window maximums. Property tests against the nested loops.
-- [ ] L020 Topic: Stack, queue and the monotonic stack (3 of 3). Record a scenario of the stack popping. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
+- [ ] L019 Topic: Stack, queue and the monotonic stack (1 of 3). Array-backed stack and a queue from two stacks, with the amortised cost shown by a test that counts moves.
+- [ ] L020 Topic: Stack, queue and the monotonic stack (2 of 3). Write the version that fails: next-greater-element with two nested loops. Then the monotonic stack, and the monotonic deque for window maximums. Property tests against the nested loops.
+- [ ] L021 Topic: Stack, queue and the monotonic stack (3 of 3). Record a scenario of the stack popping. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
 
 ### A8. After Heaps
 
-- [ ] L021 Topic: Binary heap (1 of 3). Write the version that fails: top-k by sorting everything. JMH run to record the cost.
-- [ ] L022 Topic: Binary heap (2 of 3). Array heap: sift up, sift down, heapify, and a bounded heap for top-k. Property tests against sorting.
-- [ ] L023 Topic: Binary heap (3 of 3). Read `PriorityQueue.siftDown` at a pinned JDK tag. Record a sift-down scenario. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
+- [ ] L022 Topic: Binary heap (1 of 3). Write the version that fails: top-k by sorting everything. JMH run to record the cost.
+- [ ] L023 Topic: Binary heap (2 of 3). Array heap: sift up, sift down, heapify, and a bounded heap for top-k. Property tests against sorting.
+- [ ] L024 Topic: Binary heap (3 of 3). Read `PriorityQueue.siftDown` at a pinned JDK tag. Record a sift-down scenario. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
 
 ### A9. After Intervals
 
-- [ ] L024 Topic: Sweep line (1 of 2). Write the version that fails: comparing every pair of intervals. Then sort by start and sweep, with tests.
-- [ ] L025 Topic: Sweep line (2 of 2). Maximum overlap by sweeping start and end events. Property tests against the pairwise version. Record a sweep scenario. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
+- [ ] L025 Topic: Sweep line (1 of 2). Write the version that fails: comparing every pair of intervals. Then sort by start and sweep, with tests.
+- [ ] L026 Topic: Sweep line (2 of 2). Maximum overlap by sweeping start and end events. Property tests against the pairwise version. Record a sweep scenario. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
 
 ### A10. After Prefix Sums
 
-- [ ] L026 Topic: Prefix sums and the Fenwick tree (1 of 2). Prefix-sum array and difference array, with tests. Then the version that fails: a prefix array rebuilt on every update.
-- [ ] L027 Topic: Prefix sums and the Fenwick tree (2 of 2). Fenwick tree: point update and range query. Property tests against the naive array. Record an update scenario showing which cells change. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
+- [ ] L027 Topic: Prefix sums and the Fenwick tree (1 of 2). Prefix-sum array and difference array, with tests. Then the version that fails: a prefix array rebuilt on every update.
+- [ ] L028 Topic: Prefix sums and the Fenwick tree (2 of 2). Fenwick tree: point update and range query. Property tests against the naive array. Record an update scenario showing which cells change. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
 
 ### A11. After Trees
 
-- [ ] L028 Topic: Binary tree traversal (1 of 2). Write the version that fails: recursive traversal on a tree shaped like a long path, which overflows the stack. Then iterative preorder, inorder and postorder with an explicit stack.
-- [ ] L029 Topic: Binary tree traversal (2 of 2). Level-order traversal with a queue. Tests that all four orders match the recursive ones on small trees. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
-- [ ] L030 Topic: Binary search tree and balancing (1 of 3). Write the version that fails: a plain binary search tree fed sorted input, with a test showing its height equals its size.
-- [ ] L031 Topic: Binary search tree and balancing (2 of 3). AVL insert with rotations. Property test on the height invariant and against `TreeMap`.
-- [ ] L032 Topic: Binary search tree and balancing (3 of 3). Record a rotation scenario. Read how `TreeMap` rebalances (red-black) at a pinned JDK tag. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
+- [ ] L029 Topic: Binary tree traversal (1 of 2). Write the version that fails: recursive traversal on a tree shaped like a long path, which overflows the stack. Then iterative preorder, inorder and postorder with an explicit stack.
+- [ ] L030 Topic: Binary tree traversal (2 of 2). Level-order traversal with a queue. Tests that all four orders match the recursive ones on small trees. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
+- [ ] L031 Topic: Binary search tree and balancing (1 of 3). Write the version that fails: a plain binary search tree fed sorted input, with a test showing its height equals its size.
+- [ ] L032 Topic: Binary search tree and balancing (2 of 3). AVL insert with rotations. Property test on the height invariant and against `TreeMap`.
+- [ ] L033 Topic: Binary search tree and balancing (3 of 3). Record a rotation scenario. Read how `TreeMap` rebalances (red-black) at a pinned JDK tag. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
 
 ### A12. After Tries
 
-- [ ] L033 Topic: Trie (1 of 3). Write the version that fails: prefix search over a hash set, which has to scan every key.
-- [ ] L034 Topic: Trie (2 of 3). Trie: insert, search and prefix iteration, with tests.
-- [ ] L035 Topic: Trie (3 of 3). Measure memory for array children against map children. Record an insert scenario. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
+- [ ] L034 Topic: Trie (1 of 3). Write the version that fails: prefix search over a hash set, which has to scan every key.
+- [ ] L035 Topic: Trie (2 of 3). Trie: insert, search and prefix iteration, with tests.
+- [ ] L036 Topic: Trie (3 of 3). Measure memory for array children against map children. Record an insert scenario. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
 
 ### A13. After Graphs
 
-- [ ] L036 Topic: Graph representations and traversal (1 of 3). Write the versions that fail: an adjacency matrix on a sparse graph (memory), and recursive depth-first search on a long path (stack overflow).
-- [ ] L037 Topic: Graph representations and traversal (2 of 3). Adjacency list, iterative breadth-first and depth-first search. Tests.
-- [ ] L038 Topic: Graph representations and traversal (3 of 3). Record a breadth-first scenario. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
-- [ ] L039 Topic: Topological sort (1 of 2). Write the version that fails: ordering tasks by repeatedly scanning for one with no unmet prerequisite. Then Kahn's algorithm, with cycle detection and tests.
-- [ ] L040 Topic: Topological sort (2 of 2). The depth-first version. Property test that both give a valid order. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
-- [ ] L041 Topic: Union-find (1 of 2). Write the version that fails: relabelling every member on each merge. Then union by size with path compression, with a test counting steps.
-- [ ] L042 Topic: Union-find (2 of 2). Kruskal's minimum spanning tree on top of it. Record a merge scenario. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
-- [ ] L043 Topic: Shortest paths (1 of 2). Write the version that fails: breadth-first search on a weighted graph, with a test where it returns the wrong path. Then Dijkstra with the heap from the heaps topic.
-- [ ] L044 Topic: Shortest paths (2 of 2). Tests against a brute-force search on small graphs, and a test showing why negative edges break it. Record a scenario. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
+- [ ] L037 Topic: Graph representations and traversal (1 of 3). Write the versions that fail: an adjacency matrix on a sparse graph (memory), and recursive depth-first search on a long path (stack overflow).
+- [ ] L038 Topic: Graph representations and traversal (2 of 3). Adjacency list, iterative breadth-first and depth-first search. Tests.
+- [ ] L039 Topic: Graph representations and traversal (3 of 3). Record a breadth-first scenario. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
+- [ ] L040 Topic: Topological sort (1 of 2). Write the version that fails: ordering tasks by repeatedly scanning for one with no unmet prerequisite. Then Kahn's algorithm, with cycle detection and tests.
+- [ ] L041 Topic: Topological sort (2 of 2). The depth-first version. Property test that both give a valid order. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
+- [ ] L042 Topic: Union-find (1 of 2). Write the version that fails: relabelling every member on each merge. Then union by size with path compression, with a test counting steps.
+- [ ] L043 Topic: Union-find (2 of 2). Kruskal's minimum spanning tree on top of it. Record a merge scenario. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
+- [ ] L044 Topic: Shortest paths (1 of 2). Write the version that fails: breadth-first search on a weighted graph, with a test where it returns the wrong path. Then Dijkstra with the heap from the heaps topic.
+- [ ] L045 Topic: Shortest paths (2 of 2). Tests against a brute-force search on small graphs, and a test showing why negative edges break it. Record a scenario. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
 
 ### A14. After Backtracking
 
-- [ ] L045 Topic: Backtracking (1 of 2). Write the version that fails: generating every candidate and filtering afterwards, with a test counting candidates. Then choose, explore, undo with pruning.
-- [ ] L046 Topic: Backtracking (2 of 2). Record a scenario of the search tree for N queens on a small board. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
+- [ ] L046 Topic: Backtracking (1 of 2). Write the version that fails: generating every candidate and filtering afterwards, with a test counting candidates. Then choose, explore, undo with pruning.
+- [ ] L047 Topic: Backtracking (2 of 2). Record a scenario of the search tree for N queens on a small board. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
 
 ### A15. After Dynamic Programming
 
-- [ ] L047 Topic: Dynamic programming, through edit distance (1 of 3). Write the version that fails: plain recursion, with a test counting the calls.
-- [ ] L048 Topic: Dynamic programming, through edit distance (2 of 3). Memoised, tabulated and two-row versions. Property test that all three agree.
-- [ ] L049 Topic: Dynamic programming, through edit distance (3 of 3). Record the table filling in. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
+- [ ] L048 Topic: Dynamic programming, through edit distance (1 of 3). Write the version that fails: plain recursion, with a test counting the calls.
+- [ ] L049 Topic: Dynamic programming, through edit distance (2 of 3). Memoised, tabulated and two-row versions. Property test that all three agree.
+- [ ] L050 Topic: Dynamic programming, through edit distance (3 of 3). Record the table filling in. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
 
 ### A16. After Greedy
 
-- [ ] L050 Topic: Greedy algorithms and the exchange argument (1 of 2). Interval scheduling: write the greedy choice that fails (shortest first), pinned by a counter-example test. Then earliest finish time.
-- [ ] L051 Topic: Greedy algorithms and the exchange argument (2 of 2). Write the exchange argument for why it is optimal in `NOTES.md`. Property test against brute force on small inputs. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
+- [ ] L051 Topic: Greedy algorithms and the exchange argument (1 of 2). Interval scheduling: write the greedy choice that fails (shortest first), pinned by a counter-example test. Then earliest finish time.
+- [ ] L052 Topic: Greedy algorithms and the exchange argument (2 of 2). Write the exchange argument for why it is optimal in `NOTES.md`. Property test against brute force on small inputs. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
 
 ### A17. After Sort And Search
 
-- [ ] L052 Topic: Merge sort and quicksort (1 of 3). Write the version that fails: quicksort with the first element as pivot on sorted input, with a test counting comparisons.
-- [ ] L053 Topic: Merge sort and quicksort (2 of 3). Merge sort, and quicksort with a random pivot and three-way partition. Property tests against `Arrays.sort`.
-- [ ] L054 Topic: Merge sort and quicksort (3 of 3). Put what you did not verify about TimSort and dual-pivot quicksort under Loose ends. Record a partition scenario. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
-- [ ] L055 Topic: Quickselect (1 of 2). Write the version that fails: sorting everything to find one element. Then quickselect, with a property test against sorting.
-- [ ] L056 Topic: Quickselect (2 of 2). JMH run against the heap-based top-k. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
+- [ ] L053 Topic: Merge sort and quicksort (1 of 3). Write the version that fails: quicksort with the first element as pivot on sorted input, with a test counting comparisons.
+- [ ] L054 Topic: Merge sort and quicksort (2 of 3). Merge sort, and quicksort with a random pivot and three-way partition. Property tests against `Arrays.sort`.
+- [ ] L055 Topic: Merge sort and quicksort (3 of 3). Put what you did not verify about TimSort and dual-pivot quicksort under Loose ends. Record a partition scenario. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
+- [ ] L056 Topic: Quickselect (1 of 2). Write the version that fails: sorting everything to find one element. Then quickselect, with a property test against sorting.
+- [ ] L057 Topic: Quickselect (2 of 2). JMH run against the heap-based top-k. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
 
 ### A18. After Bit Manipulation
 
-- [ ] L057 Topic: Bit set (1 of 2). Write the version that fails: a `boolean[]`, with its memory per flag measured. Then a bit set on `long` words: set, clear, test, count.
-- [ ] L058 Topic: Bit set (2 of 2). Union and intersection a word at a time. Property tests against `BitSet`; read `BitSet.wordIndex` at a pinned JDK tag. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
+- [ ] L058 Topic: Bit set (1 of 2). Write the version that fails: a `boolean[]`, with its memory per flag measured. Then a bit set on `long` words: set, clear, test, count.
+- [ ] L059 Topic: Bit set (2 of 2). Union and intersection a word at a time. Property tests against `BitSet`; read `BitSet.wordIndex` at a pinned JDK tag. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
 
 ### A19. After Math And Geometry
 
-- [ ] L059 Topic: Integer overflow and exact arithmetic (1 of 2). Write the versions that fail: a reverse that overflows silently and a slope compared as a `double`. Pin each with a test.
-- [ ] L060 Topic: Integer overflow and exact arithmetic (2 of 2). Fix them with `Math.addExact`-style checks and slopes as reduced fractions (greatest common divisor). Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
+- [ ] L060 Topic: Integer overflow and exact arithmetic (1 of 2). Write the versions that fail: a reverse that overflows silently and a slope compared as a `double`. Pin each with a test.
+- [ ] L061 Topic: Integer overflow and exact arithmetic (2 of 2). Fix them with `Math.addExact`-style checks and slopes as reduced fractions (greatest common divisor). Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
 
 ## Learning and blog, stage B: object-oriented design
 
@@ -427,107 +428,107 @@ Starts when stage A is finished. Each design is attempted before its chapter is 
 
 ### B1. Foundations
 
-- [ ] L061 Read chapters 1 and 2: what the interview is, and the framework.
-- [ ] L062 Read chapter 3, OOP Fundamentals. Topic: write a `switch` on type that silently misses a newly added type, pinned by a test; then a sealed hierarchy so the compiler catches it.
+- [ ] L062 Read chapters 1 and 2: what the interview is, and the framework.
+- [ ] L063 Read chapter 3, OOP Fundamentals. Topic: write a `switch` on type that silently misses a newly added type, pinned by a test; then a sealed hierarchy so the compiler catches it.
 
 ### B2. Design a Parking Lot
 
-- [ ] L063 Design a Parking Lot: without reading the chapter, write requirements and a class diagram in 45 minutes.
-- [ ] L064 Design a Parking Lot: implement your design in `oo-design/` with tests.
-- [ ] L065 Design a Parking Lot: read the chapter, list where its design differs from yours and why, and change your code where the book is right.
-- [ ] L066 Topic: the design pattern this design leaned on (1 of 2). Write the version that fails without it, in `design-patterns/`.
-- [ ] L067 Topic (2 of 2). Apply the pattern, with tests.
-- [ ] L068 The real thing: find the same modelling problem in a library you use (the JDK first) at a pinned tag, and note what it does differently and why. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
+- [ ] L064 Design a Parking Lot: without reading the chapter, write requirements and a class diagram in 45 minutes.
+- [ ] L065 Design a Parking Lot: implement your design in `oo-design/` with tests.
+- [ ] L066 Design a Parking Lot: read the chapter, list where its design differs from yours and why, and change your code where the book is right.
+- [ ] L067 Topic: the design pattern this design leaned on (1 of 2). Write the version that fails without it, in `design-patterns/`.
+- [ ] L068 Topic (2 of 2). Apply the pattern, with tests.
+- [ ] L069 The real thing: find the same modelling problem in a library you use (the JDK first) at a pinned tag, and note what it does differently and why. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
 
 ### B3. Design a Movie Ticket Booking System
 
-- [ ] L069 Design a Movie Ticket Booking System: without reading the chapter, write requirements and a class diagram in 45 minutes.
-- [ ] L070 Design a Movie Ticket Booking System: implement your design in `oo-design/` with tests.
-- [ ] L071 Design a Movie Ticket Booking System: read the chapter, list where its design differs from yours and why, and change your code where the book is right.
-- [ ] L072 Topic: the design pattern this design leaned on (1 of 2). Write the version that fails without it, in `design-patterns/`.
-- [ ] L073 Topic (2 of 2). Apply the pattern, with tests.
-- [ ] L074 The real thing: find the same modelling problem in a library you use (the JDK first) at a pinned tag, and note what it does differently and why. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
+- [ ] L070 Design a Movie Ticket Booking System: without reading the chapter, write requirements and a class diagram in 45 minutes.
+- [ ] L071 Design a Movie Ticket Booking System: implement your design in `oo-design/` with tests.
+- [ ] L072 Design a Movie Ticket Booking System: read the chapter, list where its design differs from yours and why, and change your code where the book is right.
+- [ ] L073 Topic: the design pattern this design leaned on (1 of 2). Write the version that fails without it, in `design-patterns/`.
+- [ ] L074 Topic (2 of 2). Apply the pattern, with tests.
+- [ ] L075 The real thing: find the same modelling problem in a library you use (the JDK first) at a pinned tag, and note what it does differently and why. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
 
 ### B4. Design a Unix File Search System
 
-- [ ] L075 Design a Unix File Search System: without reading the chapter, write requirements and a class diagram in 45 minutes.
-- [ ] L076 Design a Unix File Search System: implement your design in `oo-design/` with tests.
-- [ ] L077 Design a Unix File Search System: read the chapter, list where its design differs from yours and why, and change your code where the book is right.
-- [ ] L078 Topic: the design pattern this design leaned on (1 of 2). Write the version that fails without it, in `design-patterns/`.
-- [ ] L079 Topic (2 of 2). Apply the pattern, with tests.
-- [ ] L080 The real thing: find the same modelling problem in a library you use (the JDK first) at a pinned tag, and note what it does differently and why. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
+- [ ] L076 Design a Unix File Search System: without reading the chapter, write requirements and a class diagram in 45 minutes.
+- [ ] L077 Design a Unix File Search System: implement your design in `oo-design/` with tests.
+- [ ] L078 Design a Unix File Search System: read the chapter, list where its design differs from yours and why, and change your code where the book is right.
+- [ ] L079 Topic: the design pattern this design leaned on (1 of 2). Write the version that fails without it, in `design-patterns/`.
+- [ ] L080 Topic (2 of 2). Apply the pattern, with tests.
+- [ ] L081 The real thing: find the same modelling problem in a library you use (the JDK first) at a pinned tag, and note what it does differently and why. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
 
 ### B5. Design a Vending Machine
 
-- [ ] L081 Design a Vending Machine: without reading the chapter, write requirements and a class diagram in 45 minutes.
-- [ ] L082 Design a Vending Machine: implement your design in `oo-design/` with tests.
-- [ ] L083 Design a Vending Machine: read the chapter, list where its design differs from yours and why, and change your code where the book is right.
-- [ ] L084 Topic: the design pattern this design leaned on (1 of 2). Write the version that fails without it, in `design-patterns/`.
-- [ ] L085 Topic (2 of 2). Apply the pattern, with tests.
-- [ ] L086 The real thing: find the same modelling problem in a library you use (the JDK first) at a pinned tag, and note what it does differently and why. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
+- [ ] L082 Design a Vending Machine: without reading the chapter, write requirements and a class diagram in 45 minutes.
+- [ ] L083 Design a Vending Machine: implement your design in `oo-design/` with tests.
+- [ ] L084 Design a Vending Machine: read the chapter, list where its design differs from yours and why, and change your code where the book is right.
+- [ ] L085 Topic: the design pattern this design leaned on (1 of 2). Write the version that fails without it, in `design-patterns/`.
+- [ ] L086 Topic (2 of 2). Apply the pattern, with tests.
+- [ ] L087 The real thing: find the same modelling problem in a library you use (the JDK first) at a pinned tag, and note what it does differently and why. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
 
 ### B6. Design an Elevator System
 
-- [ ] L087 Design an Elevator System: without reading the chapter, write requirements and a class diagram in 45 minutes.
-- [ ] L088 Design an Elevator System: implement your design in `oo-design/` with tests.
-- [ ] L089 Design an Elevator System: read the chapter, list where its design differs from yours and why, and change your code where the book is right.
-- [ ] L090 Topic: the design pattern this design leaned on (1 of 2). Write the version that fails without it, in `design-patterns/`.
-- [ ] L091 Topic (2 of 2). Apply the pattern, with tests.
-- [ ] L092 The real thing: find the same modelling problem in a library you use (the JDK first) at a pinned tag, and note what it does differently and why. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
+- [ ] L088 Design an Elevator System: without reading the chapter, write requirements and a class diagram in 45 minutes.
+- [ ] L089 Design an Elevator System: implement your design in `oo-design/` with tests.
+- [ ] L090 Design an Elevator System: read the chapter, list where its design differs from yours and why, and change your code where the book is right.
+- [ ] L091 Topic: the design pattern this design leaned on (1 of 2). Write the version that fails without it, in `design-patterns/`.
+- [ ] L092 Topic (2 of 2). Apply the pattern, with tests.
+- [ ] L093 The real thing: find the same modelling problem in a library you use (the JDK first) at a pinned tag, and note what it does differently and why. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
 
 ### B7. Design a Grocery Store System
 
-- [ ] L093 Design a Grocery Store System: without reading the chapter, write requirements and a class diagram in 45 minutes.
-- [ ] L094 Design a Grocery Store System: implement your design in `oo-design/` with tests.
-- [ ] L095 Design a Grocery Store System: read the chapter, list where its design differs from yours and why, and change your code where the book is right.
-- [ ] L096 Topic: the design pattern this design leaned on (1 of 2). Write the version that fails without it, in `design-patterns/`.
-- [ ] L097 Topic (2 of 2). Apply the pattern, with tests.
-- [ ] L098 The real thing: find the same modelling problem in a library you use (the JDK first) at a pinned tag, and note what it does differently and why. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
+- [ ] L094 Design a Grocery Store System: without reading the chapter, write requirements and a class diagram in 45 minutes.
+- [ ] L095 Design a Grocery Store System: implement your design in `oo-design/` with tests.
+- [ ] L096 Design a Grocery Store System: read the chapter, list where its design differs from yours and why, and change your code where the book is right.
+- [ ] L097 Topic: the design pattern this design leaned on (1 of 2). Write the version that fails without it, in `design-patterns/`.
+- [ ] L098 Topic (2 of 2). Apply the pattern, with tests.
+- [ ] L099 The real thing: find the same modelling problem in a library you use (the JDK first) at a pinned tag, and note what it does differently and why. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
 
 ### B8. Design a Tic Tac Toe Game
 
-- [ ] L099 Design a Tic Tac Toe Game: without reading the chapter, write requirements and a class diagram in 45 minutes.
-- [ ] L100 Design a Tic Tac Toe Game: implement your design in `oo-design/` with tests.
-- [ ] L101 Design a Tic Tac Toe Game: read the chapter, list where its design differs from yours and why, and change your code where the book is right.
-- [ ] L102 Topic: the design pattern this design leaned on (1 of 2). Write the version that fails without it, in `design-patterns/`.
-- [ ] L103 Topic (2 of 2). Apply the pattern, with tests.
-- [ ] L104 The real thing: find the same modelling problem in a library you use (the JDK first) at a pinned tag, and note what it does differently and why. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
+- [ ] L100 Design a Tic Tac Toe Game: without reading the chapter, write requirements and a class diagram in 45 minutes.
+- [ ] L101 Design a Tic Tac Toe Game: implement your design in `oo-design/` with tests.
+- [ ] L102 Design a Tic Tac Toe Game: read the chapter, list where its design differs from yours and why, and change your code where the book is right.
+- [ ] L103 Topic: the design pattern this design leaned on (1 of 2). Write the version that fails without it, in `design-patterns/`.
+- [ ] L104 Topic (2 of 2). Apply the pattern, with tests.
+- [ ] L105 The real thing: find the same modelling problem in a library you use (the JDK first) at a pinned tag, and note what it does differently and why. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
 
 ### B9. Design a Blackjack Game
 
-- [ ] L105 Design a Blackjack Game: without reading the chapter, write requirements and a class diagram in 45 minutes.
-- [ ] L106 Design a Blackjack Game: implement your design in `oo-design/` with tests.
-- [ ] L107 Design a Blackjack Game: read the chapter, list where its design differs from yours and why, and change your code where the book is right.
-- [ ] L108 Topic: the design pattern this design leaned on (1 of 2). Write the version that fails without it, in `design-patterns/`.
-- [ ] L109 Topic (2 of 2). Apply the pattern, with tests.
-- [ ] L110 The real thing: find the same modelling problem in a library you use (the JDK first) at a pinned tag, and note what it does differently and why. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
+- [ ] L106 Design a Blackjack Game: without reading the chapter, write requirements and a class diagram in 45 minutes.
+- [ ] L107 Design a Blackjack Game: implement your design in `oo-design/` with tests.
+- [ ] L108 Design a Blackjack Game: read the chapter, list where its design differs from yours and why, and change your code where the book is right.
+- [ ] L109 Topic: the design pattern this design leaned on (1 of 2). Write the version that fails without it, in `design-patterns/`.
+- [ ] L110 Topic (2 of 2). Apply the pattern, with tests.
+- [ ] L111 The real thing: find the same modelling problem in a library you use (the JDK first) at a pinned tag, and note what it does differently and why. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
 
 ### B10. Design a Shipping Locker System
 
-- [ ] L111 Design a Shipping Locker System: without reading the chapter, write requirements and a class diagram in 45 minutes.
-- [ ] L112 Design a Shipping Locker System: implement your design in `oo-design/` with tests.
-- [ ] L113 Design a Shipping Locker System: read the chapter, list where its design differs from yours and why, and change your code where the book is right.
-- [ ] L114 Topic: the design pattern this design leaned on (1 of 2). Write the version that fails without it, in `design-patterns/`.
-- [ ] L115 Topic (2 of 2). Apply the pattern, with tests.
-- [ ] L116 The real thing: find the same modelling problem in a library you use (the JDK first) at a pinned tag, and note what it does differently and why. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
+- [ ] L112 Design a Shipping Locker System: without reading the chapter, write requirements and a class diagram in 45 minutes.
+- [ ] L113 Design a Shipping Locker System: implement your design in `oo-design/` with tests.
+- [ ] L114 Design a Shipping Locker System: read the chapter, list where its design differs from yours and why, and change your code where the book is right.
+- [ ] L115 Topic: the design pattern this design leaned on (1 of 2). Write the version that fails without it, in `design-patterns/`.
+- [ ] L116 Topic (2 of 2). Apply the pattern, with tests.
+- [ ] L117 The real thing: find the same modelling problem in a library you use (the JDK first) at a pinned tag, and note what it does differently and why. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
 
 ### B11. Design an ATM System
 
-- [ ] L117 Design an ATM System: without reading the chapter, write requirements and a class diagram in 45 minutes.
-- [ ] L118 Design an ATM System: implement your design in `oo-design/` with tests.
-- [ ] L119 Design an ATM System: read the chapter, list where its design differs from yours and why, and change your code where the book is right.
-- [ ] L120 Topic: the design pattern this design leaned on (1 of 2). Write the version that fails without it, in `design-patterns/`.
-- [ ] L121 Topic (2 of 2). Apply the pattern, with tests.
-- [ ] L122 The real thing: find the same modelling problem in a library you use (the JDK first) at a pinned tag, and note what it does differently and why. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
+- [ ] L118 Design an ATM System: without reading the chapter, write requirements and a class diagram in 45 minutes.
+- [ ] L119 Design an ATM System: implement your design in `oo-design/` with tests.
+- [ ] L120 Design an ATM System: read the chapter, list where its design differs from yours and why, and change your code where the book is right.
+- [ ] L121 Topic: the design pattern this design leaned on (1 of 2). Write the version that fails without it, in `design-patterns/`.
+- [ ] L122 Topic (2 of 2). Apply the pattern, with tests.
+- [ ] L123 The real thing: find the same modelling problem in a library you use (the JDK first) at a pinned tag, and note what it does differently and why. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
 
 ### B12. Design a Restaurant Management System
 
-- [ ] L123 Design a Restaurant Management System: without reading the chapter, write requirements and a class diagram in 45 minutes.
-- [ ] L124 Design a Restaurant Management System: implement your design in `oo-design/` with tests.
-- [ ] L125 Design a Restaurant Management System: read the chapter, list where its design differs from yours and why, and change your code where the book is right.
-- [ ] L126 Topic: the design pattern this design leaned on (1 of 2). Write the version that fails without it, in `design-patterns/`.
-- [ ] L127 Topic (2 of 2). Apply the pattern, with tests.
-- [ ] L128 The real thing: find the same modelling problem in a library you use (the JDK first) at a pinned tag, and note what it does differently and why. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
+- [ ] L124 Design a Restaurant Management System: without reading the chapter, write requirements and a class diagram in 45 minutes.
+- [ ] L125 Design a Restaurant Management System: implement your design in `oo-design/` with tests.
+- [ ] L126 Design a Restaurant Management System: read the chapter, list where its design differs from yours and why, and change your code where the book is right.
+- [ ] L127 Topic: the design pattern this design leaned on (1 of 2). Write the version that fails without it, in `design-patterns/`.
+- [ ] L128 Topic (2 of 2). Apply the pattern, with tests.
+- [ ] L129 The real thing: find the same modelling problem in a library you use (the JDK first) at a pinned tag, and note what it does differently and why. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
 
 ## Learning and blog, stage C: system design
 
@@ -539,201 +540,201 @@ The component, the open-source system and the tier for each chapter are Claude's
 
 ### C1. Foundations
 
-- [ ] L129 Read "Scale From Zero To Millions Of Users" and write a one-page summary from memory afterwards.
-- [ ] L130 Read "Back-of-the-envelope Estimation" and write a one-page summary from memory afterwards.
-- [ ] L131 Read "A Framework For System Design Interviews" and write a one-page summary from memory afterwards.
+- [ ] L130 Read "Scale From Zero To Millions Of Users" and write a one-page summary from memory afterwards.
+- [ ] L131 Read "Back-of-the-envelope Estimation" and write a one-page summary from memory afterwards.
+- [ ] L132 Read "A Framework For System Design Interviews" and write a one-page summary from memory afterwards.
 
 ### C2. Design A Rate Limiter (full)
 
-- [ ] L132 Design A Rate Limiter: without reading the chapter, work the design in 45 minutes: requirements, estimates, diagram, the two hardest trade-offs.
-- [ ] L133 Design A Rate Limiter: read the chapter, list where it differs from your design and why, and name the one or two hard parts the mini project will build.
-- [ ] L134 Mini project (1 of 2): token bucket and sliding-window counters. Write the version that fails, with the test that shows it.
-- [ ] L135 Mini project (2 of 2). The real one, running the hard part end to end, with tests. Link every structure reused from stage A.
-- [ ] L136 The real thing: read Bucket4j, and a rate limiter built on Redis at a pinned tag. Note what it does that the mini project does not, and which library a team would use.
-- [ ] L137 Cloud: a table of the managed services that fill each box of the design, each checked against its documentation. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
+- [ ] L133 Design A Rate Limiter: without reading the chapter, work the design in 45 minutes: requirements, estimates, diagram, the two hardest trade-offs.
+- [ ] L134 Design A Rate Limiter: read the chapter, list where it differs from your design and why, and name the one or two hard parts the mini project will build.
+- [ ] L135 Mini project (1 of 2): token bucket and sliding-window counters. Write the version that fails, with the test that shows it.
+- [ ] L136 Mini project (2 of 2). The real one, running the hard part end to end, with tests. Link every structure reused from stage A.
+- [ ] L137 The real thing: read Bucket4j, and a rate limiter built on Redis at a pinned tag. Note what it does that the mini project does not, and which library a team would use.
+- [ ] L138 Cloud: a table of the managed services that fill each box of the design, each checked against its documentation. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
 
 ### C3. Design Consistent Hashing (full)
 
-- [ ] L138 Design Consistent Hashing: without reading the chapter, work the design in 45 minutes: requirements, estimates, diagram, the two hardest trade-offs.
-- [ ] L139 Design Consistent Hashing: read the chapter, list where it differs from your design and why, and name the one or two hard parts the mini project will build.
-- [ ] L140 Mini project (1 of 2): a hash ring with virtual nodes. Write the version that fails, with the test that shows it.
-- [ ] L141 Mini project (2 of 2). The real one, running the hard part end to end, with tests. Link every structure reused from stage A.
-- [ ] L142 The real thing: read the token ring in Apache Cassandra at a pinned tag. Note what it does that the mini project does not, and which library a team would use.
-- [ ] L143 Cloud: a table of the managed services that fill each box of the design, each checked against its documentation. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
+- [ ] L139 Design Consistent Hashing: without reading the chapter, work the design in 45 minutes: requirements, estimates, diagram, the two hardest trade-offs.
+- [ ] L140 Design Consistent Hashing: read the chapter, list where it differs from your design and why, and name the one or two hard parts the mini project will build.
+- [ ] L141 Mini project (1 of 2): a hash ring with virtual nodes. Write the version that fails, with the test that shows it.
+- [ ] L142 Mini project (2 of 2). The real one, running the hard part end to end, with tests. Link every structure reused from stage A.
+- [ ] L143 The real thing: read the token ring in Apache Cassandra at a pinned tag. Note what it does that the mini project does not, and which library a team would use.
+- [ ] L144 Cloud: a table of the managed services that fill each box of the design, each checked against its documentation. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
 
 ### C4. Design A Key-value Store (full)
 
-- [ ] L144 Design A Key-value Store: without reading the chapter, work the design in 45 minutes: requirements, estimates, diagram, the two hardest trade-offs.
-- [ ] L145 Design A Key-value Store: read the chapter, list where it differs from your design and why, and name the one or two hard parts the mini project will build.
-- [ ] L146 Mini project (1 of 2): quorum reads and writes with vector clocks. Write the version that fails, with the test that shows it.
-- [ ] L147 Mini project (2 of 2). The real one, running the hard part end to end, with tests. Link every structure reused from stage A.
-- [ ] L148 The real thing: read Apache Cassandra's read and write path at a pinned tag. Note what it does that the mini project does not, and which library a team would use.
-- [ ] L149 Cloud: a table of the managed services that fill each box of the design, each checked against its documentation. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
+- [ ] L145 Design A Key-value Store: without reading the chapter, work the design in 45 minutes: requirements, estimates, diagram, the two hardest trade-offs.
+- [ ] L146 Design A Key-value Store: read the chapter, list where it differs from your design and why, and name the one or two hard parts the mini project will build.
+- [ ] L147 Mini project (1 of 2): quorum reads and writes with vector clocks. Write the version that fails, with the test that shows it.
+- [ ] L148 Mini project (2 of 2). The real one, running the hard part end to end, with tests. Link every structure reused from stage A.
+- [ ] L149 The real thing: read Apache Cassandra's read and write path at a pinned tag. Note what it does that the mini project does not, and which library a team would use.
+- [ ] L150 Cloud: a table of the managed services that fill each box of the design, each checked against its documentation. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
 
 ### C5. Design A Unique ID Generator In Distributed Systems (full)
 
-- [ ] L150 Design A Unique ID Generator In Distributed Systems: without reading the chapter, work the design in 45 minutes: requirements, estimates, diagram, the two hardest trade-offs.
-- [ ] L151 Design A Unique ID Generator In Distributed Systems: read the chapter, list where it differs from your design and why, and name the one or two hard parts the mini project will build.
-- [ ] L152 Mini project (1 of 2): a Snowflake-style identifier. Write the version that fails, with the test that shows it.
-- [ ] L153 Mini project (2 of 2). The real one, running the hard part end to end, with tests. Link every structure reused from stage A.
-- [ ] L154 The real thing: read Twitter's archived Snowflake source, and Sonyflake at a pinned tag. Note what it does that the mini project does not, and which library a team would use.
-- [ ] L155 Cloud: a table of the managed services that fill each box of the design, each checked against its documentation. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
+- [ ] L151 Design A Unique ID Generator In Distributed Systems: without reading the chapter, work the design in 45 minutes: requirements, estimates, diagram, the two hardest trade-offs.
+- [ ] L152 Design A Unique ID Generator In Distributed Systems: read the chapter, list where it differs from your design and why, and name the one or two hard parts the mini project will build.
+- [ ] L153 Mini project (1 of 2): a Snowflake-style identifier. Write the version that fails, with the test that shows it.
+- [ ] L154 Mini project (2 of 2). The real one, running the hard part end to end, with tests. Link every structure reused from stage A.
+- [ ] L155 The real thing: read Twitter's archived Snowflake source, and Sonyflake at a pinned tag. Note what it does that the mini project does not, and which library a team would use.
+- [ ] L156 Cloud: a table of the managed services that fill each box of the design, each checked against its documentation. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
 
 ### C6. Design A URL Shortener (full)
 
-- [ ] L156 Design A URL Shortener: without reading the chapter, work the design in 45 minutes: requirements, estimates, diagram, the two hardest trade-offs.
-- [ ] L157 Design A URL Shortener: read the chapter, list where it differs from your design and why, and name the one or two hard parts the mini project will build.
-- [ ] L158 Mini project (1 of 2): base-62 encoding and collision handling. Write the version that fails, with the test that shows it.
-- [ ] L159 Mini project (2 of 2). The real one, running the hard part end to end, with tests. Link every structure reused from stage A.
-- [ ] L160 The real thing: read the Sqids library, and one open-source shortener at a pinned tag. Note what it does that the mini project does not, and which library a team would use.
-- [ ] L161 Cloud: a table of the managed services that fill each box of the design, each checked against its documentation. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
+- [ ] L157 Design A URL Shortener: without reading the chapter, work the design in 45 minutes: requirements, estimates, diagram, the two hardest trade-offs.
+- [ ] L158 Design A URL Shortener: read the chapter, list where it differs from your design and why, and name the one or two hard parts the mini project will build.
+- [ ] L159 Mini project (1 of 2): base-62 encoding and collision handling. Write the version that fails, with the test that shows it.
+- [ ] L160 Mini project (2 of 2). The real one, running the hard part end to end, with tests. Link every structure reused from stage A.
+- [ ] L161 The real thing: read the Sqids library, and one open-source shortener at a pinned tag. Note what it does that the mini project does not, and which library a team would use.
+- [ ] L162 Cloud: a table of the managed services that fill each box of the design, each checked against its documentation. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
 
 ### C7. Design A Web Crawler
 
-- [ ] L162 Design A Web Crawler: without reading the chapter, work the design in 45 minutes: requirements, estimates, diagram, the two hardest trade-offs.
-- [ ] L163 Design A Web Crawler: read the chapter, list where it differs from your design and why.
-- [ ] L164 Topic: a bloom filter for seen URLs (1 of 2). Write the version that fails.
-- [ ] L165 Topic (2 of 2). The real one, with tests. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
+- [ ] L163 Design A Web Crawler: without reading the chapter, work the design in 45 minutes: requirements, estimates, diagram, the two hardest trade-offs.
+- [ ] L164 Design A Web Crawler: read the chapter, list where it differs from your design and why.
+- [ ] L165 Topic: a bloom filter for seen URLs (1 of 2). Write the version that fails.
+- [ ] L166 Topic (2 of 2). The real one, with tests. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
 
 ### C8. Design A Notification System
 
-- [ ] L166 Design A Notification System: without reading the chapter, work the design in 45 minutes: requirements, estimates, diagram, the two hardest trade-offs.
-- [ ] L167 Design A Notification System: read the chapter, list where it differs from your design and why.
-- [ ] L168 Topic: retry with backoff and de-duplication (1 of 2). Write the version that fails.
-- [ ] L169 Topic (2 of 2). The real one, with tests. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
+- [ ] L167 Design A Notification System: without reading the chapter, work the design in 45 minutes: requirements, estimates, diagram, the two hardest trade-offs.
+- [ ] L168 Design A Notification System: read the chapter, list where it differs from your design and why.
+- [ ] L169 Topic: retry with backoff and de-duplication (1 of 2). Write the version that fails.
+- [ ] L170 Topic (2 of 2). The real one, with tests. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
 
 ### C9. Design A News Feed System (full)
 
-- [ ] L170 Design A News Feed System: without reading the chapter, work the design in 45 minutes: requirements, estimates, diagram, the two hardest trade-offs.
-- [ ] L171 Design A News Feed System: read the chapter, list where it differs from your design and why, and name the one or two hard parts the mini project will build.
-- [ ] L172 Mini project (1 of 2): fan-out on write against fan-out on read. Write the version that fails, with the test that shows it.
-- [ ] L173 Mini project (2 of 2). The real one, running the hard part end to end, with tests. Link every structure reused from stage A.
-- [ ] L174 The real thing: read Mastodon's feed manager at a pinned tag. Note what it does that the mini project does not, and which library a team would use.
-- [ ] L175 Cloud: a table of the managed services that fill each box of the design, each checked against its documentation. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
+- [ ] L171 Design A News Feed System: without reading the chapter, work the design in 45 minutes: requirements, estimates, diagram, the two hardest trade-offs.
+- [ ] L172 Design A News Feed System: read the chapter, list where it differs from your design and why, and name the one or two hard parts the mini project will build.
+- [ ] L173 Mini project (1 of 2): fan-out on write against fan-out on read. Write the version that fails, with the test that shows it.
+- [ ] L174 Mini project (2 of 2). The real one, running the hard part end to end, with tests. Link every structure reused from stage A.
+- [ ] L175 The real thing: read Mastodon's feed manager at a pinned tag. Note what it does that the mini project does not, and which library a team would use.
+- [ ] L176 Cloud: a table of the managed services that fill each box of the design, each checked against its documentation. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
 
 ### C10. Design A Chat System
 
-- [ ] L176 Design A Chat System: without reading the chapter, work the design in 45 minutes: requirements, estimates, diagram, the two hardest trade-offs.
-- [ ] L177 Design A Chat System: read the chapter, list where it differs from your design and why.
-- [ ] L178 Topic: message ordering and delivery acknowledgements (1 of 2). Write the version that fails.
-- [ ] L179 Topic (2 of 2). The real one, with tests. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
+- [ ] L177 Design A Chat System: without reading the chapter, work the design in 45 minutes: requirements, estimates, diagram, the two hardest trade-offs.
+- [ ] L178 Design A Chat System: read the chapter, list where it differs from your design and why.
+- [ ] L179 Topic: message ordering and delivery acknowledgements (1 of 2). Write the version that fails.
+- [ ] L180 Topic (2 of 2). The real one, with tests. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
 
 ### C11. Design A Search Autocomplete System (full)
 
-- [ ] L180 Design A Search Autocomplete System: without reading the chapter, work the design in 45 minutes: requirements, estimates, diagram, the two hardest trade-offs.
-- [ ] L181 Design A Search Autocomplete System: read the chapter, list where it differs from your design and why, and name the one or two hard parts the mini project will build.
-- [ ] L182 Mini project (1 of 2): a trie with top-k cached per node. Write the version that fails, with the test that shows it.
-- [ ] L183 Mini project (2 of 2). The real one, running the hard part end to end, with tests. Link every structure reused from stage A.
-- [ ] L184 The real thing: read Lucene's suggesters, which the weekend plan also reads at a pinned tag. Note what it does that the mini project does not, and which library a team would use.
-- [ ] L185 Cloud: a table of the managed services that fill each box of the design, each checked against its documentation. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
+- [ ] L181 Design A Search Autocomplete System: without reading the chapter, work the design in 45 minutes: requirements, estimates, diagram, the two hardest trade-offs.
+- [ ] L182 Design A Search Autocomplete System: read the chapter, list where it differs from your design and why, and name the one or two hard parts the mini project will build.
+- [ ] L183 Mini project (1 of 2): a trie with top-k cached per node. Write the version that fails, with the test that shows it.
+- [ ] L184 Mini project (2 of 2). The real one, running the hard part end to end, with tests. Link every structure reused from stage A.
+- [ ] L185 The real thing: read Lucene's suggesters, which the weekend plan also reads at a pinned tag. Note what it does that the mini project does not, and which library a team would use.
+- [ ] L186 Cloud: a table of the managed services that fill each box of the design, each checked against its documentation. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
 
 ### C12. Design YouTube
 
-- [ ] L186 Design YouTube: without reading the chapter, work the design in 45 minutes: requirements, estimates, diagram, the two hardest trade-offs.
-- [ ] L187 Design YouTube: read the chapter, list where it differs from your design and why.
-- [ ] L188 Topic: chunked upload and resumable transfer (1 of 2). Write the version that fails.
-- [ ] L189 Topic (2 of 2). The real one, with tests. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
+- [ ] L187 Design YouTube: without reading the chapter, work the design in 45 minutes: requirements, estimates, diagram, the two hardest trade-offs.
+- [ ] L188 Design YouTube: read the chapter, list where it differs from your design and why.
+- [ ] L189 Topic: chunked upload and resumable transfer (1 of 2). Write the version that fails.
+- [ ] L190 Topic (2 of 2). The real one, with tests. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
 
 ### C13. Design Google Drive
 
-- [ ] L190 Design Google Drive: without reading the chapter, work the design in 45 minutes: requirements, estimates, diagram, the two hardest trade-offs.
-- [ ] L191 Design Google Drive: read the chapter, list where it differs from your design and why.
-- [ ] L192 Topic: block-level delta sync (1 of 2). Write the version that fails.
-- [ ] L193 Topic (2 of 2). The real one, with tests. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
+- [ ] L191 Design Google Drive: without reading the chapter, work the design in 45 minutes: requirements, estimates, diagram, the two hardest trade-offs.
+- [ ] L192 Design Google Drive: read the chapter, list where it differs from your design and why.
+- [ ] L193 Topic: block-level delta sync (1 of 2). Write the version that fails.
+- [ ] L194 Topic (2 of 2). The real one, with tests. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
 
 ### C14. Proximity Service
 
-- [ ] L194 Proximity Service: without reading the chapter, work the design in 45 minutes: requirements, estimates, diagram, the two hardest trade-offs.
-- [ ] L195 Proximity Service: read the chapter, list where it differs from your design and why.
-- [ ] L196 Topic: geohash and quadtree (1 of 2). Write the version that fails.
-- [ ] L197 Topic (2 of 2). The real one, with tests. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
+- [ ] L195 Proximity Service: without reading the chapter, work the design in 45 minutes: requirements, estimates, diagram, the two hardest trade-offs.
+- [ ] L196 Proximity Service: read the chapter, list where it differs from your design and why.
+- [ ] L197 Topic: geohash and quadtree (1 of 2). Write the version that fails.
+- [ ] L198 Topic (2 of 2). The real one, with tests. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
 
 ### C15. Nearby Friends
 
-- [ ] L198 Nearby Friends: without reading the chapter, work the design in 45 minutes: requirements, estimates, diagram, the two hardest trade-offs.
-- [ ] L199 Nearby Friends: read the chapter, list where it differs from your design and why.
-- [ ] L200 Topic: publish and subscribe channels (1 of 2). Write the version that fails.
-- [ ] L201 Topic (2 of 2). The real one, with tests. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
+- [ ] L199 Nearby Friends: without reading the chapter, work the design in 45 minutes: requirements, estimates, diagram, the two hardest trade-offs.
+- [ ] L200 Nearby Friends: read the chapter, list where it differs from your design and why.
+- [ ] L201 Topic: publish and subscribe channels (1 of 2). Write the version that fails.
+- [ ] L202 Topic (2 of 2). The real one, with tests. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
 
 ### C16. Google Maps
 
-- [ ] L202 Google Maps: without reading the chapter, work the design in 45 minutes: requirements, estimates, diagram, the two hardest trade-offs.
-- [ ] L203 Google Maps: read the chapter, list where it differs from your design and why.
-- [ ] L204 Topic: A* over a road graph (1 of 2). Write the version that fails.
-- [ ] L205 Topic (2 of 2). The real one, with tests. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
+- [ ] L203 Google Maps: without reading the chapter, work the design in 45 minutes: requirements, estimates, diagram, the two hardest trade-offs.
+- [ ] L204 Google Maps: read the chapter, list where it differs from your design and why.
+- [ ] L205 Topic: A* over a road graph (1 of 2). Write the version that fails.
+- [ ] L206 Topic (2 of 2). The real one, with tests. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
 
 ### C17. Distributed Message Queue (full)
 
-- [ ] L206 Distributed Message Queue: without reading the chapter, work the design in 45 minutes: requirements, estimates, diagram, the two hardest trade-offs.
-- [ ] L207 Distributed Message Queue: read the chapter, list where it differs from your design and why, and name the one or two hard parts the mini project will build.
-- [ ] L208 Mini project (1 of 2): an append-only log with offsets. Write the version that fails, with the test that shows it.
-- [ ] L209 Mini project (2 of 2). The real one, running the hard part end to end, with tests. Link every structure reused from stage A.
-- [ ] L210 The real thing: read the log segments in Apache Kafka at a pinned tag. Note what it does that the mini project does not, and which library a team would use.
-- [ ] L211 Cloud: a table of the managed services that fill each box of the design, each checked against its documentation. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
+- [ ] L207 Distributed Message Queue: without reading the chapter, work the design in 45 minutes: requirements, estimates, diagram, the two hardest trade-offs.
+- [ ] L208 Distributed Message Queue: read the chapter, list where it differs from your design and why, and name the one or two hard parts the mini project will build.
+- [ ] L209 Mini project (1 of 2): an append-only log with offsets. Write the version that fails, with the test that shows it.
+- [ ] L210 Mini project (2 of 2). The real one, running the hard part end to end, with tests. Link every structure reused from stage A.
+- [ ] L211 The real thing: read the log segments in Apache Kafka at a pinned tag. Note what it does that the mini project does not, and which library a team would use.
+- [ ] L212 Cloud: a table of the managed services that fill each box of the design, each checked against its documentation. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
 
 ### C18. Metrics Monitoring and Alerting System
 
-- [ ] L212 Metrics Monitoring and Alerting System: without reading the chapter, work the design in 45 minutes: requirements, estimates, diagram, the two hardest trade-offs.
-- [ ] L213 Metrics Monitoring and Alerting System: read the chapter, list where it differs from your design and why.
-- [ ] L214 Topic: time-series storage and downsampling (1 of 2). Write the version that fails.
-- [ ] L215 Topic (2 of 2). The real one, with tests. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
+- [ ] L213 Metrics Monitoring and Alerting System: without reading the chapter, work the design in 45 minutes: requirements, estimates, diagram, the two hardest trade-offs.
+- [ ] L214 Metrics Monitoring and Alerting System: read the chapter, list where it differs from your design and why.
+- [ ] L215 Topic: time-series storage and downsampling (1 of 2). Write the version that fails.
+- [ ] L216 Topic (2 of 2). The real one, with tests. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
 
 ### C19. Ad Click Event Aggregation
 
-- [ ] L216 Ad Click Event Aggregation: without reading the chapter, work the design in 45 minutes: requirements, estimates, diagram, the two hardest trade-offs.
-- [ ] L217 Ad Click Event Aggregation: read the chapter, list where it differs from your design and why.
-- [ ] L218 Topic: windowed stream aggregation (1 of 2). Write the version that fails.
-- [ ] L219 Topic (2 of 2). The real one, with tests. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
+- [ ] L217 Ad Click Event Aggregation: without reading the chapter, work the design in 45 minutes: requirements, estimates, diagram, the two hardest trade-offs.
+- [ ] L218 Ad Click Event Aggregation: read the chapter, list where it differs from your design and why.
+- [ ] L219 Topic: windowed stream aggregation (1 of 2). Write the version that fails.
+- [ ] L220 Topic (2 of 2). The real one, with tests. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
 
 ### C20. Hotel Reservation System
 
-- [ ] L220 Hotel Reservation System: without reading the chapter, work the design in 45 minutes: requirements, estimates, diagram, the two hardest trade-offs.
-- [ ] L221 Hotel Reservation System: read the chapter, list where it differs from your design and why.
-- [ ] L222 Topic: optimistic locking against double booking (1 of 2). Write the version that fails.
-- [ ] L223 Topic (2 of 2). The real one, with tests. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
+- [ ] L221 Hotel Reservation System: without reading the chapter, work the design in 45 minutes: requirements, estimates, diagram, the two hardest trade-offs.
+- [ ] L222 Hotel Reservation System: read the chapter, list where it differs from your design and why.
+- [ ] L223 Topic: optimistic locking against double booking (1 of 2). Write the version that fails.
+- [ ] L224 Topic (2 of 2). The real one, with tests. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
 
 ### C21. Distributed Email Service
 
-- [ ] L224 Distributed Email Service: without reading the chapter, work the design in 45 minutes: requirements, estimates, diagram, the two hardest trade-offs.
-- [ ] L225 Distributed Email Service: read the chapter, list where it differs from your design and why.
-- [ ] L226 Topic: an inverted index for mail search (1 of 2). Write the version that fails.
-- [ ] L227 Topic (2 of 2). The real one, with tests. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
+- [ ] L225 Distributed Email Service: without reading the chapter, work the design in 45 minutes: requirements, estimates, diagram, the two hardest trade-offs.
+- [ ] L226 Distributed Email Service: read the chapter, list where it differs from your design and why.
+- [ ] L227 Topic: an inverted index for mail search (1 of 2). Write the version that fails.
+- [ ] L228 Topic (2 of 2). The real one, with tests. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
 
 ### C22. S3-like Object Storage
 
-- [ ] L228 S3-like Object Storage: without reading the chapter, work the design in 45 minutes: requirements, estimates, diagram, the two hardest trade-offs.
-- [ ] L229 S3-like Object Storage: read the chapter, list where it differs from your design and why.
-- [ ] L230 Topic: erasure coding against replication (1 of 2). Write the version that fails.
-- [ ] L231 Topic (2 of 2). The real one, with tests. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
+- [ ] L229 S3-like Object Storage: without reading the chapter, work the design in 45 minutes: requirements, estimates, diagram, the two hardest trade-offs.
+- [ ] L230 S3-like Object Storage: read the chapter, list where it differs from your design and why.
+- [ ] L231 Topic: erasure coding against replication (1 of 2). Write the version that fails.
+- [ ] L232 Topic (2 of 2). The real one, with tests. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
 
 ### C23. Real-time Gaming Leaderboard (full)
 
-- [ ] L232 Real-time Gaming Leaderboard: without reading the chapter, work the design in 45 minutes: requirements, estimates, diagram, the two hardest trade-offs.
-- [ ] L233 Real-time Gaming Leaderboard: read the chapter, list where it differs from your design and why, and name the one or two hard parts the mini project will build.
-- [ ] L234 Mini project (1 of 2): a skip list as a sorted set. Write the version that fails, with the test that shows it.
-- [ ] L235 Mini project (2 of 2). The real one, running the hard part end to end, with tests. Link every structure reused from stage A.
-- [ ] L236 The real thing: read the sorted set in Redis at a pinned tag. Note what it does that the mini project does not, and which library a team would use.
-- [ ] L237 Cloud: a table of the managed services that fill each box of the design, each checked against its documentation. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
+- [ ] L233 Real-time Gaming Leaderboard: without reading the chapter, work the design in 45 minutes: requirements, estimates, diagram, the two hardest trade-offs.
+- [ ] L234 Real-time Gaming Leaderboard: read the chapter, list where it differs from your design and why, and name the one or two hard parts the mini project will build.
+- [ ] L235 Mini project (1 of 2): a skip list as a sorted set. Write the version that fails, with the test that shows it.
+- [ ] L236 Mini project (2 of 2). The real one, running the hard part end to end, with tests. Link every structure reused from stage A.
+- [ ] L237 The real thing: read the sorted set in Redis at a pinned tag. Note what it does that the mini project does not, and which library a team would use.
+- [ ] L238 Cloud: a table of the managed services that fill each box of the design, each checked against its documentation. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
 
 ### C24. Payment System (full)
 
-- [ ] L238 Payment System: without reading the chapter, work the design in 45 minutes: requirements, estimates, diagram, the two hardest trade-offs.
-- [ ] L239 Payment System: read the chapter, list where it differs from your design and why, and name the one or two hard parts the mini project will build.
-- [ ] L240 Mini project (1 of 2): idempotency keys and a double-entry ledger. Write the version that fails, with the test that shows it.
-- [ ] L241 Mini project (2 of 2). The real one, running the hard part end to end, with tests. Link every structure reused from stage A.
-- [ ] L242 The real thing: read the ledger in TigerBeetle at a pinned tag. Note what it does that the mini project does not, and which library a team would use.
-- [ ] L243 Cloud: a table of the managed services that fill each box of the design, each checked against its documentation. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
+- [ ] L239 Payment System: without reading the chapter, work the design in 45 minutes: requirements, estimates, diagram, the two hardest trade-offs.
+- [ ] L240 Payment System: read the chapter, list where it differs from your design and why, and name the one or two hard parts the mini project will build.
+- [ ] L241 Mini project (1 of 2): idempotency keys and a double-entry ledger. Write the version that fails, with the test that shows it.
+- [ ] L242 Mini project (2 of 2). The real one, running the hard part end to end, with tests. Link every structure reused from stage A.
+- [ ] L243 The real thing: read the ledger in TigerBeetle at a pinned tag. Note what it does that the mini project does not, and which library a team would use.
+- [ ] L244 Cloud: a table of the managed services that fill each box of the design, each checked against its documentation. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
 
 ### C25. Digital Wallet
 
-- [ ] L244 Digital Wallet: without reading the chapter, work the design in 45 minutes: requirements, estimates, diagram, the two hardest trade-offs.
-- [ ] L245 Digital Wallet: read the chapter, list where it differs from your design and why.
-- [ ] L246 Topic: sagas against two-phase commit (1 of 2). Write the version that fails.
-- [ ] L247 Topic (2 of 2). The real one, with tests. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
+- [ ] L245 Digital Wallet: without reading the chapter, work the design in 45 minutes: requirements, estimates, diagram, the two hardest trade-offs.
+- [ ] L246 Digital Wallet: read the chapter, list where it differs from your design and why.
+- [ ] L247 Topic: sagas against two-phase commit (1 of 2). Write the version that fails.
+- [ ] L248 Topic (2 of 2). The real one, with tests. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
 
 ### C26. Stock Exchange
 
-- [ ] L248 Stock Exchange: without reading the chapter, work the design in 45 minutes: requirements, estimates, diagram, the two hardest trade-offs.
-- [ ] L249 Stock Exchange: read the chapter, list where it differs from your design and why.
-- [ ] L250 Topic: an order book and matching engine (1 of 2). Write the version that fails.
-- [ ] L251 Topic (2 of 2). The real one, with tests. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
+- [ ] L249 Stock Exchange: without reading the chapter, work the design in 45 minutes: requirements, estimates, diagram, the two hardest trade-offs.
+- [ ] L250 Stock Exchange: read the chapter, list where it differs from your design and why.
+- [ ] L251 Topic: an order book and matching engine (1 of 2). Write the version that fails.
+- [ ] L252 Topic (2 of 2). The real one, with tests. Read Claude's article draft against your `NOTES.md`, correct it, and publish if the gates pass.
