@@ -34,7 +34,7 @@ Two lists run side by side, one hour a day each.
 
 | Stage | What an hour is | Items |
 |---|---|---|
-| A | The data structure or algorithm behind each coding chapter, built here and written up | 60 |
+| A | The data structure or algorithm behind each coding chapter, built here and written up | 61 |
 | B | Object-oriented design: each design attempted before its chapter is read, implemented in `oo-design/`, compared with the book; then the pattern it leaned on in `design-patterns/`, and the same problem found in a real library | 68 |
 | C | System design, in two tiers. Ten chapters in full: design cold, compare with the chapter, a mini project, the same part read in an open-source system, and the cloud services that would fill each box. Fifteen lighter: design cold, compare, and the key component built here | 123 |
 
