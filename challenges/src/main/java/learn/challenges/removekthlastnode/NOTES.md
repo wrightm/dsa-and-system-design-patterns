@@ -84,6 +84,21 @@ What changed, by Claude at his request:
 - `removeKthLastNodeN` now starts with "if `k` is zero or less, return the head".
 - The `trailing.next == null` check is removed. Why it was dead: for `k` from 1 to `n - 1` the trailer stops at index `n - k - 1`, which is at most `n - 2`, so it always has a next node; `k = n` and `k > n` have already returned.
 
+### 2026-12-06: what about my weekend plan can we read the PR
+
+Follow-up the same day, after Claude took "the PR" to mean an upstream pull request: "I was more meaning the PR for" the course's lesson page for this problem. So: read the course's own write-up and compare it with his two versions. A wrong turn worth keeping: "PR" here meant the course's page, not a pull request.
+
+Claude read the page in the browser and described it in its own words; none of its text, picture or code is copied here.
+
+How the course does it, against his:
+
+- It names the count-first idea as the naive one and gives the same step count he had to correct, `n - k - 1`, to stand on the node before. His first version is that idea.
+- Its main version is the leader and trailer with a gap of `k`, as in the page's stick picture here. The difference from his is the head case. The course puts an extra node in front of the head and starts both pointers on it, so the head has a node before it like every other node and needs no check. His version starts both on the head and uses the counter (`count == k`) to spot the head case afterwards.
+- Traced by hand with `[6, 1]`, `k = 2`, the case that failed for him: extra node `D → 6 → 1`. The leader takes 2 steps and is on 1, the last node, so the both-move loop never runs. The trailer is still on `D`. Unlink the node after `D`: 6 goes. Return what `D` points at: 1. Right, with no special case.
+- For `k` larger than the length it returns the list unchanged, which is the choice already made here. It has no check for `k` of zero or less.
+- By reading, not run: its head start does not check for the end of the list on each step, so the "larger than the length" check only catches `k` exactly one more than the length; a larger `k` would step past null before the check.
+- It gives O(n) time and O(1) space, as here.
+
 ## Loose ends
 
 <!-- Things still not understood, claims not yet verified, ideas for the article. -->
@@ -95,5 +110,7 @@ What changed, by Claude at his request:
 - Whether the course's site accepted either version is not recorded. The last result seen was 4 of 9 for the attempt before the `count == k` line. The "Solved" date is the day the tests here passed.
 - The tests are Claude's: fifteen cases against the public method and both versions, one of which runs every `k` for every length from 1 to 8.
 - "About 2n pointer moves for both" is counted by hand, not measured.
-- "Return the list unchanged" for a `k` that names no node is a choice made here on 2026-12-06. The course's page does not say what it expects, and the site's tests were not run against it.
+- "Return the list unchanged" for a `k` that names no node is a choice made here on 2026-12-06. The course's own write-up does the same for `k` larger than the length and says nothing on `k` of zero or less. The site's tests were not run against this version.
+- The claim that the course's version fails for `k` two or more past the length is from reading its code, not from running it.
+- The dummy-node version is not written or tested in this repo. It would be a third version for the tests if Michael writes it.
 - The `k <= 0` guard and its comment in `removeKthLastNodeN`, and the removal of the `trailing.next == null` check, are Claude's edits at Michael's request ("lets fix").
