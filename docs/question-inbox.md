@@ -119,3 +119,26 @@ Read on 2026-11-29. Yes, P010 in stage 0 covers this from the projects' own page
 Lucene (Apache): user, contributor, committer (write access; invited by the project management committee after sustained work), PMC member (a committer elected to the committee, which votes on releases and new committers), and the PMC chair. There is no role called maintainer; committer is the equivalent. The [who we are](https://lucene.apache.org/whoweare.html) page lists about 102 committers, about 66 of them also on the committee; the count was made by a tool reading the page and is approximate. No Lucene-specific written criteria were found.
 
 OpenSearch: public (anyone), member (sustained activity plus one maintainer as sponsor; gives triage rights), maintainer (per repository; nominated by an existing maintainer, at least three votes in favour and no veto over a week), emeritus. Sources: the [contribution ladder](https://github.com/opensearch-project/technical-steering/blob/main/policies/CONTRIBUTION_LADDER.md) and [RESPONSIBILITIES.md](https://github.com/opensearch-project/technical-steering/blob/main/policies/RESPONSIBILITIES.md). Current maintainers counted from each `MAINTAINERS.md`: OpenSearch core 38, `neural-search` 17, `k-NN` 11.
+
+### 2026-12-06: I have forked lucuene how can I make it easy to change to java 25 from the command line when I need it
+
+Follow-up straight after: "or any version".
+
+Asked while starting P001. Checked on his machine the same day: SDKMAN 5.19.0 is installed with Temurin 17.0.0, 17.0.15, Corretto 17.0.17 and, since 17 November, Temurin `25.0.5.1+2-tem`; `current` had been pointed at the 25 that evening, so new shells already start on 25.
+
+The answer, all SDKMAN commands:
+
+- `sdk use java <identifier>` changes the version for the shell it is typed in and nothing else.
+- `sdk default java <identifier>` changes what every new shell starts with.
+- `sdk current java` says which one is active; `sdk list java` shows what is installed and what can be installed, with the identifiers.
+- For a project that always needs one version: `sdk env init` in its folder writes a `.sdkmanrc` holding the current version, and `sdk env` there switches to it. With `sdkman_auto_env=true` in `~/.sdkman/etc/config` (it is `false` on his machine) the switch happens on `cd` into the folder and is undone on leaving.
+
+Not run: `sdk env` and the auto switch were described from SDKMAN's documentation as Claude remembers it, not tried here. This repo does not depend on the shell's Java: Gradle's toolchain fetches its own JDK 25.
+
+### 2026-12-06: Can you put together a reading list of codebase, articles and general docs https://lucene.apache.org/ so I can get up to speed with the repo, high level architecture and concepts. Not sure if you have put this into the plan?
+
+Asked with a change of mind in the same message: "I will use this repo to store learnings and the other repo and session just to execute PRs and look at code." (Before that he had asked for a prompt to work from in a session in the Lucene clone.)
+
+It was not in the plan. P002 to P005 say what to study and what to do with the code, but name no pages or files to read. Claude wrote [the Lucene reading list](../search/notes/lucene-reading.md), six parts in the order of the Study items, and linked it from stage 0 of the weekend plan.
+
+How it was checked: each source file against the `releases/lucene/10.6.0` tag in his clone; each of the 55 web links by requesting it. Two things came out of the checking. The 10.6.0 Javadoc was not on the site, so the Javadoc links go to 10.5.2. And `AI_POLICY.md` is not in the 10.6.0 tag, so that one link goes to `main`. The textbook's site and the nightly benchmark charts could not be reached and are named in the list without links. The descriptions of the articles are from Claude's memory, which the list says at its top.
