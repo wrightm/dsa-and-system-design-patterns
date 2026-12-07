@@ -161,3 +161,7 @@ All 59 web links were requested again and answered. Then each description was ch
 Still not reachable: the textbook's own site. Its chapter titles were checked on the Internet Archive instead.
 
 "Now what": P001 has two parts left, one test class run on its own and the `dev` list subscription. It is ticked when both are done.
+
+### 2026-12-06: for 2. can you give me the steps to copy
+
+"2" was the `dev` list subscription in P001. The steps: send an empty email to `dev-subscribe@lucene.apache.org` from the address that should receive the list, reply to the confirmation email that comes back, and wait for the welcome message. The address is from Lucene's mailing lists page; the confirm-then-welcome sequence is how Apache lists have worked in Claude's experience and was not checked on the day.
