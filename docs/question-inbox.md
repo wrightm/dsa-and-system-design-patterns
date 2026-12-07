@@ -142,3 +142,22 @@ Asked with a change of mind in the same message: "I will use this repo to store 
 It was not in the plan. P002 to P005 say what to study and what to do with the code, but name no pages or files to read. Claude wrote [the Lucene reading list](../search/notes/lucene-reading.md), six parts in the order of the Study items, and linked it from stage 0 of the weekend plan.
 
 How it was checked: each source file against the `releases/lucene/10.6.0` tag in his clone; each of the 55 web links by requesting it. Two things came out of the checking. The 10.6.0 Javadoc was not on the site, so the Javadoc links go to 10.5.2. And `AI_POLICY.md` is not in the 10.6.0 tag, so that one link goes to `main`. The textbook's site and the nightly benchmark charts could not be reached and are named in the list without links. The descriptions of the articles are from Claude's memory, which the list says at its top.
+
+### 2026-12-06: can you make sure all links are valid and fact checked. ./gradlew check has successfully ran. now what?
+
+Asked about the reading list above, after Claude had said its article descriptions were from memory.
+
+All 59 web links were requested again and answered. Then each description was checked against its source: the files and guides at the `releases/lucene/10.6.0` tag in his clone, and the articles by downloading and reading them. Eight entries were wrong or loose and were corrected:
+
+- The near-real-time article was described as explaining why a reader sees documents before a commit. It says that in its opening and is otherwise a performance test.
+- The finite state transducer article was described as "how the term dictionary finds a term". It is about what a transducer is and where Lucene could use one.
+- The query parser was said to be what "the demo's search box" accepts. The demo has no search box: `SearchFiles` reads queries from a prompt.
+- The "developer resources" page was described as where the work is discussed. It is where the source and nightly builds are; the mailing lists page is the other one.
+- The Apache contributors page is about a first contribution. The path to committer is on a different page, the contributor ladder, now linked.
+- `Lucene99HnswVectorsFormat` describes the graph files only. The vectors' own file is described in `Lucene99FlatVectorsFormat`, and the quantised format is a third class. All three are now listed.
+- The merges article was written before `TieredMergePolicy` was the default, and the codec article counts 9 formats where the code now has 11. Both now say so, and every article has its year.
+- The nightly benchmarks address that would not resolve earlier now answers, and is the one Lucene's own `CONTRIBUTING.md` links, so it is in the list.
+
+Still not reachable: the textbook's own site. Its chapter titles were checked on the Internet Archive instead.
+
+"Now what": P001 has two parts left, one test class run on its own and the `dev` list subscription. It is ticked when both are done.
