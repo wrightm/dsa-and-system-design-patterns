@@ -98,6 +98,25 @@ class RemoveKthLastNodeTest {
 
   @ParameterizedTest
   @MethodSource("versions")
+  void kOfZeroChangesNothing(BiFunction<ListNode<Integer>, Integer, ListNode<Integer>> remove) {
+    assertThat(values(remove.apply(list(6, 1, 9), 0))).containsExactly(6, 1, 9);
+  }
+
+  @ParameterizedTest
+  @MethodSource("versions")
+  void aNegativeKChangesNothing(BiFunction<ListNode<Integer>, Integer, ListNode<Integer>> remove) {
+    assertThat(values(remove.apply(list(6, 1, 9), -1))).containsExactly(6, 1, 9);
+  }
+
+  @ParameterizedTest
+  @MethodSource("versions")
+  void kOfZeroOnAnEmptyListStaysEmpty(
+      BiFunction<ListNode<Integer>, Integer, ListNode<Integer>> remove) {
+    assertThat(remove.apply(null, 0)).isNull();
+  }
+
+  @ParameterizedTest
+  @MethodSource("versions")
   void anEmptyListStaysEmpty(BiFunction<ListNode<Integer>, Integer, ListNode<Integer>> remove) {
     assertThat(remove.apply(null, 1)).isNull();
   }

@@ -49,6 +49,11 @@ public class RemoveKthLastNode {
 
   public ListNode<Integer> removeKthLastNodeN(ListNode<Integer> head, int k) {
 
+    // k has to be at least 1: the last node is k = 1
+    if (k <= 0) {
+      return head;
+    }
+
     ListNode<Integer> trailing = head;
     ListNode<Integer> leader = head;
 
@@ -71,11 +76,6 @@ public class RemoveKthLastNode {
     if (k > count) {
       return head;
     }
-
-    if (trailing.next == null) {
-      return null;
-    }
-
     trailing.next = trailing.next.next;
 
     return head;

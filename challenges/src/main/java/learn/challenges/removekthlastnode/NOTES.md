@@ -72,6 +72,18 @@ Checked outside the repo before saying it: his loop with that one change, agains
 
 Follow-up, 2026-12-06: he pasted two finished versions with no message, `removeKthLastNode2n` (count the length, then walk with the node before carried along) and `removeKthLastNodeN` (his one-loop leader and trailer with the `count == k` line, plus a `k > count` check of his own). Both pass all twelve cases here, 36 tests with the public method.
 
+### 2026-12-06: lets fix [k = 0 and the dead check] can you read the example to understand the constraints
+
+He quoted the two points from the hand-over: `k = 0` unhandled with the two versions disagreeing, and the `trailing.next == null` check that looked dead.
+
+Claude read the course's page in the browser. Its one constraint is that the list has at least one node. It says nothing about `k`, and the example is a picture that the page text does not carry, so it was not read. So the page does not settle `k` of zero or less; the choice made here is to return the list unchanged, the same as for `k` larger than the length.
+
+What changed, by Claude at his request:
+
+- Three tests first: `k = 0`, `k = -1`, and `k = 0` on an empty list. Six of the nine runs failed, all in the leader and trailer version (and the public method that calls it): `k = 0` returned `null` for a three-node list, and the other two threw `NullPointerException`. So the earlier claim "by reading" was right for `k = 0` and the count-first version already passed all three.
+- `removeKthLastNodeN` now starts with "if `k` is zero or less, return the head".
+- The `trailing.next == null` check is removed. Why it was dead: for `k` from 1 to `n - 1` the trailer stops at index `n - k - 1`, which is at most `n - 2`, so it always has a next node; `k = n` and `k > n` have already returned.
+
 ## Loose ends
 
 <!-- Things still not understood, claims not yet verified, ideas for the article. -->
@@ -81,7 +93,7 @@ Follow-up, 2026-12-06: he pasted two finished versions with no message, `removeK
 - The public method `remove_kth_last_node` is Claude's line: the name and signature are from his first paste, and it calls `removeKthLastNodeN`. Which version he submitted is not recorded.
 - `ListNode` is imported from the Linked List Reversal package, so the two challenges share it. A shared home for it would be cleaner once a third problem needs it.
 - Whether the course's site accepted either version is not recorded. The last result seen was 4 of 9 for the attempt before the `count == k` line. The "Solved" date is the day the tests here passed.
-- `k = 0`: the two versions disagree (unchanged list against `null` for a non-empty list), and the leader and trailer version throws on an empty list with `k = 0` and on a negative `k`. Worked out by reading, not run. Whether the course allows such a `k` is not checked.
-- In `removeKthLastNodeN` the `trailing.next == null` check looks unreachable for `k` of 1 or more, now that `count == k` handles the single node. By reading, not proved; removing it is Michael's call.
-- The tests are Claude's: twelve cases against the public method and both versions, one of which runs every `k` for every length from 1 to 8.
+- The tests are Claude's: fifteen cases against the public method and both versions, one of which runs every `k` for every length from 1 to 8.
 - "About 2n pointer moves for both" is counted by hand, not measured.
+- "Return the list unchanged" for a `k` that names no node is a choice made here on 2026-12-06. The course's page does not say what it expects, and the site's tests were not run against it.
+- The `k <= 0` guard and its comment in `removeKthLastNodeN`, and the removal of the `trailing.next == null` check, are Claude's edits at Michael's request ("lets fix").

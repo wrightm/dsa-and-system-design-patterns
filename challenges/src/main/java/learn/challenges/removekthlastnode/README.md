@@ -28,7 +28,7 @@ after:     6  →  1  →  9  ───────→  8  →  null
 
 Counting from the end is the whole difficulty. A singly linked list can only be walked forwards, and it does not know its own length, so "2nd from the end" cannot be looked up.
 
-Things to ask about: `k` equal to the length (the head is removed, so the answer is a different first node), a single node (the answer is an empty list), `k` larger than the length, an empty list, and `k` of zero or less.
+Things to ask about: `k` equal to the length (the head is removed, so the answer is a different first node), a single node (the answer is an empty list), `k` larger than the length, an empty list, and `k` of zero or less. The course's page says only that the list has at least one node.
 
 ## The signal
 
@@ -122,9 +122,9 @@ That is how the head case shows itself, and it needs its own answer, because the
 
 The method with the course's name, `remove_kth_last_node`, calls the leader and trailer version.
 
-### Not handled
+### When `k` does not name a node
 
-- `k` of zero or less. The two versions disagree on `k = 0`: the first returns the list unchanged, the second removes nothing but returns `null` for a non-empty list. No test covers it.
+The course's page gives one constraint, that the list has at least one node, and none on `k`. Both versions return the list unchanged when `k` is zero or less, or larger than the length. The first version gets there through its index arithmetic; the second checks `k` before it starts, because its loop would otherwise walk the trailer to the last node.
 
 ## What went wrong first
 
