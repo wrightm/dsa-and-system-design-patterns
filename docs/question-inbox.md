@@ -165,3 +165,7 @@ Still not reachable: the textbook's own site. Its chapter titles were checked on
 ### 2026-12-06: for 2. can you give me the steps to copy
 
 "2" was the `dev` list subscription in P001. The steps: send an empty email to `dev-subscribe@lucene.apache.org` from the address that should receive the list, reply to the confirmation email that comes back, and wait for the welcome message. The address is from Lucene's mailing lists page; the confirm-then-welcome sequence is how Apache lists have worked in Claude's experience and was not checked on the day.
+
+### 2026-12-06: how can i produce a filter so I can easily look up emails in gmail
+
+A follow-up to the `dev` list subscription. The answer: in Gmail, create a filter whose "Has the words" is `list:dev.lucene.apache.org OR to:dev@lucene.apache.org`, and have it apply a label and skip the inbox, so the list is one click away and out of the way. The Gmail steps are from Claude's memory of its settings, not checked on the day, and the list id is assumed from the usual Apache form until a first message confirms it.
