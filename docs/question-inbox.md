@@ -169,3 +169,7 @@ Still not reachable: the textbook's own site. Its chapter titles were checked on
 ### 2026-12-06: how can i produce a filter so I can easily look up emails in gmail
 
 A follow-up to the `dev` list subscription. The answer: in Gmail, create a filter whose "Has the words" is `list:dev.lucene.apache.org OR to:dev@lucene.apache.org`, and have it apply a label and skip the inbox, so the list is one click away and out of the way. The Gmail steps are from Claude's memory of its settings, not checked on the day, and the list id is assumed from the usual Apache form until a first message confirms it.
+
+### 2026-12-06: ok I have recieved this email
+
+He pasted the confirmation email from the list's manager program (not kept here: it carries his address and mail headers). It corrects two things Claude had said from memory. The list is moderated, so after the confirming reply the request goes to a moderator and the subscription is not immediate. And the program asks for one line or word of text in such messages so they are not treated as spam, so the reply should not be empty. The email also states that the list is archived in public for good and that posts cannot be removed.
