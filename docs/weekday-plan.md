@@ -57,7 +57,7 @@ One new problem a day, each solved in `challenges/` with a line on why the patte
 
 - [x] W012 Problem: Linked List Reversal (Easy) (done 2026-12-03)
 - [x] W013 Problem: Remove the Kth Last Node From a Linked List (Medium) (done 2026-12-06)
-- [ ] W014 Problem: Linked List Intersection (Easy)
+- [x] W014 Problem: Linked List Intersection (Easy) (done 2026-12-09)
 - [ ] W015 Problem: LRU Cache (Hard)
 - [ ] W016 Problem: Palindromic Linked List (Easy)
 - [ ] W017 Problem: Flatten a Multi-Level Linked List (Medium)

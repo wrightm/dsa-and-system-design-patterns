@@ -1,2 +1,2 @@
-/** Linked List Intersection. See NOTES.md in this folder for the working notes. */
+/** Linked List Intersection. See README.md in this folder for the article. */
 package learn.challenges.linkedlistintersection;
