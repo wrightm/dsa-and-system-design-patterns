@@ -71,6 +71,8 @@ Search topics are not added to the weekday lists. If a weekend item needs a stru
 
 High level only. The point is a map of both systems, good enough to know where an issue lives. Passed when he can draw, from memory, the path of a document into an index and the path of a query back out, in Lucene and in an OpenSearch cluster.
 
+What to read for P001 to P005 and P010, in order, is in the [Lucene reading list](../search/notes/lucene-reading.md).
+
 - [ ] P001 Set up Lucene: JDK 25, fork and clone `apache/lucene`, run `./gradlew check`, then one test class on its own. Subscribe to the `dev@lucene.apache.org` list.
 - [ ] P002 Study: what a search engine does, end to end. Document, analysis, inverted index, query, scoring, top k. Index a folder of text files with Lucene's demo module and search it. One page of notes.
 - [ ] P003 Study: how Lucene stores an index. The index writer, segments, flush, commit, merge, readers and codecs. Open the index from P002 in Luke and name what each file holds.

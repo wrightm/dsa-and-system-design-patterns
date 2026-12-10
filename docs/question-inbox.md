@@ -119,3 +119,57 @@ Read on 2026-11-29. Yes, P010 in stage 0 covers this from the projects' own page
 Lucene (Apache): user, contributor, committer (write access; invited by the project management committee after sustained work), PMC member (a committer elected to the committee, which votes on releases and new committers), and the PMC chair. There is no role called maintainer; committer is the equivalent. The [who we are](https://lucene.apache.org/whoweare.html) page lists about 102 committers, about 66 of them also on the committee; the count was made by a tool reading the page and is approximate. No Lucene-specific written criteria were found.
 
 OpenSearch: public (anyone), member (sustained activity plus one maintainer as sponsor; gives triage rights), maintainer (per repository; nominated by an existing maintainer, at least three votes in favour and no veto over a week), emeritus. Sources: the [contribution ladder](https://github.com/opensearch-project/technical-steering/blob/main/policies/CONTRIBUTION_LADDER.md) and [RESPONSIBILITIES.md](https://github.com/opensearch-project/technical-steering/blob/main/policies/RESPONSIBILITIES.md). Current maintainers counted from each `MAINTAINERS.md`: OpenSearch core 38, `neural-search` 17, `k-NN` 11.
+
+### 2026-12-06: I have forked lucuene how can I make it easy to change to java 25 from the command line when I need it
+
+Follow-up straight after: "or any version".
+
+Asked while starting P001. Checked on his machine the same day: SDKMAN 5.19.0 is installed with Temurin 17.0.0, 17.0.15, Corretto 17.0.17 and, since 17 November, Temurin `25.0.5.1+2-tem`; `current` had been pointed at the 25 that evening, so new shells already start on 25.
+
+The answer, all SDKMAN commands:
+
+- `sdk use java <identifier>` changes the version for the shell it is typed in and nothing else.
+- `sdk default java <identifier>` changes what every new shell starts with.
+- `sdk current java` says which one is active; `sdk list java` shows what is installed and what can be installed, with the identifiers.
+- For a project that always needs one version: `sdk env init` in its folder writes a `.sdkmanrc` holding the current version, and `sdk env` there switches to it. With `sdkman_auto_env=true` in `~/.sdkman/etc/config` (it is `false` on his machine) the switch happens on `cd` into the folder and is undone on leaving.
+
+Not run: `sdk env` and the auto switch were described from SDKMAN's documentation as Claude remembers it, not tried here. This repo does not depend on the shell's Java: Gradle's toolchain fetches its own JDK 25.
+
+### 2026-12-06: Can you put together a reading list of codebase, articles and general docs https://lucene.apache.org/ so I can get up to speed with the repo, high level architecture and concepts. Not sure if you have put this into the plan?
+
+Asked with a change of mind in the same message: "I will use this repo to store learnings and the other repo and session just to execute PRs and look at code." (Before that he had asked for a prompt to work from in a session in the Lucene clone.)
+
+It was not in the plan. P002 to P005 say what to study and what to do with the code, but name no pages or files to read. Claude wrote [the Lucene reading list](../search/notes/lucene-reading.md), six parts in the order of the Study items, and linked it from stage 0 of the weekend plan.
+
+How it was checked: each source file against the `releases/lucene/10.6.0` tag in his clone; each of the 55 web links by requesting it. Two things came out of the checking. The 10.6.0 Javadoc was not on the site, so the Javadoc links go to 10.5.2. And `AI_POLICY.md` is not in the 10.6.0 tag, so that one link goes to `main`. The textbook's site and the nightly benchmark charts could not be reached and are named in the list without links. The descriptions of the articles are from Claude's memory, which the list says at its top.
+
+### 2026-12-06: can you make sure all links are valid and fact checked. ./gradlew check has successfully ran. now what?
+
+Asked about the reading list above, after Claude had said its article descriptions were from memory.
+
+All 59 web links were requested again and answered. Then each description was checked against its source: the files and guides at the `releases/lucene/10.6.0` tag in his clone, and the articles by downloading and reading them. Eight entries were wrong or loose and were corrected:
+
+- The near-real-time article was described as explaining why a reader sees documents before a commit. It says that in its opening and is otherwise a performance test.
+- The finite state transducer article was described as "how the term dictionary finds a term". It is about what a transducer is and where Lucene could use one.
+- The query parser was said to be what "the demo's search box" accepts. The demo has no search box: `SearchFiles` reads queries from a prompt.
+- The "developer resources" page was described as where the work is discussed. It is where the source and nightly builds are; the mailing lists page is the other one.
+- The Apache contributors page is about a first contribution. The path to committer is on a different page, the contributor ladder, now linked.
+- `Lucene99HnswVectorsFormat` describes the graph files only. The vectors' own file is described in `Lucene99FlatVectorsFormat`, and the quantised format is a third class. All three are now listed.
+- The merges article was written before `TieredMergePolicy` was the default, and the codec article counts 9 formats where the code now has 11. Both now say so, and every article has its year.
+- The nightly benchmarks address that would not resolve earlier now answers, and is the one Lucene's own `CONTRIBUTING.md` links, so it is in the list.
+
+Still not reachable: the textbook's own site. Its chapter titles were checked on the Internet Archive instead.
+
+"Now what": P001 has two parts left, one test class run on its own and the `dev` list subscription. It is ticked when both are done.
+
+### 2026-12-06: for 2. can you give me the steps to copy
+
+"2" was the `dev` list subscription in P001. The steps: send an empty email to `dev-subscribe@lucene.apache.org` from the address that should receive the list, reply to the confirmation email that comes back, and wait for the welcome message. The address is from Lucene's mailing lists page; the confirm-then-welcome sequence is how Apache lists have worked in Claude's experience and was not checked on the day.
+
+### 2026-12-06: how can i produce a filter so I can easily look up emails in gmail
+
+A follow-up to the `dev` list subscription. The answer: in Gmail, create a filter whose "Has the words" is `list:dev.lucene.apache.org OR to:dev@lucene.apache.org`, and have it apply a label and skip the inbox, so the list is one click away and out of the way. The Gmail steps are from Claude's memory of its settings, not checked on the day, and the list id is assumed from the usual Apache form until a first message confirms it.
+
+### 2026-12-06: ok I have recieved this email
+
+He pasted the confirmation email from the list's manager program (not kept here: it carries his address and mail headers). It corrects two things Claude had said from memory. The list is moderated, so after the confirming reply the request goes to a moderator and the subscription is not immediate. And the program asks for one line or word of text in such messages so they are not treated as spam, so the reply should not be empty. The email also states that the list is archived in public for good and that posts cannot be removed.
