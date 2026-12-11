@@ -1,2 +1,2 @@
-/** LRU Cache. See NOTES.md in this folder for the working notes. */
+/** LRU Cache. See README.md in this folder for the article. */
 package learn.challenges.lrucache;

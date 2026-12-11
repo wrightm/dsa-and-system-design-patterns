@@ -73,9 +73,17 @@ The remove line is now `keyValues.remove(head.next.val)`: it passes the node's v
 
 It is worse than removing nothing. With capacity 2 and put(1, 2), put(2, 20), put(3, 30), the node thrown out belongs to key 1 and holds the value 2, so the map entry removed is key 2, which is still in the list. Traced by hand, not run. In the tests the values (10, 20, 30) are never also keys, so there the line removes nothing.
 
+### 2026-12-10: (the second version pasted a fifth time, no words)
+
+The node has a `key` field, new nodes are given their key, and eviction removes `head.next.key` from the map. Saved as pasted, less two imports the class does not use (`List`, `LinkedList`). All tests pass: 20 run, 0 failed, 10 cases against each version, including 2,000 random operations at each capacity from 1 to 5 compared with a `LinkedHashMap` in access order. W015 done.
+
+Left as he wrote it, for him to tidy or not: `node.key = key` and `keyValues.put(key, node)` in the update branch set what is already set; the two new-key branches end in the same four lines; `addToEnd` and `addtoTail` have near-identical names while one also unlinks; the node class is generic with `key` and `val` sharing one type, and an inner class where a static one would do.
+
 ## Loose ends
 
 - The course's starter code (class name, method names, parameter types) was not read. Check it against the page before the class is named.
 - Whether the course's page gives constraints is not known here.
+- Whether the course's site accepted the final version is not known here.
+- A capacity of 0 fails on the first put in both versions, from reading the code; no test covers it.
 
 <!-- Things still not understood, claims not yet verified, ideas for the article. -->

@@ -19,22 +19,37 @@ class LRUCacheTest {
     void put(int key, int value);
   }
 
-  /** The version that keeps the order of use in a list of keys and scans it. */
+  /** The list of keys that is scanned, then the map of nodes in a doubly linked list. */
   static Stream<IntFunction<Cache>> versions() {
-    return Stream.of(capacity -> {
-      LRUCacheScan cache = new LRUCacheScan(capacity);
-      return new Cache() {
-        @Override
-        public int get(int key) {
-          return cache.get(key);
-        }
+    return Stream.of(
+        capacity -> {
+          LRUCacheScan cache = new LRUCacheScan(capacity);
+          return new Cache() {
+            @Override
+            public int get(int key) {
+              return cache.get(key);
+            }
 
-        @Override
-        public void put(int key, int value) {
-          cache.put(key, value);
-        }
-      };
-    });
+            @Override
+            public void put(int key, int value) {
+              cache.put(key, value);
+            }
+          };
+        },
+        capacity -> {
+          LRUCache cache = new LRUCache(capacity);
+          return new Cache() {
+            @Override
+            public int get(int key) {
+              return cache.get(key);
+            }
+
+            @Override
+            public void put(int key, int value) {
+              cache.put(key, value);
+            }
+          };
+        });
   }
 
   @ParameterizedTest
