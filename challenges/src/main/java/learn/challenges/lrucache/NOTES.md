@@ -61,6 +61,12 @@ The class and its line in the test are on disk, not committed, because they fail
 
 Two of the three faults are fixed: the constructor joins `head` and `tail`, and a new node is given its value. The third is as it was: the node has no key and eviction does not touch the map. Claude applied the two changes to `LRUCache.java` and reran: 20 run, 7 failed, all in this version (it was 9). Every failing test is one that puts more keys than the capacity; the simplest reads `get(1)` after key 1 should have been thrown out and gets 10, not -1. The three that pass never go over capacity. Still on disk, not committed.
 
+### 2026-12-10: (the second version pasted a third time, no words)
+
+One line added to the full-cache branch: `keyValues.remove(head.next)`. It passes the node where the map wants the key. It compiles, because `Map.remove` takes any `Object`, and it removes nothing, because no key in the map is equal to a node. The node still has no `key` field. Rerun: 20 run, 7 failed, the same 7.
+
+This is the second time "the node must carry its key" did not turn into code: the table of three changes in the last answer was read as "remove the node from the map". A wrong turn worth keeping: the map goes from key to node, and there is no way back from a node to its key unless the node stores it. Claude gave the three lines directly this time.
+
 ## Loose ends
 
 - The course's starter code (class name, method names, parameter types) was not read. Check it against the page before the class is named.
