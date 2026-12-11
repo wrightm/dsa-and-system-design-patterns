@@ -43,6 +43,20 @@ What Claude said: the right things are picked up and only one of six links is se
 
 All six links are now set, in the right order: the two neighbours are joined past the node, then `tail.prev` is read, then the node is joined to the old last node and to the tail. Reading `tail.prev` after the unlink is what makes a get of the node that is already last work without a special case. Claude read it and found nothing wrong; it was not compiled or run, because the node class, the constructor and `put` have not been pasted. It relies on a dummy head and a dummy tail, since it uses `node.prev` and `node.next` without a null check. One explanation, the picture of two steps with the six links listed, was enough.
 
+### 2026-12-10: (the whole second version pasted, no words)
+
+A private node class with `val`, `next` and `prev`, dummy `head` and `tail` fields, a map from key to node, and the two helpers Claude suggested: `addtoTail` (the four insert links) and `addToEnd` (unlink, then `addtoTail`).
+
+Claude saved it as `LRUCache.java` and ran it through the same tests as the first version: 20 run, 9 failed, all 9 in this version and all with the same `NullPointerException` on the first `put`. Only the test that never puts anything passes. Three faults, in the order they would show:
+
+1. `head` and `tail` are created but never joined. `tail.prev` is null, so the first `addtoTail` fails on `tailPrev.next`. The constructor needs `head.next = tail` and `tail.prev = head`. This is the only one the run showed; the next two are from reading, hidden behind it.
+2. A new node is never given its value. Both new-key branches make a node and put it in the map without setting `val`, so a later get would return null.
+3. Eviction unlinks the least recent node from the list but leaves its key in the map, and it cannot do otherwise because the node does not carry its key. The map would keep growing past capacity, so `size() == capacity` would be true once and never again, and a get of an evicted key would find the dead node and relink it.
+
+Smaller: `keyValues.put(key, node)` in the update branch puts back the node that was just read; the node class is generic and an inner class when it only ever holds `Integer` and never uses the cache it sits in; the two new-key branches still end in the same three lines; the helper names `addToEnd` and `addtoTail` say the same thing while one of them also unlinks.
+
+The class and its line in the test are on disk, not committed, because they fail the build.
+
 ## Loose ends
 
 - The course's starter code (class name, method names, parameter types) was not read. Check it against the page before the class is named.
