@@ -19,6 +19,20 @@ Claude's example, capacity 2: put(1, 10), put(2, 20), get(1), put(3, 30). The ge
 
 Claude walked through why one structure is not enough (a map finds a key at once but has no order; a list has order but finding a key means walking it), and left him three things to work out: what the map's values should be, why the list has to be doubly linked, and what a node must carry so that the map entry can be removed on eviction.
 
+### 2026-12-10: (first version pasted, no words)
+
+A `HashMap` from key to value, and beside it a `java.util.LinkedList<Integer>` of keys in order of use, least recent first. On every use the key is removed from the list and added at the end; on eviction the first key is removed from both.
+
+What Claude found:
+
+- It gives the right answers. Claude saved it as `LRUCacheScan` (the name is Claude's; the paste called it `LRUCache`) and wrote `LRUCacheTest`: 10 tests, all passing, one of them 2,000 random operations at each capacity from 1 to 5 compared with a `LinkedHashMap` in access order.
+- It is not constant time. `keysLastUsed.remove(key)` is `LinkedList.remove(Object)`, which walks the list from the front until it finds an equal element. Every get of a present key and every update costs up to the number of keys in the cache. The map knows the value at once but nothing tells the list where the key sits.
+- It works at all only because the keys are `Integer`. With an `int` key the same line would call `remove(int index)` and remove whatever is at that position. A test with key 0 at a position other than 0 is in the test class for whichever version comes next.
+- A capacity of 0 throws `NoSuchElementException` on the first put, from `removeFirst` on an empty list. Whether the course allows 0 is not known.
+- The two branches of the inner `if` end in the same two lines.
+
+This is the version that fails for the article: right answers, wrong cost. The missing piece is what Claude's first question pointed at: the map should lead to the key's place in the list, not to the value.
+
 ## Loose ends
 
 - The course's starter code (class name, method names, parameter types) was not read. Check it against the page before the class is named.
