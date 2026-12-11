@@ -33,6 +33,12 @@ What Claude found:
 
 This is the version that fails for the article: right answers, wrong cost. The missing piece is what Claude's first question pointed at: the map should lead to the key's place in the list, not to the value.
 
+### 2026-12-10: (a `get` for the second version pasted, unfinished, no words)
+
+The map now holds nodes (`ListNode<Integer>` with `val`, `prev` and `next`), and there is a `tail`. The method finds the node, reads its two neighbours and the node before the tail into local variables, and then makes one change: `tail.prev = node`. It returns `node.val`.
+
+What Claude said: the right things are picked up and only one of six links is set. Moving a node to the most recent end is two steps. Unlink: the node before points forward past it, and the node after points back past it (2 links). Insert before the tail: the old last node and the node point at each other, and the node and the tail point at each other (4 links). After the paste's one change, the tail points back at the node while everything else still describes the old order, so walking forwards and walking backwards give different lists. Claude also asked whether the node carries its key, because eviction needs it to remove the map entry, and suggested the two steps become two helper methods so `put` can use them too. The rest of the class was not pasted, so nothing was compiled or run.
+
 ## Loose ends
 
 - The course's starter code (class name, method names, parameter types) was not read. Check it against the page before the class is named.
