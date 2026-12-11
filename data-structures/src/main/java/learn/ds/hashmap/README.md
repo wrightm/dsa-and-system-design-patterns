@@ -246,7 +246,7 @@ Reach for a hash map when a problem contains one of these:
 - **"I have computed this already."** Memoisation of a recursive function.
 - **A nested loop where the inner loop searches.** Replacing the inner search with a lookup is the standard way to turn O(n²) into O(n).
 
-**Seen in:** [Pair Sum - Unsorted](../../../../../../../challenges/src/main/java/learn/challenges/pairsumunsorted/README.md) (a map from value to index), [Verify Sudoku Board](../../../../../../../challenges/src/main/java/learn/challenges/verifysudokuboard/README.md) (hash sets), [Longest Chain of Consecutive Numbers](../../../../../../../challenges/src/main/java/learn/challenges/longestchainofconsecutivenumbers/README.md) (a hash set of the values) and [Geometric Sequence Triplets](../../../../../../../challenges/src/main/java/learn/challenges/geometricsequencetriplets/README.md) (two maps from value to count).
+**Seen in:** [Pair Sum - Unsorted](../../../../../../../challenges/src/main/java/learn/challenges/pairsumunsorted/README.md) (a map from value to index), [Verify Sudoku Board](../../../../../../../challenges/src/main/java/learn/challenges/verifysudokuboard/README.md) (hash sets), [Longest Chain of Consecutive Numbers](../../../../../../../challenges/src/main/java/learn/challenges/longestchainofconsecutivenumbers/README.md) (a hash set of the values), [Geometric Sequence Triplets](../../../../../../../challenges/src/main/java/learn/challenges/geometricsequencetriplets/README.md) (two maps from value to count) and [LRU Cache](../../../../../../../challenges/src/main/java/learn/challenges/lrucache/README.md) (a map from key to a node in a linked list).
 
 ## Exercises
 
