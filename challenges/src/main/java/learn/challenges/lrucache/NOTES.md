@@ -39,6 +39,10 @@ The map now holds nodes (`ListNode<Integer>` with `val`, `prev` and `next`), and
 
 What Claude said: the right things are picked up and only one of six links is set. Moving a node to the most recent end is two steps. Unlink: the node before points forward past it, and the node after points back past it (2 links). Insert before the tail: the old last node and the node point at each other, and the node and the tail point at each other (4 links). After the paste's one change, the tail points back at the node while everything else still describes the old order, so walking forwards and walking backwards give different lists. Claude also asked whether the node carries its key, because eviction needs it to remove the map entry, and suggested the two steps become two helper methods so `put` can use them too. The rest of the class was not pasted, so nothing was compiled or run.
 
+### 2026-12-10: (the same `get`, finished, no words)
+
+All six links are now set, in the right order: the two neighbours are joined past the node, then `tail.prev` is read, then the node is joined to the old last node and to the tail. Reading `tail.prev` after the unlink is what makes a get of the node that is already last work without a special case. Claude read it and found nothing wrong; it was not compiled or run, because the node class, the constructor and `put` have not been pasted. It relies on a dummy head and a dummy tail, since it uses `node.prev` and `node.next` without a null check. One explanation, the picture of two steps with the six links listed, was enough.
+
 ## Loose ends
 
 - The course's starter code (class name, method names, parameter types) was not read. Check it against the page before the class is named.
