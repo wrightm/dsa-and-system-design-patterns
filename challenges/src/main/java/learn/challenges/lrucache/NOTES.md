@@ -67,6 +67,12 @@ One line added to the full-cache branch: `keyValues.remove(head.next)`. It passe
 
 This is the second time "the node must carry its key" did not turn into code: the table of three changes in the last answer was read as "remove the node from the map". A wrong turn worth keeping: the map goes from key to node, and there is no way back from a node to its key unless the node stores it. Claude gave the three lines directly this time.
 
+### 2026-12-10: (the second version pasted a fourth time, no words)
+
+The remove line is now `keyValues.remove(head.next.val)`: it passes the node's value where the map wants the key. The node still has no `key` field. This may have been written before Claude's last answer, with the three exact lines, was read. Rerun: 20 run, 7 failed, the same 7.
+
+It is worse than removing nothing. With capacity 2 and put(1, 2), put(2, 20), put(3, 30), the node thrown out belongs to key 1 and holds the value 2, so the map entry removed is key 2, which is still in the list. Traced by hand, not run. In the tests the values (10, 20, 30) are never also keys, so there the line removes nothing.
+
 ## Loose ends
 
 - The course's starter code (class name, method names, parameter types) was not read. Check it against the page before the class is named.
