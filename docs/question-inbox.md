@@ -173,3 +173,35 @@ A follow-up to the `dev` list subscription. The answer: in Gmail, create a filte
 ### 2026-12-06: ok I have recieved this email
 
 He pasted the confirmation email from the list's manager program (not kept here: it carries his address and mail headers). It corrects two things Claude had said from memory. The list is moderated, so after the confirming reply the request goes to a moderator and the subscription is not immediate. And the program asks for one line or word of text in such messages so they are not treated as spam, so the reply should not be empty. The email also states that the list is archived in public for good and that posts cannot be removed.
+
+### 2026-12-12: (on the six unread emails from the Lucene dev list) can you give me a summary of them
+
+Three threads were the 10.6.1 patch release (the vote on RC2, the result, the announcement) and three were about JDK 28 (Oracle's quality outreach update, a JVM crash on the Lucene-11.x Jenkins job filed as JDK-8399802, and a value-types job fixed in apache/lucene#17152). Claude read the announcement and the Oracle update in full, and the two Jenkins threads from their previews only because they carry crash dumps.
+
+### 2026-12-12: can you give me a little bit more detail on (the six 10.6.1 changes and Oracle's JDK 28 update) treating if I do not know what these classes or features are. please keep it short and simple.
+
+Answered from the 10.6.1 section of `lucene/CHANGES.txt` on `upstream/main` and from the Oracle email. What each thing is, one line each:
+
+- `MMapDirectory` reads index files by mapping them into memory. An "arena" owns a group of mappings and frees them together; the bug was that closing an old arena could drop the record of a newer one for the same group (#16931).
+- A span query matches terms by position ("a near b"). A masked field lets a span query on one field pretend to be on another. If the field had no documents the query threw a `NullPointerException` (#17018).
+- Doc values are a per-document column of values for sorting and range filters. GCD encoding stores each number divided by the common divisor of the column. Translating a range's bounds into that form overflowed a `long` (#16896).
+- A sorted-set field holds several values per document, and `SortedSetSelector` picks one (minimum, maximum, middle) to sort by. `intoBitSet` is a bulk method that marks matching documents; it read the current document's values twice (#17107).
+- Block join indexes child documents next to their parent. `ToParentBlockJoinSortField` sorts parents by a child's value; it got children with no value wrong in three ways (#17096).
+- Hunspell is the spell-checker dictionary format Lucene uses for stemming. Loading a dictionary is faster (#17090).
+- A value class (JEP 401) is a class whose objects have no identity, only their field values, so two with the same fields are the same thing to `==`. It is a preview feature in JDK 28: off unless asked for. With it on, `Integer`, `Double` and 28 other JDK classes become value classes, which can change how old code behaves; hence testing with it off and on.
+- Primitive patterns (JEP 455) let `instanceof` and `switch` match on primitive types such as `int`. They were a preview since JDK 23 and JDK 28 removes them.
+
+Not checked by Claude: the JEP texts themselves. The value class and primitive pattern lines are from the Oracle email and from memory.
+
+### 2026-12-12: (on the table of 10.6.1 changes) could you add the impact of this being wrong from a system perspective and then also a client perspective using lucence features whats impacted there
+
+Answered from the descriptions of the six pull requests, read with `gh pr view` on the day.
+
+- #16931, `MMapDirectory` arenas. System: performance only, by the author's own statement. Nothing leaks; files of one segment may stop sharing an arena, so more arenas are created and closed. Client: no wrong results, at most slower opening and closing of index files.
+- #17018, span query on a masked field. System: the search throws instead of returning. Client: anyone using `FieldMaskingSpanQuery` gets a failed request when the masked field has no documents in that index.
+- #16896, GCD doc values range. System: silent wrong results, no error. It needs a column whose minimum is so low (the example is `Long.MIN_VALUE`) that subtracting it from the query bounds overflows. Client: a range query or filter on a numeric doc values field returns the wrong documents.
+- #17107, `SortedSetSelector.intoBitSet`. System: a wrong value selected, or an `ArrayIndexOutOfBoundsException`. Found by a randomised nightly test with the SimpleText codec; the pull request does not say whether the default codec reaches it. Client: range queries over sorted-set doc values.
+- #17096, `ToParentBlockJoinSortField`. System: wrong sort order, or a failure in string sorts. Introduced in 10.5.0 by #15727 and found when Solr tried to upgrade to 10.6.0. Client: sorting parent documents by a field of their children (nested documents).
+- #17090, Hunspell. System: none, it was not a bug. Client: analysers that load a Hunspell dictionary start faster.
+
+The point that came out of it: the two that return wrong answers without an error (#16896, and the wrong-value half of #17107 and #17096) are worse for a client than the ones that throw.
