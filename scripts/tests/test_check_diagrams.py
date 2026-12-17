@@ -173,7 +173,7 @@ class CheckDiagramsTest(TempRepoTest):
             self.problems(SEQUENCE, key="Some other paragraph.", words="And another."),
             [
                 "a.md:5: needs a paragraph starting `**Key:**` after it, saying what each shape and line means",
-                "a.md:5: needs a text version starting `**In words:**` after it, for readers who cannot see the picture",
+                "a.md:5: needs a text version starting `**In words:**` after the key, for readers who cannot see the picture",
             ],
         )
 
@@ -287,6 +287,91 @@ class CheckDiagramsTest(TempRepoTest):
     def test_more_than_nine_classes_is_too_many(self):
         block = CODE + "".join(f"\n    class Extra{n}" for n in range(7))
         self.assertEqual(self.problems(block), ["a.md:5: has 10 boxes; the limit is 9, so split it or zoom in a level"])
+
+
+    # Found in review: ways a diagram used to slip past
+
+    def test_front_matter_with_trailing_spaces_is_still_read(self):
+        block = SEQUENCE.replace('---\ntitle: "Sequence:', '--- \ntitle: "Containers:').replace("\n---\nseq", "\n---  \nseq")
+        self.assertEqual(self.problems(block), ["a.md:5: a Containers diagram is drawn as a flowchart, not a sequenceDiagram"])
+
+    def test_empty_front_matter_gives_no_title(self):
+        self.assertEqual(self.problems("---\n---\nsequenceDiagram")[0][:27], "a.md:5: needs a title in it")
+        self.assertEqual(self.problems("---\n---\nflowchart LR"), [])
+
+    def test_front_matter_that_is_never_closed_is_reported(self):
+        self.assertEqual(
+            self.problems('---\ntitle: "Sequence: one request"\nsequenceDiagram'),
+            ["a.md:5: the front matter opened with `---` is never closed with a second `---`"],
+        )
+
+    def test_another_spelling_of_a_state_or_class_diagram_is_still_checked(self):
+        for kind in ("stateDiagram", "classDiagram-v2"):
+            with self.subTest(kind=kind):
+                self.assertEqual(
+                    self.problems(f"{kind}\n    a --> b"),
+                    [
+                        f"a.md:5: `{kind}` is not an allowed type; use flowchart, sequenceDiagram, stateDiagram-v2 or classDiagram",
+                        'a.md:5: needs a title in its front matter, such as `title: "Sequence: one search request"`',
+                    ],
+                )
+
+    def test_a_relation_with_no_spaces_round_its_arrow_is_still_read(self):
+        block = CODE.replace("IndexWriter --> DocumentsWriter : hands each document to", "IndexWriter-->DocumentsWriter")
+        self.assertEqual(self.problems(block), ["a.md:14: the relation from IndexWriter to DocumentsWriter needs a label after a colon"])
+        crowded = CODE + "".join(f"\n    Codec<|--Extra{n}:is extended by" for n in range(7))
+        self.assertEqual(self.problems(crowded), ["a.md:5: has 10 boxes; the limit is 9, so split it or zoom in a level"])
+
+    def test_every_end_of_a_relation_is_read(self):
+        block = CODE + "\n    Codec <|-- Lucene104Codec : is extended by\n    IndexWriter o-- Codec : keeps one\n    Codec --* IndexWriter : is part of"
+        self.assertEqual(self.problems(block), [])
+
+    def test_a_message_from_something_named_like_a_keyword_is_still_a_message(self):
+        self.assertEqual(
+            self.problems(SEQUENCE + "\n    par->>api"),
+            [
+                "a.md:23: par is used but never declared with `participant` or `actor`",
+                "a.md:23: the message from par to api needs a label after a colon",
+            ],
+        )
+        self.assertEqual(
+            self.problems(STATES + "\n    note --> flushed"),
+            ["a.md:19: the transition from note to flushed needs a label after a colon saying what causes it"],
+        )
+
+    def test_only_the_dashed_border_may_style_an_outside_box(self):
+        self.assertEqual(
+            self.problems(CONTAINERS.replace("stroke-dasharray: 5 5", "fill:#fff")),
+            [
+                "a.md:5: has an :::external box, so add the line `classDef external stroke-dasharray: 5 5` to draw it dashed",
+                f"a.md:23: `classDef external fill:#fff` {HOUSE}",
+            ],
+        )
+
+    def test_a_box_must_close_with_the_bracket_it_opened_with(self):
+        block = CONTAINERS.replace('index[("Search index<br/>OpenSearch")]', 'index[("Search index<br/>OpenSearch"])')
+        self.assertEqual(self.problems(block), ["a.md:15: box index opens with `[(`, so it closes with `)]`"])
+
+    def test_the_second_line_of_a_box_cannot_be_empty(self):
+        expected = ["a.md:14: box api needs a second line after `<br/>` saying what it does or what it runs on"]
+        for label in ("Search API<br/>", "Search API<br/>  ", "<br/>Java"):
+            with self.subTest(label=label):
+                self.assertEqual(self.problems(CONTAINERS.replace("Search API<br/>Java, Spring Boot", label)), expected)
+
+    def test_any_spelling_of_the_line_break_is_read(self):
+        for line_break in ("<br>", "<br />"):
+            with self.subTest(line_break=line_break):
+                self.assertEqual(self.problems(CONTAINERS.replace("Search API<br/>", f"Search API{line_break}")), [])
+
+    def test_a_state_that_holds_other_states_counts_as_a_box(self):
+        block = STATES + "".join(f"\n    state group{n} {{\n    }}" for n in range(7))
+        self.assertEqual(self.problems(block), ["a.md:5: has 10 boxes; the limit is 9, so split it or zoom in a level"])
+
+    def test_the_text_version_comes_after_the_key(self):
+        self.assertEqual(
+            self.problems(SEQUENCE, key=WORDS, words=KEY),
+            ["a.md:5: needs a text version starting `**In words:**` after the key, for readers who cannot see the picture"],
+        )
 
 
 class RealRepoTest(unittest.TestCase):

@@ -8,7 +8,7 @@ is a sequence, state or class diagram. A flowchart with no title (the steps of a
 say) is left alone. The rules and a template for each type are in
 .claude/skills/architecture-diagrams/SKILL.md. This script checks the ones a script can see:
 the title, the type, the kind and shape of each box, a label on every arrow, the number of
-boxes, and the key and text version that follow the diagram. It cannot tell whether a diagram
+boxes, and the key and then the text version that follow the diagram. It cannot tell whether a diagram
 mixes levels or whether its labels are true.
 
 Uses only the standard library.
@@ -33,31 +33,35 @@ LEVELS = {
     "Sequence": "sequenceDiagram",
     "States": "stateDiagram-v2",
 }
-ALWAYS_CHECKED = {"sequenceDiagram", "stateDiagram-v2", "classDiagram"}
+# Checked with or without a title, in any spelling: `stateDiagram` is as much a state diagram as `stateDiagram-v2`.
+ALWAYS_CHECKED = ("sequenceDiagram", "stateDiagram", "classDiagram")
 # The kind of each box in a flowchart, and the bracket that opens its shape.
+CLOSERS = {"([": "])", "[(": ")]", "{{": "}}", "[": "]"}
 SHAPES = {"person": "([", "internal": "[", "external": "[", "store": "[(", "queue": "{{"}
 DRAWN = {"person": '(["..."])', "internal": '["..."]', "external": '["..."]', "store": '[("...")]', "queue": '{{"..."}}'}
 # Internal and external boxes share a shape, so the border has to tell them apart.
-DASHED = "classDef external"
+DASHED = "classDef external stroke-dasharray: 5 5"
 HOUSE = "is not in the house style; see .claude/skills/architecture-diagrams/SKILL.md"
 
 BLOCK = re.compile(r"^ *```mermaid[ \t]*\n(.*?)^ *```[ \t]*$(.*?)(?=^ *```|^#|\Z)", re.MULTILINE | re.DOTALL)
-FRONT_MATTER = re.compile(r"\A\s*---\n(.*?)\n\s*---(\n|\Z)", re.DOTALL)
+FRONT_MATTER = re.compile(r"\A\s*---[ \t]*\n(.*?)^[ \t]*---[ \t]*(?:\n|\Z)", re.MULTILINE | re.DOTALL)
 TITLE = re.compile(r"^\s*title:\s*(.*?)\s*$", re.MULTILINE)
 
-NODE = re.compile(r'^(\w+)(\(\[|\[\(|\{\{|\[)"(.+)"(?:\]\)|\)\]|\}\}|\])(?::::(\w+))?$')
+NODE = re.compile(r'^(\w+)(\(\[|\[\(|\{\{|\[)"(.+)"(\]\)|\)\]|\}\}|\])(?::::(\w+))?$')
 EDGE = re.compile(r"^(\w+)\s*(?:-->|-\.->|==>)\s*(?:\|([^|]*)\|)?\s*(\w+)$")
-FLOW_OTHER = re.compile(r"^(subgraph\b|direction\b|classDef external\b|end$)")
+FLOW_OTHER = re.compile(rf"^(subgraph\b|direction\b|{DASHED}$|end$)")
 
 PARTICIPANT = re.compile(r"^(?:participant|actor)\s+(\w+)(?:\s+as\s+.+)?$")
 MESSAGE = re.compile(r"^(\w+)\s*-{1,2}(?:>>|>|x|\))\s*[+-]?(\w+)\s*(?::(.*))?$")
 SEQUENCE_OTHER = re.compile(r"^((activate|deactivate|loop|alt|else|opt|par|and|rect|break|critical|option|Note)\b|autonumber$|end$)")
 
-STATE = re.compile(r'^state\s+".+"\s+as\s+(\w+)$')
+STATE = re.compile(r'^state\s+(?:".+"\s+as\s+(\w+)|(\w+)\s*\{)$')
 TRANSITION = re.compile(r"^(\[\*\]|\w+)\s*-->\s*(\[\*\]|\w+)\s*(?::(.*))?$")
-STATE_OTHER = re.compile(r"^(direction\b|note\b|state\s+\w+\s*\{$|\}$)")
+STATE_OTHER = re.compile(r"^(direction\b|note\b|\}$)")
 
-RELATION = re.compile(r'^(\w+)\s+(?:"[^"]*"\s+)?\S*(?:--|\.\.)\S*\s+(?:"[^"]*"\s+)?(\w+)\s*(?::(.*))?$')
+RELATION = re.compile(
+    r'^(\w+)\s*(?:"[^"]*"\s*)?(?:<\||\*|<|o(?=[-.]))?(?:--|\.\.)(?:\|>|\*|>|o(?=\s))?\s*(?:"[^"]*"\s*)?(\w+)\s*(?::(.*))?$'
+)
 CLASS = re.compile(r"^class\s+(\w+)")
 
 Problems = list[tuple[int, str]]
@@ -82,16 +86,17 @@ def flowchart(lines: Lines) -> tuple[Problems, int]:
     problems, boxes, used = [], set(), []
     for number, text in lines:
         node, edge = NODE.match(text), EDGE.match(text)
-        if FLOW_OTHER.match(text):
-            continue
         if node:
-            name, shape, label, kind = node.groups()
+            name, shape, label, closer, kind = node.groups()
             boxes.add(name)
+            if CLOSERS[shape] != closer:
+                problems.append((number, f"box {name} opens with `{shape}`, so it closes with `{CLOSERS[shape]}`"))
             if kind not in SHAPES:
                 problems.append((number, f"box {name} needs a kind: :::person, :::internal, :::external, :::store or :::queue"))
             elif SHAPES[kind] != shape:
                 problems.append((number, f"box {name} is a {kind}, which is drawn as {name}{DRAWN[kind]}:::{kind}"))
-            if "<br/>" not in label:
+            first, *rest = re.split(r"<br\s*/?>", label)
+            if not (first.strip() and rest and rest[0].strip()):
                 problems.append((number, f"box {name} needs a second line after `<br/>` saying what it does or what it runs on"))
         elif edge:
             source, label, target = edge.groups()
@@ -100,7 +105,7 @@ def flowchart(lines: Lines) -> tuple[Problems, int]:
                 problems.append(
                     (number, f"the arrow from {source} to {target} needs a label: a verb and what travels, as in `a -->|sends the query| b`")
                 )
-        else:
+        elif not FLOW_OTHER.match(text):
             problems.append((number, f"`{text}` {HOUSE}"))
     return problems + undeclared(used, boxes, "as a box"), len(boxes)
 
@@ -109,8 +114,6 @@ def sequence(lines: Lines) -> tuple[Problems, int]:
     problems, participants, used = [], set(), []
     for number, text in lines:
         participant, message = PARTICIPANT.match(text), MESSAGE.match(text)
-        if SEQUENCE_OTHER.match(text):
-            continue
         if participant:
             participants.add(participant.group(1))
         elif message:
@@ -118,7 +121,7 @@ def sequence(lines: Lines) -> tuple[Problems, int]:
             used += [(number, source), (number, target)]
             if not (label or "").strip():
                 problems.append((number, f"the message from {source} to {target} needs a label after a colon"))
-        else:
+        elif not SEQUENCE_OTHER.match(text):
             problems.append((number, f"`{text}` {HOUSE}"))
     return problems + undeclared(used, participants, "with `participant` or `actor`"), len(participants)
 
@@ -127,16 +130,14 @@ def states(lines: Lines) -> tuple[Problems, int]:
     problems, found = [], set()
     for number, text in lines:
         state, transition = STATE.match(text), TRANSITION.match(text)
-        if STATE_OTHER.match(text):
-            continue
         if state:
-            found.add(state.group(1))
+            found.add(state.group(1) or state.group(2))
         elif transition:
             source, target, label = transition.groups()
             found.update({source, target} - {"[*]"})
             if "[*]" not in (source, target) and not (label or "").strip():
                 problems.append((number, f"the transition from {source} to {target} needs a label after a colon saying what causes it"))
-        else:
+        elif not STATE_OTHER.match(text):
             problems.append((number, f"`{text}` {HOUSE}"))
     return problems, len(found)
 
@@ -174,7 +175,9 @@ def check(body: str, fence: int, following: str) -> Problems | None:
     lines = [(fence + offset, text.strip()) for offset, text in enumerate(body.split("\n"), start=1)]
     lines = [(number, text) for number, text in lines if text and not text.startswith("%%")]
     kind = lines[0][1].split()[0] if lines else ""
-    if title is None and kind not in ALWAYS_CHECKED:
+    if kind == "---":
+        return [(fence, "the front matter opened with `---` is never closed with a second `---`")]
+    if title is None and not kind.startswith(ALWAYS_CHECKED):
         return None
 
     level, _, scope = (title or "").partition(":")
@@ -193,15 +196,16 @@ def check(body: str, fence: int, following: str) -> Problems | None:
         if boxes > MAX_BOXES:
             problems.append((fence, f"has {boxes} boxes; the limit is {MAX_BOXES}, so split it or zoom in a level"))
         texts = [text for _, text in lines]
-        if any(text.endswith(":::external") for text in texts) and not any(text.startswith(DASHED) for text in texts):
-            problems.append((fence, f"has an :::external box, so add the line `{DASHED} stroke-dasharray: 5 5` to draw it dashed"))
+        if any(text.endswith(":::external") for text in texts) and DASHED not in texts:
+            problems.append((fence, f"has an :::external box, so add the line `{DASHED}` to draw it dashed"))
     else:
         problems.append((fence, f"`{kind}` is not an allowed type; use flowchart, sequenceDiagram, stateDiagram-v2 or classDiagram"))
 
-    if not re.search(r"^\s*\*\*Key:\*\*", following, re.MULTILINE):
+    key = re.search(r"^\s*\*\*Key:\*\*", following, re.MULTILINE)
+    if not key:
         problems.append((fence, "needs a paragraph starting `**Key:**` after it, saying what each shape and line means"))
-    if not re.search(r"^\s*\*\*In words:\*\*", following, re.MULTILINE):
-        problems.append((fence, "needs a text version starting `**In words:**` after it, for readers who cannot see the picture"))
+    if not re.search(r"^\s*\*\*In words:\*\*", following[key.end() if key else 0 :], re.MULTILINE):
+        problems.append((fence, "needs a text version starting `**In words:**` after the key, for readers who cannot see the picture"))
     return problems
 
 
