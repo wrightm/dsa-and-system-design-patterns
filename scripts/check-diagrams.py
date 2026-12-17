@@ -1,0 +1,225 @@
+#!/usr/bin/env python3
+"""Checks that every architecture diagram in the repo's Markdown follows the house rules.
+
+    python3 scripts/check-diagrams.py
+
+A Mermaid block is an architecture diagram when it has a title in its front matter, or when it
+is a sequence, state or class diagram. A flowchart with no title (the steps of an algorithm,
+say) is left alone. The rules and a template for each type are in
+.claude/skills/architecture-diagrams/SKILL.md. This script checks the ones a script can see:
+the title, the type, the kind and shape of each box, a label on every arrow, the number of
+boxes, and the key and text version that follow the diagram. It cannot tell whether a diagram
+mixes levels or whether its labels are true.
+
+Uses only the standard library.
+"""
+
+from __future__ import annotations
+
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+# The same folders check-links.py skips: generated, vendored or left over.
+SKIP_DIRS = {".git", ".gradle", "build", ".generated", ".venv", "node_modules", "templates", ".stryker-tmp"}
+MAX_BOXES = 9
+# The level a title starts with, and the type of Mermaid diagram that draws it.
+LEVELS = {
+    "Context": "flowchart",
+    "Containers": "flowchart",
+    "Components": "flowchart",
+    "Code": "classDiagram",
+    "Sequence": "sequenceDiagram",
+    "States": "stateDiagram-v2",
+}
+ALWAYS_CHECKED = {"sequenceDiagram", "stateDiagram-v2", "classDiagram"}
+# The kind of each box in a flowchart, and the bracket that opens its shape.
+SHAPES = {"person": "([", "internal": "[", "external": "[", "store": "[(", "queue": "{{"}
+DRAWN = {"person": '(["..."])', "internal": '["..."]', "external": '["..."]', "store": '[("...")]', "queue": '{{"..."}}'}
+# Internal and external boxes share a shape, so the border has to tell them apart.
+DASHED = "classDef external"
+HOUSE = "is not in the house style; see .claude/skills/architecture-diagrams/SKILL.md"
+
+BLOCK = re.compile(r"^ *```mermaid[ \t]*\n(.*?)^ *```[ \t]*$(.*?)(?=^ *```|^#|\Z)", re.MULTILINE | re.DOTALL)
+FRONT_MATTER = re.compile(r"\A\s*---\n(.*?)\n\s*---(\n|\Z)", re.DOTALL)
+TITLE = re.compile(r"^\s*title:\s*(.*?)\s*$", re.MULTILINE)
+
+NODE = re.compile(r'^(\w+)(\(\[|\[\(|\{\{|\[)"(.+)"(?:\]\)|\)\]|\}\}|\])(?::::(\w+))?$')
+EDGE = re.compile(r"^(\w+)\s*(?:-->|-\.->|==>)\s*(?:\|([^|]*)\|)?\s*(\w+)$")
+FLOW_OTHER = re.compile(r"^(subgraph\b|direction\b|classDef external\b|end$)")
+
+PARTICIPANT = re.compile(r"^(?:participant|actor)\s+(\w+)(?:\s+as\s+.+)?$")
+MESSAGE = re.compile(r"^(\w+)\s*-{1,2}(?:>>|>|x|\))\s*[+-]?(\w+)\s*(?::(.*))?$")
+SEQUENCE_OTHER = re.compile(r"^((activate|deactivate|loop|alt|else|opt|par|and|rect|break|critical|option|Note)\b|autonumber$|end$)")
+
+STATE = re.compile(r'^state\s+".+"\s+as\s+(\w+)$')
+TRANSITION = re.compile(r"^(\[\*\]|\w+)\s*-->\s*(\[\*\]|\w+)\s*(?::(.*))?$")
+STATE_OTHER = re.compile(r"^(direction\b|note\b|state\s+\w+\s*\{$|\}$)")
+
+RELATION = re.compile(r'^(\w+)\s+(?:"[^"]*"\s+)?\S*(?:--|\.\.)\S*\s+(?:"[^"]*"\s+)?(\w+)\s*(?::(.*))?$')
+CLASS = re.compile(r"^class\s+(\w+)")
+
+Problems = list[tuple[int, str]]
+Lines = list[tuple[int, str]]
+
+
+def markdown_files() -> list[Path]:
+    return sorted(
+        path
+        for path in ROOT.rglob("*.md")
+        if not SKIP_DIRS.intersection(path.relative_to(ROOT).parts)
+        # As in check-links.py: these are generated from the articles checked here, or are the site's own.
+        and not any(path.is_relative_to(ROOT / "site" / d) for d in ("content-src", "content", "test"))
+    )
+
+
+def undeclared(used: Lines, declared: set[str], how: str) -> Problems:
+    return [(number, f"{name} is used but never declared {how}") for number, name in used if name not in declared]
+
+
+def flowchart(lines: Lines) -> tuple[Problems, int]:
+    problems, boxes, used = [], set(), []
+    for number, text in lines:
+        node, edge = NODE.match(text), EDGE.match(text)
+        if FLOW_OTHER.match(text):
+            continue
+        if node:
+            name, shape, label, kind = node.groups()
+            boxes.add(name)
+            if kind not in SHAPES:
+                problems.append((number, f"box {name} needs a kind: :::person, :::internal, :::external, :::store or :::queue"))
+            elif SHAPES[kind] != shape:
+                problems.append((number, f"box {name} is a {kind}, which is drawn as {name}{DRAWN[kind]}:::{kind}"))
+            if "<br/>" not in label:
+                problems.append((number, f"box {name} needs a second line after `<br/>` saying what it does or what it runs on"))
+        elif edge:
+            source, label, target = edge.groups()
+            used += [(number, source), (number, target)]
+            if not (label or "").strip():
+                problems.append(
+                    (number, f"the arrow from {source} to {target} needs a label: a verb and what travels, as in `a -->|sends the query| b`")
+                )
+        else:
+            problems.append((number, f"`{text}` {HOUSE}"))
+    return problems + undeclared(used, boxes, "as a box"), len(boxes)
+
+
+def sequence(lines: Lines) -> tuple[Problems, int]:
+    problems, participants, used = [], set(), []
+    for number, text in lines:
+        participant, message = PARTICIPANT.match(text), MESSAGE.match(text)
+        if SEQUENCE_OTHER.match(text):
+            continue
+        if participant:
+            participants.add(participant.group(1))
+        elif message:
+            source, target, label = message.groups()
+            used += [(number, source), (number, target)]
+            if not (label or "").strip():
+                problems.append((number, f"the message from {source} to {target} needs a label after a colon"))
+        else:
+            problems.append((number, f"`{text}` {HOUSE}"))
+    return problems + undeclared(used, participants, "with `participant` or `actor`"), len(participants)
+
+
+def states(lines: Lines) -> tuple[Problems, int]:
+    problems, found = [], set()
+    for number, text in lines:
+        state, transition = STATE.match(text), TRANSITION.match(text)
+        if STATE_OTHER.match(text):
+            continue
+        if state:
+            found.add(state.group(1))
+        elif transition:
+            source, target, label = transition.groups()
+            found.update({source, target} - {"[*]"})
+            if "[*]" not in (source, target) and not (label or "").strip():
+                problems.append((number, f"the transition from {source} to {target} needs a label after a colon saying what causes it"))
+        else:
+            problems.append((number, f"`{text}` {HOUSE}"))
+    return problems, len(found)
+
+
+def classes(lines: Lines) -> tuple[Problems, int]:
+    """Only relations and class names are read; the members inside a class are left alone."""
+    problems, found = [], set()
+    for number, text in lines:
+        relation = RELATION.match(text)
+        if relation:
+            source, target, label = relation.groups()
+            found.update({source, target})
+            if not (label or "").strip():
+                problems.append((number, f"the relation from {source} to {target} needs a label after a colon"))
+        found.update(CLASS.findall(text))
+    return problems, len(found)
+
+
+GRAMMARS = {"flowchart": flowchart, "sequenceDiagram": sequence, "stateDiagram-v2": states, "classDiagram": classes}
+
+
+def check(body: str, fence: int, following: str) -> Problems | None:
+    """The problems of one Mermaid block, or None when it is not an architecture diagram."""
+    problems, title = [], None
+    front = FRONT_MATTER.match(body)
+    if front:
+        stated = TITLE.search(front.group(1))
+        if stated:
+            title = stated.group(1)
+            if len(title) > 1 and title[0] == title[-1] == '"':
+                title = title[1:-1]
+            else:
+                problems.append((fence, "put the title in double quotes; Mermaid cannot read a bare title with a colon in it"))
+        body = "\n" * body.count("\n", 0, front.end()) + body[front.end() :]
+    lines = [(fence + offset, text.strip()) for offset, text in enumerate(body.split("\n"), start=1)]
+    lines = [(number, text) for number, text in lines if text and not text.startswith("%%")]
+    kind = lines[0][1].split()[0] if lines else ""
+    if title is None and kind not in ALWAYS_CHECKED:
+        return None
+
+    level, _, scope = (title or "").partition(":")
+    if title is None:
+        problems.append((fence, 'needs a title in its front matter, such as `title: "Sequence: one search request"`'))
+    elif level not in LEVELS or not scope.strip():
+        problems.append(
+            (fence, f"the title must be a level and a scope, such as `Containers: sportsbook search`; the levels are {', '.join(LEVELS)}")
+        )
+    elif kind in GRAMMARS and LEVELS[level] != kind:
+        problems.append((fence, f"a {level} diagram is drawn as a {LEVELS[level]}, not a {kind}"))
+
+    if kind in GRAMMARS:
+        found, boxes = GRAMMARS[kind](lines[1:])
+        problems += found
+        if boxes > MAX_BOXES:
+            problems.append((fence, f"has {boxes} boxes; the limit is {MAX_BOXES}, so split it or zoom in a level"))
+        texts = [text for _, text in lines]
+        if any(text.endswith(":::external") for text in texts) and not any(text.startswith(DASHED) for text in texts):
+            problems.append((fence, f"has an :::external box, so add the line `{DASHED} stroke-dasharray: 5 5` to draw it dashed"))
+    else:
+        problems.append((fence, f"`{kind}` is not an allowed type; use flowchart, sequenceDiagram, stateDiagram-v2 or classDiagram"))
+
+    if not re.search(r"^\s*\*\*Key:\*\*", following, re.MULTILINE):
+        problems.append((fence, "needs a paragraph starting `**Key:**` after it, saying what each shape and line means"))
+    if not re.search(r"^\s*\*\*In words:\*\*", following, re.MULTILINE):
+        problems.append((fence, "needs a text version starting `**In words:**` after it, for readers who cannot see the picture"))
+    return problems
+
+
+def main() -> int:
+    problems = []
+    checked = 0
+    for path in markdown_files():
+        text = path.read_text(encoding="utf-8")
+        for block in BLOCK.finditer(text):
+            found = check(block.group(1), text.count("\n", 0, block.start()) + 1, block.group(2))
+            if found is not None:
+                checked += 1
+                problems += [f"{path.relative_to(ROOT)}:{number}: {message}" for number, message in sorted(found)]
+    for problem in problems:
+        print(problem)
+    print(f"{checked} architecture diagrams checked, {len(problems)} problems")
+    return 1 if problems else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

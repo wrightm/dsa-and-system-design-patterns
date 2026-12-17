@@ -27,6 +27,7 @@ Fill every section of the template. The standard:
 - **Decisions come with their cost** and the alternative that was not taken.
 - **Plain language.** Short sentences, the plain word over the clever one, a term explained the first time it appears.
 - **Standard Markdown only.** Mermaid for diagrams. No GitHub-only alert syntax, because the same file is built into the website.
+- **Architecture diagrams follow the house rules** in "Drawing an architecture diagram" below.
 - **Prerequisites are linked.** If a prerequisite has no article yet, link its catalogue file and give a short primer in place.
 
 The [hash map article](data-structures/src/main/java/learn/ds/hashmap/README.md) is the reference for tone and depth.
@@ -34,7 +35,7 @@ The [hash map article](data-structures/src/main/java/learn/ds/hashmap/README.md)
 ## 4. Publish
 
 1. `./gradlew build` passes.
-2. `python3 scripts/check-links.py` and `python3 scripts/check-docs.py` pass.
+2. `python3 scripts/check-links.py`, `python3 scripts/check-diagrams.py` and `python3 scripts/check-docs.py` pass.
 3. In the article's front matter set `status: published`, the `date`, a one-sentence `summary`, and the next free `series` number.
 4. Tick the entry in the catalogue and link its name to the article.
 5. Add the article to the table in the root README.
@@ -81,10 +82,24 @@ The first command runs the tests; `python3 -m unittest discover -s scripts/tests
 - the table of `pnpm verify` steps differing from the script;
 - a file or folder named in backticks that does not exist;
 - a Java, pnpm or coverage version that differs from the one the build pins;
-- a gate (the link check, the document check, the tests of the scripts) that no workflow runs;
+- a gate (the link check, the diagram check, the document check, the tests of the scripts) that no workflow runs;
 - a stage's item count or the weekend total in `docs/roadmap.md` differing from `docs/weekend-plan.md`, or fewer than one Review item in four from the first Build item on.
 
 The script checks facts, not prose. Whether an explanation still reads true is for the author and the reviewer, and the pull request template asks.
+
+## Drawing an architecture diagram
+
+A diagram of a system, a library or a request follows the [C4 model](https://c4model.com/): each picture sits at one level of zoom and says which. The full rules, with a template to copy for each type, are in [`.claude/skills/architecture-diagrams/SKILL.md`](.claude/skills/architecture-diagrams/SKILL.md); it is written for Claude sessions and reads just as well for a person.
+
+- **Pick one level.** Context (the system and who uses it), Containers (the things that run and the stores they use), Components (the parts inside one container), Code (classes), Sequence (one request over time) or States (the life of one thing). Never mix two levels in one picture.
+- **Title it** in the Mermaid front matter with the level and the scope, such as `title: "Containers: sportsbook search"`. The title is also what marks a block as an architecture diagram: a flowchart with no title, such as the steps of an algorithm, is not checked.
+- **Give every box a kind**, and the shape that goes with it: person, internal, external, store or queue. Its second line names what it does or what it runs on.
+- **Label every arrow** with a verb and what travels, in one direction.
+- **Nine boxes at most.** Past that, split the picture or zoom in a level.
+- **Follow it with a key and a text version**: a paragraph starting `**Key:**` and one starting `**In words:**`, so a reader who cannot see the picture loses nothing.
+- **Say what it is drawn from.** A diagram drawn by hand from reading the source says so and links the source at a pinned tag. Only a figure replayed from a trace may claim to show what the code did.
+
+`python3 scripts/check-diagrams.py` checks what a script can see of these and runs in CI. It cannot tell whether a picture mixes levels or whether a label is true; that is for the author and the reviewer.
 
 ## Adding an animation
 

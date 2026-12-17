@@ -32,6 +32,14 @@ Michael's questions are raw material for the articles. This is the most importan
 - Every behavioural claim points at a test in this repo. Every performance number comes from a JMH run recorded in the notes.
 - Plain language, British spelling, standard Markdown, Mermaid for diagrams. No GitHub-only alert syntax (the site build does not render it).
 
+## Diagrams
+
+- Before drawing a diagram of a system, a library or a request, use the `architecture-diagrams` skill (`.claude/skills/architecture-diagrams/SKILL.md`). It has the rules and a template for each type.
+- One level per diagram, named in its title: Context, Containers, Components, Code, Sequence or States. Every box has a kind and says what it runs on, every arrow has a label, and there are nine boxes at most.
+- Each diagram has a sentence before it saying what to look for, and a `**Key:**` and an `**In words:**` text version after it.
+- A diagram drawn from reading source says so and links the source at a pinned tag. Never present a hand-drawn diagram as recorded behaviour.
+- `python3 scripts/check-diagrams.py` must pass. It cannot see a mixed level or a wrong label, so read the diagram against the skill's checklist as well.
+
 ## Animations
 
 - An animation only ever shows state recorded from the real implementation. Traces come from a scenario test using `learn.trace` (the hash map's `HashMapScenarios` is the reference) and stills from `pnpm stills`. Never hand-draw an animation or hand-edit a `.trace.json` or its `.svg`.
@@ -41,7 +49,7 @@ Michael's questions are raw material for the articles. This is the most importan
 ## Starting and finishing a topic
 
 - Start with `scripts/new-topic.sh <module> <slug> "Title"`. Add the topic to `topics/` if it is missing.
-- A topic is not done, and its article is not `status: published`, until: `./gradlew build` passes, `python3 scripts/check-links.py` and `python3 scripts/check-docs.py` pass, `pnpm verify` passes from `site/`, and every template section is filled.
+- A topic is not done, and its article is not `status: published`, until: `./gradlew build` passes, `python3 scripts/check-links.py`, `python3 scripts/check-diagrams.py` and `python3 scripts/check-docs.py` pass, `pnpm verify` passes from `site/`, and every template section is filled.
 - On publishing: set `status`, `date`, `summary` and the next `series` number in the front matter; tick the catalogue entry and link it to the article; add a row to the table in the root `README.md`; draft `blog/linkedin/NNN-<slug>.md`. If the article has an animation, the post can carry a video rendered from the same trace with `pnpm video`, saved under `blog/linkedin/media/` (see `blog/linkedin/README.md`). Like the text, it is never posted without Michael's approval.
 - When a challenge solution in `challenges/` uses a topic, link it from that article's "Seen in" line, and link the article from the solution.
 
@@ -78,7 +86,7 @@ The site's tests are a gate, not a report. These hold for every change under `si
 `README.md`, `CONTRIBUTING.md`, `CLAUDE.md` and each module's `README.md` are part of every change, not a follow-up.
 
 - Before opening or updating a pull request, read the diff and ask of each guide: does anything it says about these files, commands, gates, versions or settings still hold? Fix it in the same pull request and say what you updated in the description.
-- `python3 scripts/check-docs.py` checks what a script can: module and article tables, catalogue index, `pnpm` commands, the `pnpm verify` steps, named paths, pinned versions, the gates the workflows run, and the weekend plan (the roadmap's item counts and weekend total, and one review in four). It runs in CI beside `scripts/check-links.py`. Run both before pushing.
+- `python3 scripts/check-docs.py` checks what a script can: module and article tables, catalogue index, `pnpm` commands, the `pnpm verify` steps, named paths, pinned versions, the gates the workflows run, and the weekend plan (the roadmap's item counts and weekend total, and one review in four). It runs in CI beside `scripts/check-links.py` and `scripts/check-diagrams.py`. Run all three before pushing.
 - When you add something a guide describes that the script could check but does not, add the check to `scripts/check-docs.py` in the same pull request.
 - The script cannot read prose. A passing check is not evidence the guides are accurate; reading them against the diff is.
 

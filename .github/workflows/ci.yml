@@ -23,6 +23,8 @@ jobs:
         run: ./gradlew build
       - name: Check relative links in Markdown
         run: python3 scripts/check-links.py
+      - name: Check architecture diagrams follow the house rules
+        run: python3 scripts/check-diagrams.py
       - name: Check the guides still describe the repo
         run: python3 scripts/check-docs.py
       - name: Test the scripts with 100% coverage

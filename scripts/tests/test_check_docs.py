@@ -36,7 +36,7 @@ Needs Java 25 and pnpm 10. Run `pnpm verify` from `site/`.
 
 CONTRIBUTING = """# Contributing
 
-Run `python3 scripts/check-links.py` and `python3 scripts/check-docs.py`.
+Run `python3 scripts/check-links.py`, `python3 scripts/check-diagrams.py` and `python3 scripts/check-docs.py`.
 The tests in `scripts/tests/` run with `pipx run coverage==7.17.5 run -m unittest discover -s scripts/tests`.
 
 `pnpm verify` runs these, in order:
@@ -67,6 +67,7 @@ PACKAGE = {
 
 WORKFLOW = """steps:
   - run: python3 scripts/check-links.py
+  - run: python3 scripts/check-diagrams.py
   - run: python3 scripts/check-docs.py
   - run: pipx run coverage==7.17.5 run -m unittest discover -s scripts/tests
 """
@@ -125,6 +126,7 @@ class CheckDocsTest(TempRepoTest):
         self.write("scripts/tests/test_check_docs.py")
         self.write("scripts/check-links.py")
         self.write("scripts/check-docs.py")
+        self.write("scripts/check-diagrams.py")
         self.write("topics/README.md", "- [Search](search.md)\n")
         self.write("topics/search.md", "# Search\n")
         self.write("data-structures/README.md", "# Data structures\n")
@@ -396,16 +398,21 @@ class CheckDocsTest(TempRepoTest):
         self.write(".github/workflows/notes.txt", "python3 scripts/check-docs.py\n")
         self.assertEqual(
             self.errors(docs.check_workflow_jobs),
-            [".github/workflows: no workflow runs scripts/check-docs.py", ".github/workflows: no workflow runs scripts/tests"],
+            [
+                ".github/workflows: no workflow runs scripts/check-diagrams.py",
+                ".github/workflows: no workflow runs scripts/check-docs.py",
+                ".github/workflows: no workflow runs scripts/tests",
+            ],
         )
 
     def test_a_gate_in_any_workflow_file_counts(self):
         self.write(".github/workflows/ci.yml", "run: python3 scripts/check-links.py\n")
         self.write(".github/workflows/docs.yml", "run: python3 scripts/check-docs.py\nrun: unittest discover -s scripts/tests\n")
+        self.write(".github/workflows/diagrams.yml", "run: python3 scripts/check-diagrams.py\n")
         self.assertEqual(self.errors(docs.check_workflow_jobs), [])
 
     def test_a_gate_contributing_does_not_mention_is_reported(self):
-        self.edit("CONTRIBUTING.md", "`python3 scripts/check-links.py` and ", "")
+        self.edit("CONTRIBUTING.md", "`python3 scripts/check-links.py`, ", "")
         self.assertEqual(
             self.errors(docs.check_workflow_jobs),
             ["CONTRIBUTING.md: does not mention scripts/check-links.py"],

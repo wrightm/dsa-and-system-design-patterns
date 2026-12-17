@@ -1,0 +1,303 @@
+"""Tests for scripts/check-diagrams.py."""
+
+from __future__ import annotations
+
+import unittest
+
+from support import REPO, TempRepoTest, captured, load, run_as_script
+
+diagrams = load("check-diagrams.py")
+
+KEY = "**Key:** rounded box, a person; plain box, software; cylinder, a data store."
+WORDS = "**In words:**\n\n- A customer sends a search request to the search API."
+HOUSE = "is not in the house style; see .claude/skills/architecture-diagrams/SKILL.md"
+
+CONTAINERS = """\
+---
+title: "Containers: sportsbook search"
+---
+flowchart LR
+    %% the people and systems outside the boundary come first
+    fan(["Customer<br/>searches from the app"]):::person
+    subgraph search["Sportsbook search"]
+        direction TB
+        api["Search API<br/>Java, Spring Boot"]:::internal
+        index[("Search index<br/>OpenSearch")]:::store
+        events{{"Event stream<br/>Kafka"}}:::queue
+    end
+    feed["Odds feed<br/>outside supplier"]:::external
+
+    fan -->|sends a search request| api
+    api ==>|runs the query| index
+    feed -.->|publishes price changes| events
+    classDef external stroke-dasharray: 5 5"""
+
+SEQUENCE = """\
+---
+title: "Sequence: one search request"
+---
+sequenceDiagram
+    autonumber
+    actor fan as Customer
+    participant api as Search API
+    participant index
+    fan->>+api: sends the search text
+    api-)index: runs the query
+    index-->>api: returns the ten best matches
+    Note over api,index: both hops are HTTP
+    alt nothing matched
+        api--xfan: returns an empty list
+    else
+        api-->>-fan: returns the matches
+    end"""
+
+STATES = """\
+---
+title: "States: the life of a segment"
+---
+stateDiagram-v2
+    direction LR
+    state "Held in memory" as buffered
+    state merging {
+    }
+    note right of buffered: not yet searchable
+    [*] --> buffered
+    buffered --> flushed: flush writes it to disk
+    flushed --> merging: the merge policy picks it
+    merging --> [*]"""
+
+CODE = """\
+---
+title: "Code: writing a document"
+---
+classDiagram
+    class IndexWriter {
+        +addDocument(doc)
+    }
+    class Codec
+    IndexWriter --> DocumentsWriter : hands each document to
+    DocumentsWriter "1" ..> "many" Codec : writes segments with"""
+
+
+def fenced(block: str, key: str = KEY, words: str = WORDS) -> str:
+    return f"# A\n\nBefore.\n\n```mermaid\n{block}\n```\n\n{key}\n\n{words}\n"
+
+
+class CheckDiagramsTest(TempRepoTest):
+    module = diagrams
+
+    def check(self) -> tuple[int, list[str]]:
+        return captured(diagrams.main)
+
+    def problems(self, block: str, **parts: str) -> list[str]:
+        self.write("a.md", fenced(block, **parts))
+        code, printed = self.check()
+        self.assertEqual(code, 1 if printed[:-1] else 0)
+        return printed[:-1]
+
+    # What passes
+
+    def test_a_diagram_of_each_allowed_type_passes(self):
+        for name, block in (("containers", CONTAINERS), ("sequence", SEQUENCE), ("states", STATES), ("code", CODE)):
+            self.write(f"{name}.md", fenced(block))
+        self.assertEqual(self.check(), (0, ["4 architecture diagrams checked, 0 problems"]))
+
+    def test_a_flowchart_with_no_title_is_not_an_architecture_diagram(self):
+        self.write("a.md", "```mermaid\nflowchart LR\n    K[\"key\"] --> H[\"hash\"]\n```\n")
+        self.assertEqual(self.check(), (0, ["0 architecture diagrams checked, 0 problems"]))
+
+    def test_an_empty_block_and_other_code_are_ignored(self):
+        self.write("a.md", "```mermaid\n```\n\n```java\nint a = 1;\n```\n")
+        self.assertEqual(self.check(), (0, ["0 architecture diagrams checked, 0 problems"]))
+
+    def test_a_diagram_indented_inside_a_list_is_still_checked(self):
+        indented = "\n".join("  " + line for line in f"```mermaid\n{SEQUENCE}\n```\n\n{KEY}\n\n{WORDS}".split("\n"))
+        self.write("a.md", f"- A step:\n\n{indented}\n")
+        self.assertEqual(self.check(), (0, ["1 architecture diagrams checked, 0 problems"]))
+
+    def test_generated_and_vendored_folders_are_skipped(self):
+        for folder in ("node_modules/x", "build", "site/content", "site/content-src", "site/test"):
+            self.write(f"{folder}/a.md", "```mermaid\nsequenceDiagram\n```\n")
+        self.assertEqual(self.check(), (0, ["0 architecture diagrams checked, 0 problems"]))
+
+    # Title, type, key and text version
+
+    def test_a_sequence_state_or_class_diagram_needs_a_title(self):
+        for kind in ("sequenceDiagram", "stateDiagram-v2", "classDiagram"):
+            with self.subTest(kind=kind):
+                self.assertEqual(
+                    self.problems(kind),
+                    ['a.md:5: needs a title in its front matter, such as `title: "Sequence: one search request"`'],
+                )
+
+    def test_front_matter_with_no_title_is_reported(self):
+        self.assertEqual(
+            self.problems("---\nconfig:\n  look: classic\n---\nsequenceDiagram")[0][:27], "a.md:5: needs a title in it"
+        )
+
+    def test_a_title_must_be_in_double_quotes(self):
+        block = CONTAINERS.replace('"Containers: sportsbook search"', "Containers: sportsbook search")
+        self.assertEqual(
+            self.problems(block),
+            ["a.md:5: put the title in double quotes; Mermaid cannot read a bare title with a colon in it"],
+        )
+
+    def test_a_title_must_start_with_a_level_and_name_a_scope(self):
+        expected = [
+            "a.md:5: the title must be a level and a scope, such as `Containers: sportsbook search`;"
+            " the levels are Context, Containers, Components, Code, Sequence, States"
+        ]
+        for title in ("How search works", "Overview: search", "Containers:", "Containers: "):
+            with self.subTest(title=title):
+                self.assertEqual(self.problems(CONTAINERS.replace("Containers: sportsbook search", title)), expected)
+
+    def test_the_level_decides_the_type_of_diagram(self):
+        self.assertEqual(
+            self.problems(SEQUENCE.replace("Sequence:", "Containers:")),
+            ["a.md:5: a Containers diagram is drawn as a flowchart, not a sequenceDiagram"],
+        )
+
+    def test_a_type_outside_the_allowed_ones_is_reported_once(self):
+        self.assertEqual(
+            self.problems('---\ntitle: "Containers: search"\n---\ngraph LR\n    a --> b'),
+            ["a.md:5: `graph` is not an allowed type; use flowchart, sequenceDiagram, stateDiagram-v2 or classDiagram"],
+        )
+
+    def test_a_titled_block_with_nothing_drawn_is_reported(self):
+        self.assertEqual(
+            self.problems('---\ntitle: "Containers: search"\n---')[0][:42], "a.md:5: `` is not an allowed type; use flo"
+        )
+
+    def test_a_key_and_a_text_version_must_follow_the_diagram(self):
+        self.assertEqual(
+            self.problems(SEQUENCE, key="Some other paragraph.", words="And another."),
+            [
+                "a.md:5: needs a paragraph starting `**Key:**` after it, saying what each shape and line means",
+                "a.md:5: needs a text version starting `**In words:**` after it, for readers who cannot see the picture",
+            ],
+        )
+
+    def test_the_key_of_a_later_section_or_diagram_does_not_count(self):
+        for between in ("## Next section", "```mermaid\nflowchart LR\n```"):
+            with self.subTest(between=between):
+                self.write("a.md", f"```mermaid\n{SEQUENCE}\n```\n\n{between}\n\n{KEY}\n\n{WORDS}\n")
+                self.assertEqual(self.check()[1][-1], "1 architecture diagrams checked, 2 problems")
+
+    # Flowcharts: context, containers and components
+
+    def test_a_box_needs_a_kind_from_the_key(self):
+        expected = "a.md:14: box api needs a kind: :::person, :::internal, :::external, :::store or :::queue"
+        for kind in ("", ":::service"):
+            with self.subTest(kind=kind):
+                block = CONTAINERS.replace('"Search API<br/>Java, Spring Boot"]:::internal', f'"Search API<br/>Java, Spring Boot"]{kind}')
+                self.assertEqual(self.problems(block), [expected])
+
+    def test_the_shape_of_a_box_must_match_its_kind(self):
+        block = CONTAINERS.replace('index[("Search index<br/>OpenSearch")]', 'index["Search index<br/>OpenSearch"]')
+        self.assertEqual(self.problems(block), ['a.md:15: box index is a store, which is drawn as index[("...")]:::store'])
+
+    def test_a_box_says_what_it_is_on_a_second_line(self):
+        block = CONTAINERS.replace("Search API<br/>Java, Spring Boot", "Search API")
+        self.assertEqual(
+            self.problems(block),
+            ["a.md:14: box api needs a second line after `<br/>` saying what it does or what it runs on"],
+        )
+
+    def test_every_arrow_needs_a_label(self):
+        expected = ["a.md:20: the arrow from fan to api needs a label: a verb and what travels, as in `a -->|sends the query| b`"]
+        for arrow in ("fan --> api", "fan -->|| api", "fan -->|  | api"):
+            with self.subTest(arrow=arrow):
+                self.assertEqual(self.problems(CONTAINERS.replace("fan -->|sends a search request| api", arrow)), expected)
+
+    def test_an_arrow_must_join_declared_boxes(self):
+        block = CONTAINERS.replace("api ==>|runs the query| index", "api ==>|runs the query| idx")
+        self.assertEqual(self.problems(block), ["a.md:21: idx is used but never declared as a box"])
+
+    def test_a_flowchart_line_outside_the_house_style_is_reported(self):
+        block = CONTAINERS + '\n    api --> index --> events\n    click api "https://example.org"'
+        self.assertEqual(
+            self.problems(block),
+            [f"a.md:24: `api --> index --> events` {HOUSE}", f'a.md:25: `click api "https://example.org"` {HOUSE}'],
+        )
+
+    def test_an_outside_box_needs_the_dashed_border_the_key_describes(self):
+        dashed = "\n    classDef external stroke-dasharray: 5 5"
+        self.assertEqual(
+            self.problems(CONTAINERS.replace(dashed, "")),
+            ["a.md:5: has an :::external box, so add the line `classDef external stroke-dasharray: 5 5` to draw it dashed"],
+        )
+        self.assertEqual(self.problems(CONTAINERS.replace(dashed, "").replace(":::external", ":::internal")), [])
+
+    def test_more_than_nine_boxes_is_too_many(self):
+        nine = CONTAINERS + "".join(f'\n    extra{n}["Service {n}<br/>Java"]:::internal' for n in range(4))
+        self.assertEqual(self.problems(nine), [])
+        ten = nine + '\n    extra4["Service 4<br/>Java"]:::internal'
+        self.assertEqual(self.problems(ten), ["a.md:5: has 10 boxes; the limit is 9, so split it or zoom in a level"])
+
+    # Sequence diagrams
+
+    def test_a_message_needs_a_label(self):
+        expected = ["a.md:15: the message from api to index needs a label after a colon"]
+        for message in ("api-)index", "api-)index:", "api-)index:   "):
+            with self.subTest(message=message):
+                self.assertEqual(self.problems(SEQUENCE.replace("api-)index: runs the query", message)), expected)
+
+    def test_a_message_must_join_declared_participants(self):
+        block = SEQUENCE.replace("    participant index\n", "")
+        self.assertEqual(
+            self.problems(block),
+            [
+                "a.md:14: index is used but never declared with `participant` or `actor`",
+                "a.md:15: index is used but never declared with `participant` or `actor`",
+            ],
+        )
+
+    def test_a_sequence_line_outside_the_house_style_is_reported(self):
+        self.assertEqual(self.problems(SEQUENCE + "\n    create participant cache"), [f"a.md:23: `create participant cache` {HOUSE}"])
+
+    def test_more_than_nine_participants_is_too_many(self):
+        block = SEQUENCE + "".join(f"\n    participant p{n}" for n in range(7))
+        self.assertEqual(self.problems(block), ["a.md:5: has 10 boxes; the limit is 9, so split it or zoom in a level"])
+
+    # State diagrams
+
+    def test_a_transition_between_two_states_needs_a_label(self):
+        expected = ["a.md:16: the transition from buffered to flushed needs a label after a colon saying what causes it"]
+        for transition in ("buffered --> flushed", "buffered --> flushed:", "buffered --> flushed: "):
+            with self.subTest(transition=transition):
+                block = STATES.replace("buffered --> flushed: flush writes it to disk", transition)
+                self.assertEqual(self.problems(block), expected)
+
+    def test_a_state_line_outside_the_house_style_is_reported(self):
+        self.assertEqual(self.problems(STATES + "\n    flushed -> merging"), [f"a.md:19: `flushed -> merging` {HOUSE}"])
+
+    def test_more_than_nine_states_is_too_many(self):
+        block = STATES + "".join(f'\n    state "Extra {n}" as s{n}' for n in range(7))
+        self.assertEqual(self.problems(block), ["a.md:5: has 10 boxes; the limit is 9, so split it or zoom in a level"])
+
+    # Class diagrams
+
+    def test_a_relation_between_classes_needs_a_label(self):
+        expected = ["a.md:14: the relation from IndexWriter to DocumentsWriter needs a label after a colon"]
+        for relation in ("IndexWriter --> DocumentsWriter", "IndexWriter --> DocumentsWriter :", "IndexWriter --> DocumentsWriter :  "):
+            with self.subTest(relation=relation):
+                block = CODE.replace("IndexWriter --> DocumentsWriter : hands each document to", relation)
+                self.assertEqual(self.problems(block), expected)
+
+    def test_more_than_nine_classes_is_too_many(self):
+        block = CODE + "".join(f"\n    class Extra{n}" for n in range(7))
+        self.assertEqual(self.problems(block), ["a.md:5: has 10 boxes; the limit is 9, so split it or zoom in a level"])
+
+
+class RealRepoTest(unittest.TestCase):
+    def test_the_repo_itself_passes_and_the_skill_shows_one_of_each_type(self):
+        code, printed = run_as_script("check-diagrams.py")
+        self.assertEqual(code, 0, printed)
+        skill = (REPO / ".claude" / "skills" / "architecture-diagrams" / "SKILL.md").read_text(encoding="utf-8")
+        for kind in ("flowchart", "sequenceDiagram", "stateDiagram-v2", "classDiagram"):
+            with self.subTest(kind=kind):
+                self.assertIn(f"---\n{kind}", skill)
+
+
+if __name__ == "__main__":
+    unittest.main()
