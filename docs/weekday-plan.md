@@ -59,13 +59,13 @@ One new problem a day, each solved in `challenges/` with a line on why the patte
 - [x] W013 Problem: Remove the Kth Last Node From a Linked List (Medium) (done 2026-12-06)
 - [x] W014 Problem: Linked List Intersection (Easy) (done 2026-12-09)
 - [x] W015 Problem: LRU Cache (Hard) (done 2026-12-10)
-- [ ] W016 Problem: Palindromic Linked List (Easy)
-- [ ] W017 Problem: Flatten a Multi-Level Linked List (Medium)
+- [x] W016 Problem: Palindromic Linked List (Easy) (done 2026-12-16)
+- [x] W017 Problem: Flatten a Multi-Level Linked List (Medium) (done 2026-12-18)
 
 ### A4. Fast And Slow Pointers
 
-- [ ] W018 Problem: Linked List Loop (Easy)
-- [ ] W019 Problem: Linked List Midpoint (Easy)
+- [x] W018 Problem: Linked List Loop (Easy) (done 2026-12-18)
+- [x] W019 Problem: Linked List Midpoint (Easy) (done 2026-12-18)
 - [ ] W020 Problem: Happy Number (Medium)
 
 ### A5. Sliding Window
