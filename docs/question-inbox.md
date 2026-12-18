@@ -173,3 +173,23 @@ A follow-up to the `dev` list subscription. The answer: in Gmail, create a filte
 ### 2026-12-06: ok I have recieved this email
 
 He pasted the confirmation email from the list's manager program (not kept here: it carries his address and mail headers). It corrects two things Claude had said from memory. The list is moderated, so after the confirming reply the request goes to a moderator and the subscription is not immediate. And the program asks for one line or word of text in such messages so they are not treated as spam, so the reply should not be empty. The email also states that the list is archived in public for good and that posts cannot be removed.
+
+## AI agents, coding agents and assistants (no catalogue topic yet; research in `docs/research/agents/`)
+
+### 2026-12-18: can you create a new worktree from origin main I would like to look into the architecture of agents, coding factories, assistants and the open source and commercial options out there and the related CS topics that enable this technology
+
+He asked to begin by listing the open-source and commercial products and the technology, then the overall architecture and the supporting technologies, then deep dives into a few, and where it could all be going, supported by the latest research. He wants it deep, fact-checked and saved as documents, for learning and for a deep-dive series like the Lucene and OpenSearch one.
+
+Resolved by the research set in `docs/research/agents/` (started 2026-12-18): each document separates claims checked against a primary source from claims still to check.
+
+### 2026-12-18: Also can you generally look at AWS agentic AI offering https://aws.amazon.com/ai/agentic-ai/ and look to understand what they are doing here too.
+
+Being answered in `docs/research/agents/06-aws-agentic-ai.md`: the offering layer by layer (Bedrock, AgentCore, Strands, Nova Act, Kiro, Q, Transform, Marketplace), how AgentCore Runtime works, a comparison with Google, Microsoft, OpenAI and Anthropic, AWS's strategy as its sources state it, and its links to OpenSearch.
+
+### 2026-12-18: also add Google and Microsoft agent offerings
+
+Being answered in `docs/research/agents/07-google-agentic-ai.md` and `08-microsoft-agentic-ai.md`, built the same way as the AWS document so the three can be compared.
+
+### 2026-12-18: yes do the three-cloud comparison and commit it
+
+Done in `docs/research/agents/09-three-cloud-comparison.md`, built only from 06, 07 and 08 with each row linked to its source section. Its main finding: all three now sell the same shape (open SDK, session-isolated runtime, MCP tool gateway, managed memory, an identity per agent) and differ in session length, billing, and how far identity reaches beyond their own cloud.
