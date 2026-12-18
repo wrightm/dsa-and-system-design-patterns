@@ -456,6 +456,39 @@ class CheckDiagramsTest(TempRepoTest):
         )
 
 
+    # Found by Copilot on the later commits
+
+    def test_a_closing_fence_may_be_longer_than_the_opening_one(self):
+        self.write("a.md", "```mermaid\nsequenceDiagram\n````\n\nAfter.\n")
+        self.assertEqual(self.check()[1][-1], "1 architecture diagrams checked, 3 problems")
+
+    def test_two_boxes_and_an_arrow_on_one_line_are_reported(self):
+        line = 'api["API<br/>Java"]:::internal --> worker["Worker<br/>Java"]:::internal'
+        self.assertEqual(self.problems(CONTAINERS + f"\n    {line}"), [f"a.md:24: `{line}` {HOUSE}"])
+
+    def test_a_second_statement_after_a_semicolon_is_reported(self):
+        for block, line in (
+            (CONTAINERS, "direction LR; api --> index"),
+            (CONTAINERS, 'subgraph more["More"]; api --> index'),
+            (SEQUENCE, "loop each hit; api->>index"),
+            (STATES, "direction LR; a --> b"),
+            (STATES, "note right of flushed; a --> b"),
+            (CODE, "direction LR; A --> B"),
+            (CODE, 'note "x"; A --> B'),
+        ):
+            with self.subTest(line=line):
+                self.assertEqual(self.problems(block + f"\n    {line}"), [f"a.md:{block.count(chr(10)) + 7}: `{line}` {HOUSE}"])
+
+    def test_a_frame_may_have_no_name_of_its_own(self):
+        self.assertEqual(self.problems(CONTAINERS.replace('subgraph search["Sportsbook search"]', "subgraph search")), [])
+
+    def test_an_example_inside_another_code_block_is_not_a_diagram(self):
+        for opener, closer in (("````markdown", "````"), ("~~~text", "~~~~")):
+            with self.subTest(opener=opener):
+                self.write("a.md", f"{opener}\n```mermaid\nsequenceDiagram\n```\n{closer}\n\n```mermaid\nsequenceDiagram\n```\n")
+                self.assertEqual(self.check()[1][-1], "1 architecture diagrams checked, 3 problems")
+
+
 class RealRepoTest(unittest.TestCase):
     def test_the_repo_itself_passes_and_the_skill_shows_one_of_each_type(self):
         code, printed = run_as_script("check-diagrams.py")

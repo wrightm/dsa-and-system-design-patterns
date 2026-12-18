@@ -46,35 +46,38 @@ HOUSE = "is not in the house style; see .claude/skills/architecture-diagrams/SKI
 
 # A fence of backticks or tildes, then the text after it up to the next fence, heading or rule.
 BLOCK = re.compile(
-    r"^[ \t]*(`{3,}|~{3,})mermaid(?:[ \t][^\n]*)?\n(.*?)^[ \t]*\1[ \t]*$"
+    r"^[ \t]*(`{3,}|~{3,})mermaid(?:[ \t][^\n]*)?\n(.*?)^[ \t]*\1[`~]*[ \t]*$"
     r"(.*?)(?=^[ \t]*(?:```|~~~)|^[ \t]*#|^[ \t]*(?:-{3,}|\*{3,}|_{3,}|={3,})[ \t]*$|\Z)",
     re.MULTILINE | re.DOTALL,
 )
 # Any line that opens a Mermaid block, including the ways BLOCK cannot read.
+# The line that opens or closes any fenced block, with whatever follows the fence on that line.
+FENCE_LINE = re.compile(r"^[ \t>]*(`{3,}|~{3,})(.*)$")
 FENCE = re.compile(r"^[ \t>]*(?:`{3,}|~{3,})[ \t]*mermaid\b", re.MULTILINE | re.IGNORECASE)
 FRONT_MATTER = re.compile(r"\A\s*---[ \t]*\n(.*?)^[ \t]*---[ \t]*(?:\n|\Z)", re.MULTILINE | re.DOTALL)
 TITLE = re.compile(r"^title:[ \t]*(.*?)[ \t]*$", re.MULTILINE)
 
-NODE = re.compile(r'^(\w+)(\(\[|\[\(|\{\{|\[)"(.+)"(\]\)|\)\]|\}\}|\])(?::::(\w+))?$')
+NODE = re.compile(r'^(\w+)(\(\[|\[\(|\{\{|\[)"([^"]+)"(\]\)|\)\]|\}\}|\])(?::::(\w+))?$')
 EDGE = re.compile(r"^(\w+)\s*(?:-->|-\.->|==>)\s*(?:\|([^|]*)\|)?\s*(\w+)$")
 FRAME = re.compile(r"^subgraph\s+(\w+)")
-FLOW_OTHER = re.compile(rf"^(subgraph\b|direction\b|{DASHED}$|end$)")
+DIRECTION = r"direction\s+(?:LR|RL|TB|TD|BT)$"
+FLOW_OTHER = re.compile(rf'^(subgraph\s+\w+(?:\["[^"]*"\])?$|{DIRECTION}|{DASHED}$|end$)')
 
 PARTICIPANT = re.compile(r"^(?:participant|actor)\s+(\w+)(?:\s+as\s+.+)?$")
 MESSAGE = re.compile(r"^(\w+)\s*-{1,2}(?:>>|>|x|\))\s*[+-]?(\w+)\s*(?::(.*))?$")
 NOTE = re.compile(r"^Note\s+(?:over|left of|right of)\s+(\w+)(?:\s*,\s*(\w+))?\s*:")
 ACTIVATION = re.compile(r"^(?:de)?activate\s+(\w+)$")
-SEQUENCE_OTHER = re.compile(r"^((loop|alt|else|opt|par|and|rect|break|critical|option)\b|autonumber$|end$)")
+SEQUENCE_OTHER = re.compile(r"^((loop|alt|else|opt|par|and|rect|break|critical|option)\b[^;]*$|autonumber$|end$)")
 
 STATE = re.compile(r'^state\s+(?:".+"\s+as\s+(\w+)|(\w+)\s*\{)$')
 TRANSITION = re.compile(r"^(\[\*\]|\w+)\s*-->\s*(\[\*\]|\w+)\s*(?::(.*))?$")
-STATE_OTHER = re.compile(r"^(direction\b|note\b|\}$)")
+STATE_OTHER = re.compile(rf"^({DIRECTION}|note\b[^;]*$|\}}$)")
 
 RELATION = re.compile(
     r'^(\w+)\s*(?:"[^"]*"\s*)?(?:<\||\*|<|o(?=[-.]))?(?:--|\.\.)(?:\|>|\*|>|o(?=\s))?\s*(?:"[^"]*"\s*)?(\w+)\s*(?::(.*))?$'
 )
 CLASS = re.compile(r"^class\s+(\w+)\s*(\{)?$")
-CLASS_OTHER = re.compile(r"^(direction|note)\b")
+CLASS_OTHER = re.compile(rf"^({DIRECTION}|note\b[^;]*$)")
 
 Problems = list[tuple[int, str]]
 Lines = list[tuple[int, str]]
@@ -88,6 +91,23 @@ def markdown_files() -> list[Path]:
         # As in check-links.py: these are generated from the articles checked here, or are the site's own.
         and not any(path.is_relative_to(ROOT / "site" / d) for d in ("content-src", "content", "test"))
     )
+
+
+def outside_code(text: str) -> str:
+    """The text with the inside of every fenced block that is not Mermaid blanked, so an example of a diagram is not read as one."""
+    kept, fence, mermaid = [], None, False
+    for line in text.split("\n"):
+        found = FENCE_LINE.match(line)
+        if fence is None:
+            if found:
+                fence, mermaid = found.group(1), found.group(2).strip().lower().startswith("mermaid")
+            kept.append(line)
+        elif found and found.group(1).startswith(fence) and not found.group(2).strip():
+            fence = None
+            kept.append(line)
+        else:
+            kept.append(line if mermaid else "")
+    return "\n".join(kept)
 
 
 def undeclared(used: Lines, declared: set[str], how: str) -> Problems:
@@ -240,7 +260,7 @@ def main() -> int:
     problems = []
     checked = 0
     for path in markdown_files():
-        text = path.read_text(encoding="utf-8")
+        text = outside_code(path.read_text(encoding="utf-8"))
         read = set()
         for block in BLOCK.finditer(text):
             read.add(block.start())
