@@ -73,7 +73,7 @@ High level only. The point is a map of both systems, good enough to know where a
 
 What to read for P001 to P005 and P010, in order, is in the [Lucene reading list](../search/notes/lucene-reading.md).
 
-- [ ] P001 Set up Lucene: JDK 25, fork and clone `apache/lucene`, run `./gradlew check`, then one test class on its own. Subscribe to the `dev@lucene.apache.org` list.
+- [x] P001 Set up Lucene: JDK 25, fork and clone `apache/lucene`, run `./gradlew check`, then one test class on its own. Subscribe to the `dev@lucene.apache.org` list. (done 2026-12-12)
 - [ ] P002 Study: what a search engine does, end to end. Document, analysis, inverted index, query, scoring, top k. Index a folder of text files with Lucene's demo module and search it. One page of notes.
 - [ ] P003 Study: how Lucene stores an index. The index writer, segments, flush, commit, merge, readers and codecs. Open the index from P002 in Luke and name what each file holds.
 - [ ] P004 Study: how Lucene answers a query. From a query to a scorer to a collector, and where BM25 comes in. Step through one term query in the debugger.
