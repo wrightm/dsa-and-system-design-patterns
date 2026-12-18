@@ -489,6 +489,20 @@ class CheckDiagramsTest(TempRepoTest):
                 self.assertEqual(self.check()[1][-1], "1 architecture diagrams checked, 3 problems")
 
 
+    def test_a_closing_fence_is_made_of_the_opening_character_only(self):
+        self.write("a.md", f"```mermaid\n{SEQUENCE}\n```~\n\n{KEY}\n\n{WORDS}\n")
+        self.assertEqual(
+            self.check(),
+            (
+                1,
+                [
+                    "a.md:1: a Mermaid fence the check cannot read; put ```mermaid on a line of its own, outside any blockquote",
+                    "0 architecture diagrams checked, 1 problems",
+                ],
+            ),
+        )
+
+
 class RealRepoTest(unittest.TestCase):
     def test_the_repo_itself_passes_and_the_skill_shows_one_of_each_type(self):
         code, printed = run_as_script("check-diagrams.py")

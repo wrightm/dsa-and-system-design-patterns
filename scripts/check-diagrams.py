@@ -46,7 +46,7 @@ HOUSE = "is not in the house style; see .claude/skills/architecture-diagrams/SKI
 
 # A fence of backticks or tildes, then the text after it up to the next fence, heading or rule.
 BLOCK = re.compile(
-    r"^[ \t]*(`{3,}|~{3,})mermaid(?:[ \t][^\n]*)?\n(.*?)^[ \t]*\1[`~]*[ \t]*$"
+    r"^[ \t]*((`|~)\2{2,})mermaid(?:[ \t][^\n]*)?\n(.*?)^[ \t]*\1\2*[ \t]*$"
     r"(.*?)(?=^[ \t]*(?:```|~~~)|^[ \t]*#|^[ \t]*(?:-{3,}|\*{3,}|_{3,}|={3,})[ \t]*$|\Z)",
     re.MULTILINE | re.DOTALL,
 )
@@ -264,7 +264,7 @@ def main() -> int:
         read = set()
         for block in BLOCK.finditer(text):
             read.add(block.start())
-            found = check(block.group(2), text.count("\n", 0, block.start()) + 1, block.group(3))
+            found = check(block.group(3), text.count("\n", 0, block.start()) + 1, block.group(4))
             if found is not None:
                 checked += 1
                 problems += [f"{path.relative_to(ROOT)}:{number}: {message}" for number, message in sorted(found)]
