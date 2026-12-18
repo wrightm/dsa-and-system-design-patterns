@@ -35,7 +35,7 @@ LEVELS = {
     "States": "stateDiagram-v2",
 }
 # Left alone when they carry no title: the steps of an algorithm, and charts of data. Every other type is checked.
-LEFT_ALONE = ("", "flowchart", "graph", "pie", "gantt", "timeline", "mindmap", "journey", "gitGraph", "quadrantChart", "xychart-beta")
+LEFT_ALONE = ("", "flowchart", "graph", "pie", "gantt", "timeline", "mindmap", "journey", "gitGraph", "quadrantChart", "xychart", "xychart-beta", "sankey-beta", "radar-beta", "treemap-beta", "packet-beta")
 # The kind of each box in a flowchart, and the bracket that opens its shape.
 CLOSERS = {"([": "])", "[(": ")]", "{{": "}}", "[": "]"}
 SHAPES = {"person": "([", "internal": "[", "external": "[", "store": "[(", "queue": "{{"}
@@ -51,7 +51,7 @@ BLOCK = re.compile(
     re.MULTILINE | re.DOTALL,
 )
 # Any line that opens a Mermaid block, including the ways BLOCK cannot read.
-FENCE = re.compile(r"^[ \t>]*(?:`{3,}|~{3,})[ \t]*mermaid\b", re.MULTILINE)
+FENCE = re.compile(r"^[ \t>]*(?:`{3,}|~{3,})[ \t]*mermaid\b", re.MULTILINE | re.IGNORECASE)
 FRONT_MATTER = re.compile(r"\A\s*---[ \t]*\n(.*?)^[ \t]*---[ \t]*(?:\n|\Z)", re.MULTILINE | re.DOTALL)
 TITLE = re.compile(r"^title:[ \t]*(.*?)[ \t]*$", re.MULTILINE)
 
@@ -161,10 +161,10 @@ def states(lines: Lines) -> tuple[Problems, int]:
 
 def classes(lines: Lines) -> tuple[Problems, int]:
     """The members between the braces of a class are left alone; every other line is read."""
-    problems, found, inside = [], set(), False
+    problems, found, inside = [], set(), None
     for number, text in lines:
         if inside:
-            inside = text != "}"
+            inside = None if text == "}" else inside
             continue
         relation, declared = RELATION.match(text), CLASS.match(text)
         if relation:
@@ -174,9 +174,11 @@ def classes(lines: Lines) -> tuple[Problems, int]:
                 problems.append((number, f"the relation from {source} to {target} needs a label after a colon"))
         elif declared:
             found.add(declared.group(1))
-            inside = bool(declared.group(2))
+            inside = (number, declared.group(1)) if declared.group(2) else None
         elif not CLASS_OTHER.match(text):
             problems.append((number, f"`{text}` {HOUSE}"))
+    if inside:
+        problems.append((inside[0], f"class {inside[1]} opens with `{{` and is never closed with `}}`"))
     return problems, len(found)
 
 

@@ -384,7 +384,7 @@ class CheckDiagramsTest(TempRepoTest):
                 self.assertEqual(self.check()[1][-1], "1 architecture diagrams checked, 3 problems")
 
     def test_a_fence_the_check_cannot_read_is_reported(self):
-        for opener in ("> ```mermaid", "``` mermaid"):
+        for opener in ("> ```mermaid", "``` mermaid", "```Mermaid"):
             with self.subTest(opener=opener):
                 self.write("a.md", f"Text.\n\n{opener}\n> sequenceDiagram\n> ```\n")
                 self.assertEqual(
@@ -422,7 +422,13 @@ class CheckDiagramsTest(TempRepoTest):
                 )
 
     def test_an_untitled_chart_is_not_an_architecture_diagram(self):
-        self.assertEqual(self.problems('pie\n    "a": 1'), [])
+        for kind in ("pie", "sankey-beta", "xychart", "radar-beta", "treemap-beta", "packet-beta"):
+            with self.subTest(kind=kind):
+                self.assertEqual(self.problems(f'{kind}\n    "a": 1'), [])
+
+    def test_a_class_left_open_is_reported(self):
+        block = CODE.replace("        +addDocument(doc)\n    }\n", "        +addDocument(doc)\n")
+        self.assertEqual(self.problems(block), ["a.md:10: class IndexWriter opens with `{` and is never closed with `}`"])
 
     def test_a_note_or_activation_must_name_a_declared_participant(self):
         self.assertEqual(
