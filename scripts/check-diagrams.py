@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import re
 import sys
+import textwrap
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -33,8 +34,8 @@ LEVELS = {
     "Sequence": "sequenceDiagram",
     "States": "stateDiagram-v2",
 }
-# Checked with or without a title, in any spelling: `stateDiagram` is as much a state diagram as `stateDiagram-v2`.
-ALWAYS_CHECKED = ("sequenceDiagram", "stateDiagram", "classDiagram")
+# Left alone when they carry no title: the steps of an algorithm, and charts of data. Every other type is checked.
+LEFT_ALONE = ("", "flowchart", "graph", "pie", "gantt", "timeline", "mindmap", "journey", "gitGraph", "quadrantChart", "xychart-beta")
 # The kind of each box in a flowchart, and the bracket that opens its shape.
 CLOSERS = {"([": "])", "[(": ")]", "{{": "}}", "[": "]"}
 SHAPES = {"person": "([", "internal": "[", "external": "[", "store": "[(", "queue": "{{"}
@@ -43,17 +44,27 @@ DRAWN = {"person": '(["..."])', "internal": '["..."]', "external": '["..."]', "s
 DASHED = "classDef external stroke-dasharray: 5 5"
 HOUSE = "is not in the house style; see .claude/skills/architecture-diagrams/SKILL.md"
 
-BLOCK = re.compile(r"^ *```mermaid[ \t]*\n(.*?)^ *```[ \t]*$(.*?)(?=^ *```|^#|\Z)", re.MULTILINE | re.DOTALL)
+# A fence of backticks or tildes, then the text after it up to the next fence, heading or rule.
+BLOCK = re.compile(
+    r"^[ \t]*(`{3,}|~{3,})mermaid(?:[ \t][^\n]*)?\n(.*?)^[ \t]*\1[ \t]*$"
+    r"(.*?)(?=^[ \t]*(?:```|~~~)|^[ \t]*#|^[ \t]*(?:-{3,}|\*{3,}|_{3,}|={3,})[ \t]*$|\Z)",
+    re.MULTILINE | re.DOTALL,
+)
+# Any line that opens a Mermaid block, including the ways BLOCK cannot read.
+FENCE = re.compile(r"^[ \t>]*(?:`{3,}|~{3,})[ \t]*mermaid\b", re.MULTILINE)
 FRONT_MATTER = re.compile(r"\A\s*---[ \t]*\n(.*?)^[ \t]*---[ \t]*(?:\n|\Z)", re.MULTILINE | re.DOTALL)
-TITLE = re.compile(r"^\s*title:\s*(.*?)\s*$", re.MULTILINE)
+TITLE = re.compile(r"^title:[ \t]*(.*?)[ \t]*$", re.MULTILINE)
 
 NODE = re.compile(r'^(\w+)(\(\[|\[\(|\{\{|\[)"(.+)"(\]\)|\)\]|\}\}|\])(?::::(\w+))?$')
 EDGE = re.compile(r"^(\w+)\s*(?:-->|-\.->|==>)\s*(?:\|([^|]*)\|)?\s*(\w+)$")
+FRAME = re.compile(r"^subgraph\s+(\w+)")
 FLOW_OTHER = re.compile(rf"^(subgraph\b|direction\b|{DASHED}$|end$)")
 
 PARTICIPANT = re.compile(r"^(?:participant|actor)\s+(\w+)(?:\s+as\s+.+)?$")
 MESSAGE = re.compile(r"^(\w+)\s*-{1,2}(?:>>|>|x|\))\s*[+-]?(\w+)\s*(?::(.*))?$")
-SEQUENCE_OTHER = re.compile(r"^((activate|deactivate|loop|alt|else|opt|par|and|rect|break|critical|option|Note)\b|autonumber$|end$)")
+NOTE = re.compile(r"^Note\s+(?:over|left of|right of)\s+(\w+)(?:\s*,\s*(\w+))?\s*:")
+ACTIVATION = re.compile(r"^(?:de)?activate\s+(\w+)$")
+SEQUENCE_OTHER = re.compile(r"^((loop|alt|else|opt|par|and|rect|break|critical|option)\b|autonumber$|end$)")
 
 STATE = re.compile(r'^state\s+(?:".+"\s+as\s+(\w+)|(\w+)\s*\{)$')
 TRANSITION = re.compile(r"^(\[\*\]|\w+)\s*-->\s*(\[\*\]|\w+)\s*(?::(.*))?$")
@@ -62,7 +73,8 @@ STATE_OTHER = re.compile(r"^(direction\b|note\b|\}$)")
 RELATION = re.compile(
     r'^(\w+)\s*(?:"[^"]*"\s*)?(?:<\||\*|<|o(?=[-.]))?(?:--|\.\.)(?:\|>|\*|>|o(?=\s))?\s*(?:"[^"]*"\s*)?(\w+)\s*(?::(.*))?$'
 )
-CLASS = re.compile(r"^class\s+(\w+)")
+CLASS = re.compile(r"^class\s+(\w+)\s*(\{)?$")
+CLASS_OTHER = re.compile(r"^(direction|note)\b")
 
 Problems = list[tuple[int, str]]
 Lines = list[tuple[int, str]]
@@ -83,9 +95,10 @@ def undeclared(used: Lines, declared: set[str], how: str) -> Problems:
 
 
 def flowchart(lines: Lines) -> tuple[Problems, int]:
-    problems, boxes, used = [], set(), []
+    problems, boxes, frames, used = [], set(), set(), []
     for number, text in lines:
         node, edge = NODE.match(text), EDGE.match(text)
+        frames.update(FRAME.findall(text))
         if node:
             name, shape, label, closer, kind = node.groups()
             boxes.add(name)
@@ -95,7 +108,7 @@ def flowchart(lines: Lines) -> tuple[Problems, int]:
                 problems.append((number, f"box {name} needs a kind: :::person, :::internal, :::external, :::store or :::queue"))
             elif SHAPES[kind] != shape:
                 problems.append((number, f"box {name} is a {kind}, which is drawn as {name}{DRAWN[kind]}:::{kind}"))
-            first, *rest = re.split(r"<br\s*/?>", label)
+            first, *rest = re.split(r"<br\s*/?>", label, flags=re.IGNORECASE)
             if not (first.strip() and rest and rest[0].strip()):
                 problems.append((number, f"box {name} needs a second line after `<br/>` saying what it does or what it runs on"))
         elif edge:
@@ -107,13 +120,15 @@ def flowchart(lines: Lines) -> tuple[Problems, int]:
                 )
         elif not FLOW_OTHER.match(text):
             problems.append((number, f"`{text}` {HOUSE}"))
-    return problems + undeclared(used, boxes, "as a box"), len(boxes)
+    framed = [(number, f"{name} is the frame round other boxes; draw the arrow to a box inside it") for number, name in used if name in frames]
+    return problems + framed + undeclared(used, boxes | frames, "as a box"), len(boxes)
 
 
 def sequence(lines: Lines) -> tuple[Problems, int]:
     problems, participants, used = [], set(), []
     for number, text in lines:
         participant, message = PARTICIPANT.match(text), MESSAGE.match(text)
+        named = NOTE.match(text) or ACTIVATION.match(text)
         if participant:
             participants.add(participant.group(1))
         elif message:
@@ -121,6 +136,8 @@ def sequence(lines: Lines) -> tuple[Problems, int]:
             used += [(number, source), (number, target)]
             if not (label or "").strip():
                 problems.append((number, f"the message from {source} to {target} needs a label after a colon"))
+        elif named:
+            used += [(number, name) for name in named.groups() if name]
         elif not SEQUENCE_OTHER.match(text):
             problems.append((number, f"`{text}` {HOUSE}"))
     return problems + undeclared(used, participants, "with `participant` or `actor`"), len(participants)
@@ -143,16 +160,23 @@ def states(lines: Lines) -> tuple[Problems, int]:
 
 
 def classes(lines: Lines) -> tuple[Problems, int]:
-    """Only relations and class names are read; the members inside a class are left alone."""
-    problems, found = [], set()
+    """The members between the braces of a class are left alone; every other line is read."""
+    problems, found, inside = [], set(), False
     for number, text in lines:
-        relation = RELATION.match(text)
+        if inside:
+            inside = text != "}"
+            continue
+        relation, declared = RELATION.match(text), CLASS.match(text)
         if relation:
             source, target, label = relation.groups()
             found.update({source, target})
             if not (label or "").strip():
                 problems.append((number, f"the relation from {source} to {target} needs a label after a colon"))
-        found.update(CLASS.findall(text))
+        elif declared:
+            found.add(declared.group(1))
+            inside = bool(declared.group(2))
+        elif not CLASS_OTHER.match(text):
+            problems.append((number, f"`{text}` {HOUSE}"))
     return problems, len(found)
 
 
@@ -161,28 +185,29 @@ GRAMMARS = {"flowchart": flowchart, "sequenceDiagram": sequence, "stateDiagram-v
 
 def check(body: str, fence: int, following: str) -> Problems | None:
     """The problems of one Mermaid block, or None when it is not an architecture diagram."""
-    problems, title = [], None
+    problems, title, bare = [], None, False
     front = FRONT_MATTER.match(body)
     if front:
-        stated = TITLE.search(front.group(1))
+        # Dedented, so a block indented under a list item still has its title at the top level.
+        stated = TITLE.search(textwrap.dedent(front.group(1)))
         if stated:
             title = stated.group(1)
-            if len(title) > 1 and title[0] == title[-1] == '"':
-                title = title[1:-1]
-            else:
-                problems.append((fence, "put the title in double quotes; Mermaid cannot read a bare title with a colon in it"))
+            bare = not (len(title) > 1 and title[0] == title[-1] == '"')
+            title = title if bare else title[1:-1]
         body = "\n" * body.count("\n", 0, front.end()) + body[front.end() :]
     lines = [(fence + offset, text.strip()) for offset, text in enumerate(body.split("\n"), start=1)]
     lines = [(number, text) for number, text in lines if text and not text.startswith("%%")]
     kind = lines[0][1].split()[0] if lines else ""
     if kind == "---":
         return [(fence, "the front matter opened with `---` is never closed with a second `---`")]
-    if title is None and not kind.startswith(ALWAYS_CHECKED):
+    if title is None and kind in LEFT_ALONE:
         return None
 
     level, _, scope = (title or "").partition(":")
     if title is None:
         problems.append((fence, 'needs a title in its front matter, such as `title: "Sequence: one search request"`'))
+    elif bare:
+        problems.append((fence, "put the title in double quotes; Mermaid cannot read a bare title with a colon in it"))
     elif level not in LEVELS or not scope.strip():
         problems.append(
             (fence, f"the title must be a level and a scope, such as `Containers: sportsbook search`; the levels are {', '.join(LEVELS)}")
@@ -214,11 +239,19 @@ def main() -> int:
     checked = 0
     for path in markdown_files():
         text = path.read_text(encoding="utf-8")
+        read = set()
         for block in BLOCK.finditer(text):
-            found = check(block.group(1), text.count("\n", 0, block.start()) + 1, block.group(2))
+            read.add(block.start())
+            found = check(block.group(2), text.count("\n", 0, block.start()) + 1, block.group(3))
             if found is not None:
                 checked += 1
                 problems += [f"{path.relative_to(ROOT)}:{number}: {message}" for number, message in sorted(found)]
+        problems += [
+            f"{path.relative_to(ROOT)}:{text.count(chr(10), 0, opener.start()) + 1}: "
+            "a Mermaid fence the check cannot read; put ```mermaid on a line of its own, outside any blockquote"
+            for opener in FENCE.finditer(text)
+            if opener.start() not in read
+        ]
     for problem in problems:
         print(problem)
     print(f"{checked} architecture diagrams checked, {len(problems)} problems")

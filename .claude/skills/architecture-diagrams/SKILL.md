@@ -50,12 +50,12 @@ Start at the widest level the reader has not yet seen. Zoom in with a new diagra
 
 ## 3. The house syntax
 
-The check reads only this subset of Mermaid, and reports any other line.
+The check reads only this subset of Mermaid, and reports any other line. Open the block with ` ```mermaid ` on a line of its own (it may be indented under a list item, but not inside a blockquote); a fence the check cannot read is reported. Any titled Mermaid block is checked, and so is an untitled one of any type except a flowchart or a chart of data (`pie`, `gantt`, `timeline` and the like), so Mermaid's own `C4Context` and `architecture-beta` types are reported: use the four types above.
 
-- **Flowcharts.** One box per line, in the forms above, with the boxes above the arrows (the check wants every box declared, though not where). Arrows one per line as `a -->|label| b`; `-.->` for something that happens later or in the background, `==>` for the main path if one needs picking out. `subgraph id["Name"]` … `end` draws the boundary of the system. `direction` and `%%` comments are allowed. A diagram with an `:::external` box must carry the line `classDef external stroke-dasharray: 5 5`, since a dashed border is all that tells it from an internal one; no other `classDef`. A flowchart cannot show order: if "first this, then that" matters, add a sequence diagram. No chained arrows (`a --> b --> c`), no boxes declared inside an arrow line, no `click`, no `style`.
-- **Sequence diagrams.** Declare each `participant` or `actor` first (`participant api as Search API`). Every message has text after a colon. Arrows: `->>` a request, `-->>` its reply, `-)` a message sent without waiting for a reply, `-x` one that fails. Name no participant after a keyword such as `par`, `opt` or `end`. `autonumber`, `Note`, `activate`, `deactivate`, `loop`, `alt`, `else`, `opt`, `par`, `and`, `rect`, `break`, `critical`, `option` and `end` are allowed.
+- **Flowcharts.** One box per line, in the forms above, with the boxes above the arrows (the check wants every box declared, though not where). Arrows one per line as `a -->|label| b`; `-.->` for something that happens later or in the background, `==>` for the main path if one needs picking out. `subgraph id["Name"]` … `end` draws the boundary of the system; an arrow goes to a box inside the frame, never to the frame itself. `direction` and `%%` comments are allowed. A diagram with an `:::external` box must carry the line `classDef external stroke-dasharray: 5 5`, since a dashed border is all that tells it from an internal one; no other `classDef`. A flowchart cannot show order: if "first this, then that" matters, add a sequence diagram. No chained arrows (`a --> b --> c`), no boxes declared inside an arrow line, no `click`, no `style`.
+- **Sequence diagrams.** Declare each `participant` or `actor` first (`participant api as Search API`). Every message has text after a colon. Arrows: `->>` a request, `-->>` its reply, `-)` a message sent without waiting for a reply, `-x` one that fails. Name no participant after a keyword such as `par`, `opt` or `end`. A `Note` (`over`, `left of` or `right of`), `activate` or `deactivate` names only declared participants. `autonumber`, `Note`, `activate`, `deactivate`, `loop`, `alt`, `else`, `opt`, `par`, `and`, `rect`, `break`, `critical`, `option` and `end` are allowed.
 - **State diagrams.** `state "Readable name" as id` for names with spaces. Every transition between two states has a label after a colon saying what causes it; the arrows from and to `[*]` need none. `state id {` … `}` groups states, and the group counts as a box.
-- **Class diagrams.** Every relation has a label after a colon, read from left to right. Show only the members the prose talks about.
+- **Class diagrams.** Declare a class as `class Name` or `class Name {` … `}` with its members on the lines between; the check leaves the members alone. Every relation is on a line of its own between two plain names, with a label after a colon, read from left to right. `direction` and `note` are allowed. No generics (`List~T~`), backtick names, `<<interface>>` lines or members written as `Name : +method()`. Show only the members the prose talks about.
 
 ## 4. Templates
 
@@ -103,7 +103,7 @@ flowchart LR
     api -->|runs the query| index
     feed -.->|publishes price changes| events
     indexer -.->|reads price changes| events
-    indexer -->|writes updated documents| index
+    indexer -.->|writes updated documents| index
     classDef external stroke-dasharray: 5 5
 ```
 

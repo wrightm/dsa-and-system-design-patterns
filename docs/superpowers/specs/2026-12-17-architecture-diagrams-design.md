@@ -38,8 +38,8 @@ One question and one level per diagram; a title of level and scope; every box wi
 
 ## Calls made while building (Claude's, not Michael's)
 
-- **What counts as an architecture diagram:** a Mermaid block with a title in its front matter, or any sequence, state or class diagram. An untitled flowchart is left alone, so the hash map article's algorithm flowcharts still pass.
-- **A strict subset of Mermaid.** The check reports any line it does not recognise in a flowchart, sequence or state diagram, rather than guessing. This rules out chained arrows and boxes declared inside an arrow line. Class diagrams are read loosely: only relations and class names.
+- **What counts as an architecture diagram:** a Mermaid block with a title in its front matter, or an untitled block of any type except a flowchart or a chart of data (pie, gantt, timeline and the like). An untitled flowchart is left alone, so the hash map article's algorithm flowcharts still pass; an untitled `C4Context` or `architecture-beta` block is reported.
+- **A strict subset of Mermaid.** The check reports any line it does not recognise, rather than guessing. This rules out chained arrows and boxes declared inside an arrow line. In a class diagram the members between a class's braces are the one thing left unread.
 - **Type follows level:** Context, Containers and Components are flowcharts; Code is a class diagram. Mermaid's own C4 diagram type is not used: Mermaid's documentation called it experimental when last read (not rechecked against the pinned 12.3.0), and it gives little control over layout.
 - **Internal and external boxes share a shape**; the template tells them apart with a dashed border and the system's frame, and the key says so.
 

@@ -178,7 +178,7 @@ class CheckDiagramsTest(TempRepoTest):
         )
 
     def test_the_key_of_a_later_section_or_diagram_does_not_count(self):
-        for between in ("## Next section", "```mermaid\nflowchart LR\n```"):
+        for between in ("## Next section", "```mermaid\nflowchart LR\n```", "---", "Other\n=====", "   ## Indented"):
             with self.subTest(between=between):
                 self.write("a.md", f"```mermaid\n{SEQUENCE}\n```\n\n{between}\n\n{KEY}\n\n{WORDS}\n")
                 self.assertEqual(self.check()[1][-1], "1 architecture diagrams checked, 2 problems")
@@ -249,6 +249,7 @@ class CheckDiagramsTest(TempRepoTest):
             [
                 "a.md:14: index is used but never declared with `participant` or `actor`",
                 "a.md:15: index is used but never declared with `participant` or `actor`",
+                "a.md:16: index is used but never declared with `participant` or `actor`",
             ],
         )
 
@@ -359,7 +360,7 @@ class CheckDiagramsTest(TempRepoTest):
                 self.assertEqual(self.problems(CONTAINERS.replace("Search API<br/>Java, Spring Boot", label)), expected)
 
     def test_any_spelling_of_the_line_break_is_read(self):
-        for line_break in ("<br>", "<br />"):
+        for line_break in ("<br>", "<br />", "<BR/>"):
             with self.subTest(line_break=line_break):
                 self.assertEqual(self.problems(CONTAINERS.replace("Search API<br/>", f"Search API{line_break}")), [])
 
@@ -371,6 +372,81 @@ class CheckDiagramsTest(TempRepoTest):
         self.assertEqual(
             self.problems(SEQUENCE, key=WORDS, words=KEY),
             ["a.md:5: needs a text version starting `**In words:**` after the key, for readers who cannot see the picture"],
+        )
+
+
+    # Found in the second review
+
+    def test_a_fence_written_another_way_is_still_found(self):
+        for opener, closer in (("\t```mermaid", "\t```"), ("~~~mermaid", "~~~"), ("````mermaid", "````"), ("```mermaid title=x", "```")):
+            with self.subTest(opener=opener):
+                self.write("a.md", f"- A step:\n\n{opener}\n\tsequenceDiagram\n{closer}\n")
+                self.assertEqual(self.check()[1][-1], "1 architecture diagrams checked, 3 problems")
+
+    def test_a_fence_the_check_cannot_read_is_reported(self):
+        for opener in ("> ```mermaid", "``` mermaid"):
+            with self.subTest(opener=opener):
+                self.write("a.md", f"Text.\n\n{opener}\n> sequenceDiagram\n> ```\n")
+                self.assertEqual(
+                    self.check(),
+                    (
+                        1,
+                        [
+                            "a.md:3: a Mermaid fence the check cannot read; put ```mermaid on a line of its own, outside any blockquote",
+                            "0 architecture diagrams checked, 1 problems",
+                        ],
+                    ),
+                )
+
+    def test_the_members_of_a_class_are_not_read_as_relations(self):
+        block = CODE.replace("+addDocument(doc)", "+addDocument(doc)\n        left -- right\n        a..b")
+        self.assertEqual(self.problems(block), [])
+
+    def test_a_class_line_outside_the_house_style_is_reported(self):
+        for line in ("List~T~ --> Codec", "class `My Class`", "Codec : +name()"):
+            with self.subTest(line=line):
+                self.assertEqual(self.problems(CODE + f"\n    {line}"), [f"a.md:16: `{line}` {HOUSE}"])
+
+    def test_notes_and_a_direction_are_allowed_in_a_class_diagram(self):
+        self.assertEqual(self.problems(CODE + '\n    direction LR\n    note for Codec "chosen per segment"'), [])
+
+    def test_an_untitled_diagram_of_another_architecture_type_is_reported(self):
+        for kind in ("C4Context", "architecture-beta", "block-beta", "erDiagram"):
+            with self.subTest(kind=kind):
+                self.assertEqual(
+                    self.problems(f"{kind}\n    x"),
+                    [
+                        f"a.md:5: `{kind}` is not an allowed type; use flowchart, sequenceDiagram, stateDiagram-v2 or classDiagram",
+                        'a.md:5: needs a title in its front matter, such as `title: "Sequence: one search request"`',
+                    ],
+                )
+
+    def test_an_untitled_chart_is_not_an_architecture_diagram(self):
+        self.assertEqual(self.problems('pie\n    "a": 1'), [])
+
+    def test_a_note_or_activation_must_name_a_declared_participant(self):
+        self.assertEqual(
+            self.problems(SEQUENCE + "\n    Note over ghost,api: hello\n    activate spook\n    Note right of api: fine"),
+            [
+                "a.md:23: ghost is used but never declared with `participant` or `actor`",
+                "a.md:24: spook is used but never declared with `participant` or `actor`",
+            ],
+        )
+
+    def test_a_title_in_single_quotes_gets_one_message(self):
+        block = SEQUENCE.replace('"Sequence: one search request"', "'Sequence: one search request'")
+        self.assertEqual(
+            self.problems(block),
+            ["a.md:5: put the title in double quotes; Mermaid cannot read a bare title with a colon in it"],
+        )
+
+    def test_a_title_nested_under_another_key_is_not_the_title(self):
+        self.assertEqual(self.problems("---\nconfig:\n  title: 1\n---\nflowchart LR\n    a --> b"), [])
+
+    def test_an_arrow_goes_to_a_box_and_not_to_the_frame(self):
+        self.assertEqual(
+            self.problems(CONTAINERS + "\n    fan -->|opens the app| search"),
+            ["a.md:24: search is the frame round other boxes; draw the arrow to a box inside it"],
         )
 
 
