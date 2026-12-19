@@ -201,7 +201,7 @@ def check_versions(errors: list[str]) -> None:
 def check_workflow_jobs(errors: list[str]) -> None:
     """Every script the guides list as a gate is run by a workflow, so the guides and CI agree."""
     run = workflows()
-    for script in ("scripts/check-links.py", "scripts/check-docs.py", "scripts/tests"):
+    for script in ("scripts/check-links.py", "scripts/check-diagrams.py", "scripts/check-docs.py", "scripts/tests"):
         if script not in run:
             errors.append(f".github/workflows: no workflow runs {script}")
         if script not in read("CONTRIBUTING.md"):
