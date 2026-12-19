@@ -95,7 +95,7 @@ A diagram of a system, a library or a request follows the [C4 model](https://c4m
 - **Title it** in the Mermaid front matter with the level and the scope, such as `title: "Containers: sportsbook search"`. The title is also what marks a block as an architecture diagram: a flowchart with no title, such as the steps of an algorithm, is not checked.
 - **Give every box a kind**, and the shape that goes with it: person, internal, external, store or queue. Its second line names what it does or what it runs on.
 - **Label every arrow** with a verb and what travels, in one direction.
-- **Nine boxes at most.** Past that, split the picture or zoom in a level.
+- **Nine boxes at most**, counting a frame round other boxes as one. Past that, split the picture or zoom in a level.
 - **Follow it with a key and a text version**: a paragraph starting `**Key:**` and one starting `**In words:**`, so a reader who cannot see the picture loses nothing.
 - **Say what it is drawn from.** A diagram drawn by hand from reading the source says so and links the source at a pinned tag. Only a figure replayed from a trace may claim to show what the code did.
 

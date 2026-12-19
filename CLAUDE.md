@@ -35,7 +35,7 @@ Michael's questions are raw material for the articles. This is the most importan
 ## Diagrams
 
 - Before drawing a diagram of a system, a library or a request, use the `architecture-diagrams` skill (`.claude/skills/architecture-diagrams/SKILL.md`). It has the rules and a template for each type.
-- One level per diagram, named in its title: Context, Containers, Components, Code, Sequence or States. Every box has a kind and says what it runs on, every arrow has a label, and there are nine boxes at most.
+- One level per diagram, named in its title: Context, Containers, Components, Code, Sequence or States. Every box has a kind and says what it runs on, every arrow has a label, and there are nine boxes at most, a frame counting as one.
 - Each diagram has a sentence before it saying what to look for, and a `**Key:**` and an `**In words:**` text version after it.
 - A diagram drawn from reading source says so and links the source at a pinned tag. Never present a hand-drawn diagram as recorded behaviour.
 - `python3 scripts/check-diagrams.py` must pass. It cannot see a mixed level or a wrong label, so read the diagram against the skill's checklist as well.

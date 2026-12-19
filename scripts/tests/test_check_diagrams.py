@@ -229,10 +229,32 @@ class CheckDiagramsTest(TempRepoTest):
         self.assertEqual(self.problems(CONTAINERS.replace(dashed, "").replace(":::external", ":::internal")), [])
 
     def test_more_than_nine_boxes_is_too_many(self):
-        nine = CONTAINERS + "".join(f'\n    extra{n}["Service {n}<br/>Java"]:::internal' for n in range(4))
+        # Five boxes and the frame round them, then three more.
+        nine = CONTAINERS + "".join(f'\n    extra{n}["Service {n}<br/>Java"]:::internal' for n in range(3))
         self.assertEqual(self.problems(nine), [])
-        ten = nine + '\n    extra4["Service 4<br/>Java"]:::internal'
+        ten = nine + '\n    extra3["Service 3<br/>Java"]:::internal'
         self.assertEqual(self.problems(ten), ["a.md:5: has 10 boxes; the limit is 9, so split it or zoom in a level"])
+
+    def test_a_frame_counts_as_a_box(self):
+        nine = CONTAINERS + "".join(f'\n    extra{n}["Service {n}<br/>Java"]:::internal' for n in range(3))
+        self.assertEqual(
+            self.problems(nine + "\n    subgraph more\n    end"), ["a.md:5: has 10 boxes; the limit is 9, so split it or zoom in a level"]
+        )
+
+    def test_the_key_and_the_text_version_cannot_be_empty(self):
+        empty_key = "a.md:5: the `**Key:**` after it is empty; say what each shape and line means"
+        empty_words = "a.md:5: the `**In words:**` text version is empty; write out what the picture shows"
+        for key, words, expected in (
+            ("**Key:**", WORDS, [empty_key]),
+            ("**Key:**   ", WORDS, [empty_key]),
+            (KEY, "**In words:**", [empty_words]),
+            (KEY, "**In words:**  \n", [empty_words]),
+            # main() sorts the messages on one line, so these come out alphabetically.
+            ("**Key:**", "**In words:**", [empty_words, empty_key]),
+            ("**Key:**\n\nrounded box, a person.", WORDS, []),
+        ):
+            with self.subTest(key=key, words=words):
+                self.assertEqual(self.problems(SEQUENCE, key=key, words=words), expected)
 
     # Sequence diagrams
 

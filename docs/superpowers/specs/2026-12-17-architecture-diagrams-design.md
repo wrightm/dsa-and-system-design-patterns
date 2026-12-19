@@ -28,7 +28,7 @@ The guides will explain systems and libraries (Lucene, OpenSearch, the sportsboo
 
 ## The rules
 
-One question and one level per diagram; a title of level and scope; every box with a kind (person, internal, external, store, queue), the shape of that kind and a second line saying what it is; every arrow labelled with a verb and what travels; nine boxes at most; a sentence before; a `**Key:**` and an `**In words:**` text version after; and an honest statement of whether it is drawn by hand or recorded. The full text is in `.claude/skills/architecture-diagrams/SKILL.md`.
+One question and one level per diagram; a title of level and scope; every box with a kind (person, internal, external, store, queue), the shape of that kind and a second line saying what it is; every arrow labelled with a verb and what travels; nine boxes at most, a frame counting as one; a sentence before; a `**Key:**` and an `**In words:**` text version after, neither of them empty; and an honest statement of whether it is drawn by hand or recorded. The full text is in `.claude/skills/architecture-diagrams/SKILL.md`.
 
 ## The parts
 

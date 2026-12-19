@@ -145,7 +145,8 @@ def flowchart(lines: Lines) -> tuple[Problems, int]:
         elif not FLOW_OTHER.match(text):
             problems.append((number, f"`{text}` {HOUSE}"))
     framed = [(number, f"{name} is the frame round other boxes; draw the arrow to a box inside it") for number, name in used if name in frames]
-    return problems + framed + undeclared(used, boxes | frames, "as a box"), len(boxes)
+    # A frame is drawn as a box round others, so it counts towards the limit too.
+    return problems + framed + undeclared(used, boxes | frames, "as a box"), len(boxes | frames)
 
 
 def sequence(lines: Lines) -> tuple[Problems, int]:
@@ -255,10 +256,16 @@ def check(body: str, fence: int, following: str) -> Problems | None:
         problems.append((fence, f"`{kind}` is not an allowed type; use flowchart, sequenceDiagram, stateDiagram-v2 or classDiagram"))
 
     key = re.search(r"^\s*\*\*Key:\*\*", following, re.MULTILINE)
+    after_key = following[key.end() if key else 0 :]
+    words = re.search(r"^\s*\*\*In words:\*\*", after_key, re.MULTILINE)
     if not key:
         problems.append((fence, "needs a paragraph starting `**Key:**` after it, saying what each shape and line means"))
-    if not re.search(r"^\s*\*\*In words:\*\*", following[key.end() if key else 0 :], re.MULTILINE):
+    elif not after_key[: words.start() if words else None].strip():
+        problems.append((fence, "the `**Key:**` after it is empty; say what each shape and line means"))
+    if not words:
         problems.append((fence, "needs a text version starting `**In words:**` after the key, for readers who cannot see the picture"))
+    elif not after_key[words.end() :].strip():
+        problems.append((fence, "the `**In words:**` text version is empty; write out what the picture shows"))
     return problems
 
 
