@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
-import { describe, expect, it } from "vitest";
-import { BASE_PATH, HOST } from "./site-path";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { BASE_PATH, HOST, PAGES_BASE_PATH, basePath } from "./site-path";
 
 const SITE = path.resolve(import.meta.dirname, "..");
 // Hand-written code and config: what builds, serves, tests and records the site.
@@ -19,7 +19,8 @@ function sourcesIn(dir: string): string[] {
 describe("where the site is served", () => {
   it("is GitHub Pages, under the repository's name", () => {
     expect(HOST).toBe("wrightm.github.io");
-    expect(BASE_PATH).toBe("/dsa-and-system-design-patterns");
+    expect(PAGES_BASE_PATH).toBe("/dsa-and-system-design-patterns");
+    expect(BASE_PATH).toBe(PAGES_BASE_PATH);
   });
 
   it("is written down once: no other source spells out the base path or the host", () => {
@@ -33,9 +34,34 @@ describe("where the site is served", () => {
       .filter((file) => {
         // The repository's GitHub URL shares the name but is not where the site is served.
         const text = fs.readFileSync(file, "utf8").replaceAll("github.com/wrightm/dsa-and-system-design-patterns", "");
-        return text.includes(BASE_PATH.slice(1)) || text.includes(HOST);
+        return text.includes(PAGES_BASE_PATH.slice(1)) || text.includes(HOST);
       })
       .map((file) => path.relative(SITE, file).split(path.sep).join("/"));
     expect(spelled).toEqual([]);
+  });
+});
+
+describe("the base path of one build", () => {
+  afterEach(() => vi.unstubAllEnvs());
+
+  it("is GitHub Pages's unless SITE_BASE_PATH sets another", () => {
+    expect(basePath(undefined)).toBe("/dsa-and-system-design-patterns");
+    expect(basePath("")).toBe("");
+    expect(basePath("/docs")).toBe("/docs");
+    expect(basePath("/a/b")).toBe("/a/b");
+  });
+
+  it("is read from SITE_BASE_PATH when the module loads, so a preview build can serve from the root", async () => {
+    vi.resetModules();
+    vi.stubEnv("SITE_BASE_PATH", "");
+    expect((await import("./site-path")).BASE_PATH).toBe("");
+  });
+
+  it("refuses a path every link would get wrong", () => {
+    for (const value of ["docs", "/docs/", "/"]) {
+      expect(() => basePath(value)).toThrow(
+        `SITE_BASE_PATH must be empty, or start with a slash and not end with one, as in /docs; it is ${JSON.stringify(value)}`,
+      );
+    }
   });
 });

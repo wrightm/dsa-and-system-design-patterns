@@ -54,6 +54,8 @@ Every change reaches `main` through a pull request; `main` does not accept direc
 | `mutation` | `.github/workflows/site.yml` | every mutant of the site's code |
 | `traces` | `.github/workflows/site.yml` | the Gradle checks, so a stale animation cannot deploy |
 
+A pull request from a branch of this repository also gets a preview: the `preview` job builds the site for the root of its own address, deploys it to Cloudflare Pages and runs the smoke tests against it. The pull request links it as "View deployment", at the address Cloudflare gives the branch (the branch name in front of the project's `pages.dev` address), and the link follows the branch's latest push. It is not one of the required checks. A pull request from a fork or from Dependabot cannot read the Cloudflare token, so it gets no preview; review those by building the site locally (below). The one-time setup is under [Previews on Cloudflare Pages](#previews-on-cloudflare-pages).
+
 After a merge the site workflow deploys to GitHub Pages and then runs the smoke tests again against the live site (the `smoke-live` job). The merged branch is deleted automatically. Dependabot opens a grouped pull request each week for GitHub Actions, Gradle and the site's packages; actions are pinned to commit hashes, with the version in a comment beside each. `pnpm.overrides` in `site/package.json` raises a package that arrives only through another package to a patched version when its parent has not yet done so; drop an override once the parent catches up, and check with `pnpm audit` from `site/`.
 
 ## Testing the scripts
@@ -132,6 +134,16 @@ pnpm serve         # http://localhost:4173/dsa-and-system-design-patterns/
 ```
 
 Run `pnpm collect` and `pnpm build` again after changing an article.
+
+`SITE_BASE_PATH` sets the base path of a build, which is otherwise GitHub Pages's `/dsa-and-system-design-patterns`. The preview job builds with `SITE_BASE_PATH=""`, and `pnpm serve` and the smoke tests read the same variable, so `SITE_BASE_PATH="" pnpm build && SITE_BASE_PATH="" pnpm serve` serves a preview's build at `http://localhost:4173/`. A value that is not empty must start with a slash and not end with one.
+
+### Previews on Cloudflare Pages
+
+Set up once, by the repository's owner:
+
+1. In Cloudflare, create a Pages project named `dsa-and-system-design-patterns` for direct upload (Workers & Pages, then Create, then Pages, then upload assets), with `main` as its production branch. Nothing deploys `main` there, so every deployment is a preview.
+2. Create an API token with the one permission Account, Cloudflare Pages, Edit, for that account only.
+3. In the repository's settings, under Secrets and variables, then Actions, add the token as the secret `CLOUDFLARE_API_TOKEN` and the account ID as the variable `CLOUDFLARE_ACCOUNT_ID`.
 
 ## Testing the site
 

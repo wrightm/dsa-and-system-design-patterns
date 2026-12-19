@@ -33,7 +33,7 @@ describe("the layout", () => {
 
   it("titles pages after the site, under the site's address", () => {
     expect(metadata).toEqual({
-      metadataBase: new URL("https://wrightm.github.io/"),
+      metadataBase: new URL("https://wrightm.github.io/dsa-and-system-design-patterns/"),
       title: { default: "DSA and system design patterns in Java", template: "%s - DSA and system design patterns in Java" },
     });
   });

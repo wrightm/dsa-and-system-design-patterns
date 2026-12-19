@@ -67,7 +67,7 @@ describe("a page's metadata", () => {
   });
 
   it("gives an article its 1200x630 preview image, as a large card", async () => {
-    const image = "https://wrightm.github.io/og/data-structures/hashmap/image.png";
+    const image = "https://wrightm.github.io/dsa-and-system-design-patterns/og/data-structures/hashmap/image.png";
     expect(await generateMetadata(props("data-structures", "hashmap"))).toEqual({
       title: "Hash map",
       description: "How a hash map works.",
