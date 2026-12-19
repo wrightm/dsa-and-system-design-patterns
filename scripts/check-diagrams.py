@@ -63,18 +63,22 @@ FRAME = re.compile(r"^subgraph\s+(\w+)")
 DIRECTION = r"direction\s+(?:LR|RL|TB|TD|BT)$"
 FLOW_OTHER = re.compile(rf'^(subgraph\s+\w+(?:\["[^"]*"\])?$|{DIRECTION}|{DASHED}$|end$)')
 
-PARTICIPANT = re.compile(r"^(?:participant|actor)\s+(\w+)(?:\s+as\s+.+)?$")
-MESSAGE = re.compile(r"^(\w+)\s*-{1,2}(?:>>|>|x|\))\s*[+-]?(\w+)\s*(?::(.*))?$")
-NOTE = re.compile(r"^Note\s+(?:over|left of|right of)\s+(\w+)(?:\s*,\s*(\w+))?\s*:")
+# The line that names the type, with nothing after it but a flowchart's direction.
+HEADER = re.compile(r"^(?:flowchart(?:\s+(?:LR|RL|TB|TD|BT))?|sequenceDiagram|stateDiagram-v2|classDiagram)$")
+
+# Mermaid ends a statement at a semicolon, so no label or alias may hold one: a second statement would hide behind it.
+PARTICIPANT = re.compile(r"^(?:participant|actor)\s+(\w+)(?:\s+as\s+[^;]+)?$")
+MESSAGE = re.compile(r"^(\w+)\s*-{1,2}(?:>>|>|x|\))\s*[+-]?(\w+)\s*(?::([^;]*))?$")
+NOTE = re.compile(r"^Note\s+(?:over|left of|right of)\s+(\w+)(?:\s*,\s*(\w+))?\s*:[^;]*$")
 ACTIVATION = re.compile(r"^(?:de)?activate\s+(\w+)$")
 SEQUENCE_OTHER = re.compile(r"^((loop|alt|else|opt|par|and|rect|break|critical|option)\b[^;]*$|autonumber$|end$)")
 
 STATE = re.compile(r'^state\s+(?:".+"\s+as\s+(\w+)|(\w+)\s*\{)$')
-TRANSITION = re.compile(r"^(\[\*\]|\w+)\s*-->\s*(\[\*\]|\w+)\s*(?::(.*))?$")
+TRANSITION = re.compile(r"^(\[\*\]|\w+)\s*-->\s*(\[\*\]|\w+)\s*(?::([^;]*))?$")
 STATE_OTHER = re.compile(rf"^({DIRECTION}|note\b[^;]*$|\}}$)")
 
 RELATION = re.compile(
-    r'^(\w+)\s*(?:"[^"]*"\s*)?(?:<\||\*|<|o(?=[-.]))?(?:--|\.\.)(?:\|>|\*|>|o(?=\s))?\s*(?:"[^"]*"\s*)?(\w+)\s*(?::(.*))?$'
+    r'^(\w+)\s*(?:"[^"]*"\s*)?(?:<\||\*|<|o(?=[-.]))?(?:--|\.\.)(?:\|>|\*|>|o(?=\s))?\s*(?:"[^"]*"\s*)?(\w+)\s*(?::([^;]*))?$'
 )
 CLASS = re.compile(r"^class\s+(\w+)\s*(\{)?$")
 CLASS_OTHER = re.compile(rf"^({DIRECTION}|note\b[^;]*$)")
@@ -238,6 +242,8 @@ def check(body: str, fence: int, following: str) -> Problems | None:
         problems.append((fence, f"a {level} diagram is drawn as a {LEVELS[level]}, not a {kind}"))
 
     if kind in GRAMMARS:
+        if not HEADER.match(lines[0][1]):
+            problems.append((lines[0][0], f"`{lines[0][1]}` {HOUSE}"))
         found, boxes = GRAMMARS[kind](lines[1:])
         problems += found
         if boxes > MAX_BOXES:

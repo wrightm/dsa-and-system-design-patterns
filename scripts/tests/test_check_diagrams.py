@@ -479,6 +479,37 @@ class CheckDiagramsTest(TempRepoTest):
             with self.subTest(line=line):
                 self.assertEqual(self.problems(block + f"\n    {line}"), [f"a.md:{block.count(chr(10)) + 7}: `{line}` {HOUSE}"])
 
+    def test_a_second_statement_hidden_in_a_label_is_reported(self):
+        for block, line in (
+            (SEQUENCE, "participant cache as Cache; ghost->>api: hi"),
+            (SEQUENCE, "api->>index: runs the query; ghost->>api: hi"),
+            (SEQUENCE, "Note over api: both; ghost->>api: hi"),
+            (STATES, "flushed --> merging: picks it; ghost --> spook"),
+            (CODE, "Codec --> IndexWriter : is used by; A --> B"),
+        ):
+            with self.subTest(line=line):
+                self.assertEqual(self.problems(block + f"\n    {line}"), [f"a.md:{block.count(chr(10)) + 7}: `{line}` {HOUSE}"])
+
+    # Found by Copilot on e022e48
+
+    def test_a_statement_after_the_type_is_reported(self):
+        for block, header in (
+            (CONTAINERS, "flowchart LR; fan --> ghost"),
+            (CONTAINERS, "flowchart LR fan --> ghost"),
+            (SEQUENCE, "sequenceDiagram ghost->>api: hi"),
+            (STATES, "stateDiagram-v2 a --> b"),
+            (CODE, "classDiagram A --> B"),
+        ):
+            with self.subTest(header=header):
+                kind = header.split()[0]
+                written = block.replace(f"\n{kind}\n", f"\n{header}\n").replace("\nflowchart LR\n", f"\n{header}\n")
+                self.assertEqual(self.problems(written), [f"a.md:9: `{header}` {HOUSE}"])
+
+    def test_a_flowchart_may_name_any_direction_or_none(self):
+        for header in ("flowchart", "flowchart TD", "flowchart BT"):
+            with self.subTest(header=header):
+                self.assertEqual(self.problems(CONTAINERS.replace("flowchart LR", header)), [])
+
     def test_a_frame_may_have_no_name_of_its_own(self):
         self.assertEqual(self.problems(CONTAINERS.replace('subgraph search["Sportsbook search"]', "subgraph search")), [])
 
