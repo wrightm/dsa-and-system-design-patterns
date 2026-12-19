@@ -22,8 +22,12 @@ describe("site", () => {
   });
 
   it("serves from the root when no base path is set", async () => {
-    const { BASE_PATH, SITE_URL } = await site();
-    expect(BASE_PATH).toBe("");
-    expect(SITE_URL).toBe("https://wrightm.github.io");
+    expect((await site()).BASE_PATH).toBe("");
+  });
+
+  it("names the published site whatever the build's base path, so a preview's links to itself in metadata point at the real site", async () => {
+    for (const basePath of [undefined, "", "/elsewhere"]) {
+      expect((await site(basePath)).SITE_URL).toBe("https://wrightm.github.io/dsa-and-system-design-patterns");
+    }
   });
 });

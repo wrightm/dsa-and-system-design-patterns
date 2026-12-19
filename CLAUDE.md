@@ -94,6 +94,7 @@ The site's tests are a gate, not a report. These hold for every change under `si
 
 - `main` is protected: no direct pushes, no force pushes. Work on a branch and open a pull request. The required checks are `java build`, `site build`, `mutation` and `traces`.
 - Merging into `main` deploys the website, and the `smoke-live` job then tests the live site. Only merge when asked.
+- A pull request from a branch of this repository gets a preview of the site on Cloudflare Pages (the `preview` job, linked from the pull request as "View deployment"). It is for a person to look at and is not a required check; never put a token for it anywhere but the repository's secrets.
 - Merged branches are deleted automatically. Actions in `.github/workflows/` are pinned to commit hashes with the version in a comment; Dependabot (`.github/dependabot.yml`) keeps them, Gradle and the site's packages current.
 
 ## Publishing outside the repo
