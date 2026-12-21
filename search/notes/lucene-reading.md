@@ -92,6 +92,10 @@ The order follows the plan's Study items. Each part is about one sitting of read
 | [luceneutil](https://github.com/mikemccand/luceneutil) | The benchmark suite a performance change is measured with, as Lucene's `CONTRIBUTING.md` asks. Its README names `knnPerfTest.py`, the vector benchmark P011 sets up |
 | [Nightly benchmarks](https://benchmarks.mikemccandless.com/) | The same suite run every night against `main`, charted over time |
 
+## Where to look for anything else
+
+The [Lucene documentation map](lucene-docs.md) lists the docs in the repository and what each is for. It was made on 2026-12-13 from `main`, not the 10.6.0 tag.
+
 ## Not checked
 
 - *Introduction to Information Retrieval* is free at `nlp.stanford.edu/IR-book/`. The site would not connect from this machine on 2026-12-06, so the link is given as text. The chapter titles were checked on the Internet Archive's copy of 6 October 2026: chapter 1 is "Boolean retrieval" and chapter 2 is "The term vocabulary & postings lists".
