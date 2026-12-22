@@ -94,7 +94,7 @@ The order follows the plan's Study items. Each part is about one sitting of read
 
 ## Where to look for anything else
 
-The [Lucene documentation map](lucene-docs.md) lists the docs in the repository and what each is for. It was made on 2026-12-13 from `main`, not the 10.6.0 tag.
+The [Lucene documentation map](lucene-docs.md) lists the docs in the repository and what each is for. It was made on 2026-12-13 from `main`, not a release tag; it names the files that are not at `releases/lucene/10.6.1`.
 
 ## Not checked
 

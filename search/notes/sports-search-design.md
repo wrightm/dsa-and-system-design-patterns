@@ -77,7 +77,7 @@ One flat document per player, team, event, market and news item. Related names a
 | Status, period, margin | seconds | numeric doc values only, updated with `updateNumericDocValue` |
 | Scores, prices, most stats | constantly | outside the index, looked up by id |
 
-`IndexWriter.updateNumericDocValue` only updates a field that is numeric doc values and nothing else (`IndexWriter.java:1976` at `releases/lucene/10.6.1`), so that field cannot also be an indexed term. An update writes a new generation of that field's values for the segment; it does not rewrite the document. That leaves two ways to hold `status`, to be measured against each other:
+`IndexWriter.updateNumericDocValue` only updates a field that is numeric doc values and nothing else (`IndexWriter.java:1976` at `releases/lucene/10.6.1`), so that field cannot also be an indexed term. It also refuses a field the index is sorted by (lines 1977 to 1983). An update writes a new generation of that field's values for the segment; it does not rewrite the document. That leaves two ways to hold `status`, to be measured against each other:
 
 - An indexed keyword, with the document replaced when it changes. `status:live` is then a fast term filter.
 - A numeric code in doc values only, updated without replacing the document. The filter is then a slow query (`NumericDocValuesField.newSlowExactQuery`), which is affordable only when other clauses, such as sport or date, have already narrowed the documents.

@@ -37,7 +37,7 @@ For **vector search**, "recall" usually means something narrower: how many of th
 | Tool | Measures |
 |---|---|
 | [Search Relevance Workbench](https://docs.opensearch.org/latest/search-plugins/search-relevance/evaluate-search-quality/) | Coverage, precision, MAP, nDCG; judgements from user behaviour or a language model |
-| [Rank evaluation API](https://docs.opensearch.org/latest/api-reference/search-apis/rank-eval/) | Precision, recall, MRR, DCG and expected reciprocal rank over documents you have rated; its DCG uses `2^grade − 1` as the gain |
+| [Rank evaluation API](https://docs.opensearch.org/latest/api-reference/search-apis/rank-eval/) | Precision, recall, MRR, DCG and expected reciprocal rank over documents you have rated; its DCG uses `2^grade − 1` as the gain. The docs page does not list them all; the [`rank-eval` module's source](https://github.com/opensearch-project/OpenSearch/tree/3.10.1/modules/rank-eval/src/main/java/org/opensearch/index/rankeval) does (`RecallAtK`, `MeanReciprocalRank`, and the gain in `DiscountedCumulativeGain.java:180`) |
 | [OpenSearch Benchmark](https://docs.opensearch.org/latest/benchmark/) | Throughput and latency; recall for vector workloads |
 
 Elasticsearch has a [matching rank evaluation API](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/search-rank-eval) and uses [Rally](https://github.com/elastic/rally) for benchmarking.

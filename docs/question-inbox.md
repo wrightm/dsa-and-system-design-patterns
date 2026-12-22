@@ -470,6 +470,8 @@ Lucene is a Java search library, not a server. Structured search filters on exac
 
 Asked about the feature list on the Lucene Core page. The algorithms: inverted index; BM25 and the vector space model for ranking; skipping with block maximum scores (WAND, MaxScore); positions for phrase and proximity; FSTs for the term dictionary and suggesters; automata for wildcard and fuzzy; BKD trees for ranges; doc values for sorting and facets; HNSW for vectors; top-k merging; immutable segments and merging; block joins; delta and bit-packing compression in codecs.
 
+Correction, 2026-12-21: the current terms index (`codecs/lucene103/blocktree` at `releases/lucene/10.6.1`) is a trie (`TrieBuilder`, `TrieReader`), not an FST. FSTs are still used by the suggesters, and older codecs in `backward-codecs/` used one as the terms index. See [the features note](../search/notes/lucene-features-and-algorithms.md).
+
 ### 2026-12-13: what does lucene not support feature wise from the domain of search as an example blending and hybrid search. Can you list all the topics and features and also altneratives and different thinking to the topics lucene also supports to understand research and alternative thinking
 
 Hybrid search is partly supported: `BooleanQuery` mixes keyword and vector clauses and `TopDocs.rrf` fuses ranked lists. Mostly left to the application or a server: a network API and distributed sharding, embedding and reranker models, learning to rank, query understanding, personalisation and click learning, rich aggregations, and generated answers. Alternative thinking worth reading: DiskANN and IVF against HNSW, SPLADE and ColBERT against BM25, trigram and suffix-array indexes against word indexes, learned indexes.

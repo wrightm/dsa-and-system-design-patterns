@@ -114,7 +114,7 @@ For vectors, OpenSearch can use [more than one engine](https://docs.opensearch.o
 | Point-in-time views and snapshots | Parts | Yes † |
 | Index sorting | Yes | Yes † |
 | Pluggable storage (codecs) | Yes | Yes † |
-| Transactions across documents | No (atomic only within one `IndexWriter`) | No † |
+| Transactions across documents | Parts (a commit, or one `addDocuments` call, is all or nothing within one `IndexWriter`; nothing spans indexes) | No † |
 | Encryption at rest | No | Parts † |
 
 ## Running it
