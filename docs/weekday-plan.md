@@ -66,7 +66,7 @@ One new problem a day, each solved in `challenges/` with a line on why the patte
 
 - [x] W018 Problem: Linked List Loop (Easy) (done 2026-12-18)
 - [x] W019 Problem: Linked List Midpoint (Easy) (done 2026-12-18)
-- [ ] W020 Problem: Happy Number (Medium)
+- [x] W020 Problem: Happy Number (Medium) (done 2026-12-22)
 
 ### A5. Sliding Window
 
