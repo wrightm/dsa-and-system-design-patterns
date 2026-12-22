@@ -35,7 +35,7 @@ Not in this plan: kickoffs, scores and live replay (order 3), query understandin
 
 ### Task 0: Branch and scaffold (together)
 
-- [ ] `git switch -c sports-search origin/main`. There are uncommitted notes on `w015-lru-cache`; if git refuses, stop and decide where they go first.
+- [ ] Run `git status` first. If there are uncommitted changes, decide where they go before switching. Then `git switch -c sports-search origin/main`.
 - [ ] `scripts/new-topic.sh search sports-search "Sports search"`, and remove the placeholder test once Task 1 adds a real one.
 - [ ] Add the topic to `topics/search.md`, move its entries from `docs/question-inbox.md` into the new `NOTES.md`, then run `python3 scripts/check-docs.py` and `check-links.py`.
 
@@ -89,7 +89,9 @@ Teams are the ones the players point to (this drops four NFL entries for teams w
 On 2026-12-13 the player query gave 395 players at 20 clubs and 301 at 32 NFL teams. **That is well short of full squads**; it is enough for this plan.
 
 - [ ] Write failing tests: `readsNameAndAliases`; `takesTeamsOnlyFromPlayers`; `skipsAnEntityWithoutALabel`; `sortsById`.
+- [ ] Keep `generateData` out of `build`: it downloads from the network, so it runs only when asked.
 - [ ] Implement, pass, run `./gradlew :search:generateData`, check 20 and 32 teams. Commit the code and `events.tsv`.
+- [ ] Add `search/data/sports/` to `search/README.md`, saying what it holds and where it comes from (Wikidata, CC0). Do this in the same pull request.
 
 ### Task 3: Judged "find a thing" queries (Claude)
 
@@ -177,7 +179,9 @@ static String Evaluation.report(List<QueryScore> scores);
 
 - [ ] Write failing tests with a fake searcher: `scoresOnlyTheAskedSplit`; `queryWithNoResultsScoresZeroAndStillCounts`; `reportHasOneRowPerVariant`.
 - [ ] Implement, pass, run `./gradlew :search:evaluate`. **Predict each variant's score first.**
-- [ ] Cross-check: `pipx run --spec ir-measures ir_measures search/build/eval/qrels.txt search/build/eval/run.txt nDCG@10 RR R@10`. The means should agree to four places. If not, check first how each counts queries with no results.
+- [ ] Cross-check: `pipx run --spec ir-measures ir_measures search/build/eval/qrels.txt search/build/eval/run.txt nDCG@10 RR R@10`. The means should agree to four places, with two exceptions:
+  - A query with nothing relevant has no rows in `qrels.txt`, so `ir_measures` drops it, while `Evaluation` scores it 0. Leave those queries out of the cross-check.
+  - For any other gap, check first how each tool counts queries with no results.
 - [ ] Commit.
 
 ### Task 7: Compare two runs (Michael)
@@ -186,6 +190,6 @@ static String Evaluation.report(List<QueryScore> scores);
 
 **Produces:** `static double pValue(double[] base, double[] candidate, int iterations, long seed)` (two-sided paired randomisation test, p = (count + 1) / (iterations + 1)) and `static String report(List<QueryScore> base, List<QueryScore> candidate)`: per category and variant, the change in mean, wins, losses, p, and the ten worst losses.
 
-- [ ] Write failing tests: identical arrays give 1.0; ten differences of 1.0 give p < 0.01; different query ids throw `IllegalArgumentException`; a run compared with itself has no wins or losses.
+- [ ] Write failing tests: identical arrays give 1.0; ten differences of 1.0, with 10,000 iterations and a fixed seed, give p < 0.01 (the exact two-sided value is 2/1024, about 0.002); different query ids throw `IllegalArgumentException`; a run compared with itself has no wins or losses.
 - [ ] Implement, pass, commit.
 - [ ] Record the baseline numbers in `NOTES.md`. **Done:** plan 2 (Lucene, aliases, fuzzy) has something to beat.

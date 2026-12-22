@@ -2,7 +2,7 @@
 
 Put together by Claude on 2026-12-13 at Michael's request. It is a map of what is in the Lucene repository, not his notes.
 
-Every file linked here exists on `main` at commit `dc1202fded0`. The purposes come from file names and opening lines; not every file was read in full. Licence, notice and data files are left out, and so are some minor READMEs.
+Every file linked here exists on `main` at commit `dc1202fded0`. The purposes come from file names and opening lines; not every file was read in full. Licence, notice and data files are left out, and so are some minor READMEs. Three files are on `main` but not at the `releases/lucene/10.6.1` tag (checked 2026-12-21): `AI_POLICY.md`, `dev-tools/README.md` and `dev-tools/aws-jmh/README.md`.
 
 ## Start here
 
@@ -21,13 +21,13 @@ Every file linked here exists on `main` at commit `dc1202fded0`. The purposes co
 | [`help/formatting.md`](https://github.com/apache/lucene/blob/dc1202fded06f154f5f4282dbc1356c67d38c9ac/help/formatting.md), [`help/precommit.md`](https://github.com/apache/lucene/blob/dc1202fded06f154f5f4282dbc1356c67d38c9ac/help/precommit.md), [`help/forbiddenApis.md`](https://github.com/apache/lucene/blob/dc1202fded06f154f5f4282dbc1356c67d38c9ac/help/forbiddenApis.md) | Code style and checks |
 | [`help/IDEs.md`](https://github.com/apache/lucene/blob/dc1202fded06f154f5f4282dbc1356c67d38c9ac/help/IDEs.md), [`help/git.md`](https://github.com/apache/lucene/blob/dc1202fded06f154f5f4282dbc1356c67d38c9ac/help/git.md), [`help/localSettings.md`](https://github.com/apache/lucene/blob/dc1202fded06f154f5f4282dbc1356c67d38c9ac/help/localSettings.md), [`help/jvms.md`](https://github.com/apache/lucene/blob/dc1202fded06f154f5f4282dbc1356c67d38c9ac/help/jvms.md) | Local set-up |
 | [`help/dependencies.md`](https://github.com/apache/lucene/blob/dc1202fded06f154f5f4282dbc1356c67d38c9ac/help/dependencies.md), [`help/regeneration.md`](https://github.com/apache/lucene/blob/dc1202fded06f154f5f4282dbc1356c67d38c9ac/help/regeneration.md) | Dependencies and generated code |
-| [`help/jmh.md`](https://github.com/apache/lucene/blob/dc1202fded06f154f5f4282dbc1356c67d38c9ac/help/jmh.md), [`help/publishing.md`](https://github.com/apache/lucene/blob/dc1202fded06f154f5f4282dbc1356c67d38c9ac/help/publishing.md) | Benchmarks and publishing releases |
+| [`help/jmh.md`](https://github.com/apache/lucene/blob/dc1202fded06f154f5f4282dbc1356c67d38c9ac/help/jmh.md), [`help/publishing.md`](https://github.com/apache/lucene/blob/dc1202fded06f154f5f4282dbc1356c67d38c9ac/help/publishing.md) | Benchmarks; building distributions and publishing Maven artifacts |
 
 ## For maintainers
 
 | File | Purpose |
 |---|---|
-| [`dev-docs/file-formats.md`](https://github.com/apache/lucene/blob/dc1202fded06f154f5f4282dbc1356c67d38c9ac/dev-docs/file-formats.md) | Index file format conventions |
+| [`dev-docs/file-formats.md`](https://github.com/apache/lucene/blob/dc1202fded06f154f5f4282dbc1356c67d38c9ac/dev-docs/file-formats.md) | Guidelines for designing index file formats (heap use, files, headers, checksums) |
 | [`dev-docs/github-issues-howto.md`](https://github.com/apache/lucene/blob/dc1202fded06f154f5f4282dbc1356c67d38c9ac/dev-docs/github-issues-howto.md) | Managing GitHub issues |
 | [`dev-docs/working-between-major-versions.adoc`](https://github.com/apache/lucene/blob/dc1202fded06f154f5f4282dbc1356c67d38c9ac/dev-docs/working-between-major-versions.adoc) | Switching between release branches |
 | [`dev-docs/pmc-chair.adoc`](https://github.com/apache/lucene/blob/dc1202fded06f154f5f4282dbc1356c67d38c9ac/dev-docs/pmc-chair.adoc) | Duties of the project chair |

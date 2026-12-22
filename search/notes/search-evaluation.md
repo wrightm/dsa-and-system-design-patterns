@@ -18,7 +18,7 @@ Say a query returns three documents with relevance grades 0, 3, 2 (0 = irrelevan
 | Precision@3 | Share of the top 3 that are relevant | 2/3 |
 | Recall@3 | Share of all relevant documents found in the top 3 | 2/2 |
 | MRR | 1 ÷ position of the first relevant result, averaged over queries | 1/2 |
-| MAP | Precision at each relevant result, averaged, then over queries | (1/2 + 2/3) ÷ 2 = 0.58 |
+| MAP | Precision at each relevant result, summed and divided by the number of relevant documents (so one never retrieved counts as 0), then averaged over queries | (1/2 + 2/3) ÷ 2 = 0.58 |
 | nDCG@3 | Graded relevance, discounted lower down, compared with the ideal order | about 0.68 |
 
 nDCG here adds `grade ÷ log2(position + 1)`: 2.89 for this order against 4.26 for the ideal 3, 2, 0. Some tools use `2^grade − 1` as the gain, so compare numbers only from the same tool.
@@ -27,7 +27,7 @@ For **vector search**, "recall" usually means something narrower: how many of th
 
 ## What Lucene uses
 
-- [`lucene/benchmark`, package `quality`](https://github.com/apache/lucene/tree/dc1202fded0/lucene/benchmark/src/java/org/apache/lucene/benchmark/quality): runs TREC-style queries and judgements and reports precision at N, average precision, MRR and recall. I found no nDCG in Lucene's Java sources.
+- [`lucene/benchmark`, package `quality`](https://github.com/apache/lucene/tree/dc1202fded0/lucene/benchmark/src/java/org/apache/lucene/benchmark/quality): runs TREC-style queries and judgements and reports precision at N, average precision, MRR and recall. Its MRR only counts a first relevant hit in the top 5 (`QualityStats.addResult`), so it is MRR@5 and will not match trec_eval's. I found no nDCG in Lucene's Java sources.
 - [luceneutil](https://github.com/mikemccand/luceneutil), a separate repository: speed benchmarks, and `knnPerfTest.py` for vector recall against exact neighbours, latency and CPU.
 - `lucene/benchmark-jmh`: microbenchmarks.
 - The test suite checks correctness, not relevance.
@@ -37,7 +37,7 @@ For **vector search**, "recall" usually means something narrower: how many of th
 | Tool | Measures |
 |---|---|
 | [Search Relevance Workbench](https://docs.opensearch.org/latest/search-plugins/search-relevance/evaluate-search-quality/) | Coverage, precision, MAP, nDCG; judgements from user behaviour or a language model |
-| [Rank evaluation API](https://docs.opensearch.org/latest/api-reference/search-apis/rank-eval/) | Metrics such as MRR, precision and DCG over documents you have rated |
+| [Rank evaluation API](https://docs.opensearch.org/latest/api-reference/search-apis/rank-eval/) | Precision, recall, MRR, DCG and expected reciprocal rank over documents you have rated; its DCG uses `2^grade − 1` as the gain |
 | [OpenSearch Benchmark](https://docs.opensearch.org/latest/benchmark/) | Throughput and latency; recall for vector workloads |
 
 Elasticsearch has a [matching rank evaluation API](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/search-rank-eval) and uses [Rally](https://github.com/elastic/rally) for benchmarking.
@@ -53,7 +53,7 @@ Elasticsearch has a [matching rank evaluation API](https://www.elastic.co/docs/r
 | [BEIR](https://github.com/beir-cellar/beir) | Testing retrieval across many datasets | October 2025 |
 | [Anserini](https://github.com/castorini/anserini), [Pyserini](https://github.com/castorini/pyserini) | Reproducible research baselines; Anserini is built on Lucene | December 2026 |
 | [MTEB](https://github.com/embeddings-benchmark/mteb) | Choosing an embedding model | December 2026 |
-| [Quepid](https://github.com/o19s/quepid) | Teams rating results by hand | October 2026 |
+| [Quepid](https://github.com/o19s/quepid) | Teams rating results by hand | December 2026 |
 | [Rated Ranking Evaluator](https://github.com/SeaseLtd/rated-ranking-evaluator) | Existing RRE setups | November 2025 |
 | [Ragas](https://github.com/vibrantlabsai/ragas), [DeepEval](https://github.com/confident-ai/deepeval) | Testing generated answers (RAG) | late 2026 |
 | [Nuggetizer](https://github.com/castorini/nuggetizer) | Whether a generated answer covers the key facts | April 2026 |

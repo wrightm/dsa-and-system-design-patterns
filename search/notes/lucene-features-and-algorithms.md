@@ -1,8 +1,8 @@
 # Lucene: features and the algorithms behind them
 
-Claude wrote this on 2026-12-13; these are not Michael's notes. It follows the feature list on the [Lucene Core page](https://lucene.apache.org/core/).
+Claude wrote this on 2026-12-13; these are not Michael's notes. It follows the list of uses in the introduction to the [Lucene Core page](https://lucene.apache.org/core/).
 
-What was checked: the classes and folders named exist in Lucene at commit `dc1202fded0`. The code snippets have **not** been compiled or run. The descriptions of the algorithms are explanations for a newcomer, not a specification, and the scores in the BM25 example were worked out by hand.
+What was checked: the classes and folders named exist in Lucene at commit `dc1202fded0` on `main` (12.0.0-SNAPSHOT), and on 2026-12-21 also at the `releases/lucene/10.6.1` tag. The code snippets have **not** been compiled or run. The descriptions of the algorithms are explanations for a newcomer, not a specification, and the scores in the BM25 example were worked out by hand. The descriptions were first written without reading the code behind them. A review on 2026-12-21 checked them against 10.6.1 and corrected two: the FST section and block-max skipping.
 
 See also [what Lucene covers and does not](lucene-coverage.md) and [measuring search quality](search-evaluation.md).
 
@@ -138,7 +138,7 @@ Treats the query and each document as lists of word weights (classically **TF-ID
 
 ### Skipping documents: WAND and MaxScore
 
-Keep a small heap of the best 10 so far. The index stores the highest score each block of documents could reach, so blocks that cannot beat the 10th best are skipped. If the 10th best is 4.0 and a block can reach at most 3.1, it is not read.
+Keep a small heap of the best 10 so far. For each block of documents the index stores its best (term frequency, document length) pairs, called impacts (`codecs/Impact.java`). It does not store scores, because a score depends on the query. At query time the scorer turns the impacts into the highest score the block could reach, and blocks that cannot beat the 10th best are skipped. If the 10th best is 4.0 and a block can reach at most 3.1, it is not read. Skipping starts only once Lucene no longer has to count every hit exactly: by default after 1,000 hits (`TOTAL_HITS_THRESHOLD` in `IndexSearcher.java`).
 **Where:** `core/.../search/WANDScorer.java`, `MaxScoreBulkScorer.java`.
 
 ### Positions: phrase and proximity
@@ -148,8 +148,8 @@ The index also records where each word appears. In document 1, "quick brown" are
 
 ### FST (finite state transducer)
 
-A compact map of words that shares common beginnings and endings. "stop" and "stops" share `s-t-o-p`, so typing "sto" walks three steps and finds both. Used for looking up terms on disk, and by suggesters.
-**Where:** `core/.../util/fst`, `core/.../codecs/lucene103/blocktree`, `suggest/` (`AnalyzingSuggester`).
+A compact map of words that shares common beginnings and endings. "stop" and "stops" share `s-t-o-p`, so typing "sto" walks three steps and finds both. Used by suggesters and some analysis components. Older codecs, now in `backward-codecs/`, used one as the terms index. The current terms index (`codecs/lucene103/blocktree`, used by the default codec) has its own trie instead (`TrieBuilder`, `TrieReader`) and does not use FST.
+**Where:** `core/.../util/fst`, `suggest/` (`AnalyzingSuggester`).
 
 ### Automata: wildcard and fuzzy
 

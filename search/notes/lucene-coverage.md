@@ -20,7 +20,7 @@ Lucene (one index per shard): analysis, indexing, scoring, segments, HNSW
 
 For vectors, OpenSearch can use [more than one engine](https://docs.opensearch.org/latest/mappings/supported-field-types/knn-methods-engines/): Lucene (HNSW), Faiss (HNSW, IVF), NMSLIB (deprecated) and JVector (a separate plugin).
 
-**Yes** = built in. **Parts** = building blocks; you finish the job. **Plugin** = comes as an add-on, some shipped with the standard distribution.
+**Yes** = in the standard distribution. For OpenSearch that includes features from plugins that ship with it: k-NN, Neural Search (neural sparse, hybrid query, RRF, normalisation, `rerank`) and ML Commons (generated answers). **Parts** = building blocks; you finish the job. **Plugin** = an add-on you install or configure separately. **Lucene `main` only** = on `main` but in no 10.6.x release.
 
 ## Text analysis
 
@@ -75,10 +75,10 @@ For vectors, OpenSearch can use [more than one engine](https://docs.opensearch.o
 | Topic | Lucene | OpenSearch |
 |---|---|---|
 | Approximate nearest neighbour (HNSW) | Yes | Yes |
-| IVF | No (`sandbox` wraps Faiss) | Yes (Faiss engine) |
+| IVF | No; Lucene `main` only: `sandbox` wraps Faiss, IVF through a Faiss factory string | Yes (Faiss engine) |
 | DiskANN-style | No | Plugin (JVector) |
 | Scalar and binary quantisation | Yes | Yes † |
-| Product quantisation | Parts (Faiss in `sandbox`) | Yes (Faiss) † |
+| Product quantisation | No; Lucene `main` only: through the Faiss wrapper in `sandbox` | Yes (Faiss) † |
 | Filtered vector search | Yes | Yes † |
 | Multi-vector (late interaction) | Parts (rescoring, `LateInteractionField`) | Not checked |
 | Hybrid: mixing clauses | Yes (`BooleanQuery`) | Yes (hybrid query) |
@@ -124,7 +124,7 @@ For vectors, OpenSearch can use [more than one engine](https://docs.opensearch.o
 | Network API | No | Yes |
 | Sharding and replication | Parts (`replicator` copies segments) | Yes |
 | Cluster management and failover | No | Yes † |
-| Searching across clusters | No | Yes (with the Security plugin) |
+| Searching across clusters | No | Yes (core; the Security plugin adds access control) |
 | Searching segments in parallel | Yes | Yes † |
 | Timeouts and early termination | Yes | Yes † |
 | Query caching | Yes | Yes † |
