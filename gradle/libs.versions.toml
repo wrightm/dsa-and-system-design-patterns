@@ -1,7 +1,7 @@
 [versions]
 java = "25"
 # JUnit 5.14.x rather than 6.x: jqwik 1.10 is built against JUnit Platform 1.14.
-junit = "5.14.4"
+junit = "5.14.5"
 assertj = "3.27.7"
 jqwik = "1.10.2"
 jmh = "1.37"
